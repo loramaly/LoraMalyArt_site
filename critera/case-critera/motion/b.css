@@ -1,0 +1,17 @@
+/* MOTION B - "Scroll drives it". Added on top of the original case; nothing in the case is changed.
+   The motion follows the scroll itself (forward and back): heading lines slide in from both sides,
+   pictures and videos travel in from the side as you scroll, and the three landing pages
+   move sideways on a pinned stage while you scroll down. */
+.mB-x{will-change:transform,opacity}
+.mB-h .light,.mB-h .mB-b{display:inline-block;will-change:transform,opacity}
+.case-shell .cs{overflow:clip!important}  /* hidden would stop the sticky stage from sticking */
+.mB-pin{position:relative;margin-top:56px;width:100vw;margin-inline:calc(50% - 50vw)}
+.mB-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.mB-track{display:flex!important;flex-direction:row!important;gap:clamp(20px,3vw,48px)!important;margin:0!important;
+  padding-inline:clamp(20px,5vw,72px);will-change:transform}
+.mB-track>.cr-lp-item{flex:0 0 min(70vw,980px);margin:0}
+.mB-count{position:absolute;left:clamp(20px,5vw,72px);bottom:clamp(20px,4vh,40px);display:flex;gap:8px}
+.mB-count i{display:block;width:26px;height:4px;border-radius:4px;background:#e3ddfa;transition:background .3s,width .3s}
+.mB-count i.on{background:#8c7eee;width:44px}
+@media (max-width:700px){.mB-track>.cr-lp-item{flex-basis:84vw}}
+@media (prefers-reduced-motion:reduce){.mB-x,.mB-h .light,.mB-h .mB-b{transform:none!important;opacity:1!important}}
