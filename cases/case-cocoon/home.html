@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cocoon Stock · קייס לא רע</title>
+
+
+<style>
+@font-face{font-family:Parisienne;src:url(media/fonts/parisienne.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;src:url(media/fonts/outfit-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --g:#8FCDA4;--g1:#C0F2CA;--g2:#A8E2B7;--g4:#7FC193;--g5:#5D9C71;
+  --p:#7561C1;--p2:#8371C7;--p3:#9889D1;--p4:#BAB0E0;--p5:#E3DFF3;
+  --ink:#38474F;--deep:#26323a;--mist:#F1F4F2;--line:#dfe5e1;--soft:#66737a;
+  --e:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 16px/1.6 Outfit,system-ui,sans-serif;color:var(--deep);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg path[stroke],svg line,svg circle[stroke]{stroke-linecap:round;stroke-linejoin:round}
+.scr{display:inline-block;height:.6em;width:auto;vertical-align:-.02em;margin:0 .18em 0 .06em}
+.logo{display:block;height:34px;width:auto}
+.logo svg{height:100%;width:auto}
+svg{overflow:visible}
+.sym svg,.av svg{width:100%;height:auto;display:block}
+.ic svg{width:100%;height:100%;overflow:visible}
+:focus-visible{outline:2px solid var(--p);outline-offset:3px;border-radius:6px}
+
+/* winding draw */
+.draw path[stroke]{stroke-dasharray:1;stroke-dashoffset:1;animation:wind 1.3s var(--e) forwards}
+.draw g g g path[stroke]{animation-duration:.8s}.draw g g g path[stroke]:nth-of-type(even){stroke-dashoffset:-1}
+.draw g g g path[stroke]:nth-of-type(1){animation-delay:1.15s}.draw g g g path[stroke]:nth-of-type(2){animation-delay:1.4s}.draw g g g path[stroke]:nth-of-type(3){animation-delay:1.65s}.draw g g g path[stroke]:nth-of-type(4){animation-delay:1.9s}.draw g g g path[stroke]:nth-of-type(5){animation-delay:2.15s}
+@keyframes wind{99%{stroke-dashoffset:0;stroke-dasharray:1}to{stroke-dashoffset:0;stroke-dasharray:none}}
+@media(prefers-reduced-motion:reduce){.draw path[stroke]{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
+
+/* ───── compare shell ───── */
+.d{display:none}
+body.solo .ov{display:none}
+body.solo .d.on{display:block}
+body.solo.inframe .bar{display:none}
+body.full .d1 .hero{min-height:900px}
+body.full .d2 .hero{min-height:900px}
+.d2 .ph .alt2{display:none}
+/* Split type, tuned: the script word heavier, a little air over VECTOR, larger small text, search and Go */
+.d2 h1 span{margin-top:6px}
+.d2 .pn h1{translate:0 -30px}
+body.mini .d2 .pn h1{translate:none}
+.d2 .pn h1 .sc{-webkit-text-stroke:1.8px currentColor;font-size:1.3em}
+.d2 .pn .c{width:min(340px,100%);justify-self:center}
+.d2 .pn .top .logo svg g[id*="symbol"]{color:var(--g)}
+.d2 .pn .top .logo{margin-top:8px}
+.d2 .pn .top .pill{padding:6px 16px}
+.d2 .pn p{font-size:19px}
+.d2 .pn .search input{font-size:17px}
+.d2 .pn .search button{font-size:17px;font-weight:600;color:var(--p);padding:10px 22px}
+/* mini: Split as it is shown small inside the case hero. More white, rounder tiles, and the line on green in place of the photo */
+.d2 .pa{display:none}
+body.mini .d2 .hero{gap:30px;padding:30px}
+body.mini .d2 .ph,body.mini .d2 .pn{border-radius:64px}
+body.mini .d2 .pn .top .logo{display:none}
+body.mini .d2 .pn .top .pill{padding:5px 14px}
+body.mini .d2 .pn .c{width:340px;justify-self:center;translate:0 30px}
+body.mini .d2 .pn p{display:none}
+body.mini .d2 h1 span{margin-top:11px}
+body.mini .d2 h1 .sc{-webkit-text-stroke:1.6px currentColor;font-size:1.3em}
+body.mini .d2 .search{width:340px;padding:6px 6px 6px 18px;margin-top:76px}
+html:has(body.mini),body.mini,html:has(body.card),body.card{overflow:hidden;scrollbar-width:none}body.mini .d2>:not(.hero),body.card .d2>:not(.hero){display:none}
+body.mini .d2 .search svg{width:30px;height:30px}
+body.mini .d2 .search input::placeholder{color:transparent}
+body.mini .d2 .search button{font-size:0;width:52px;height:38px;padding:0}
+body.mini .d2 .ph>img{display:none}
+body.mini .d2 .pa{display:grid;place-items:center;height:100%;background:var(--g);color:var(--p)}
+.d2 .pa .pl{display:block;width:360px}.d2 .pa .pl svg{width:100%;height:auto}
+.d2 .pa p{font:700 104px/1 Syncopate,Outfit,sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;padding:6px;border-radius:99px;background:rgba(38,50,58,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-size:14px;box-shadow:0 14px 40px -12px rgba(0,0,0,.4)}
+body:not(.solo) .bar{display:none}
+@media(max-width:600px){.bar a{padding:8px 11px}.bar{font-size:13px}}
+.bar a{white-space:nowrap;padding:8px 14px;border-radius:99px;transition:background-color .2s}
+.bar a:hover{background:rgba(255,255,255,.12)}
+.bar a.on{background:#fff;color:var(--deep)}
+.bar .all{padding-right:16px;margin-right:4px;border-right:1px solid rgba(255,255,255,.2);border-radius:99px 0 0 99px}
+
+.ov{min-height:100vh;background:var(--mist);padding:clamp(28px,5vw,80px) clamp(16px,4vw,64px) 80px}
+.ov-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,56px)}
+.ov-h h1{font-weight:300;font-size:clamp(32px,4.4vw,64px);line-height:1;letter-spacing:-.02em}
+.ov-h p{color:var(--soft);max-width:30em}
+.ov-g{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(14px,2vw,28px)}
+.ov-c{grid-column:span 2;display:block}
+.ov-c:nth-child(4),.ov-c:nth-child(5){grid-column:span 3}
+.ov-case{margin-bottom:clamp(40px,5vw,72px)}.ov-case .ov-f{aspect-ratio:1440/600}
+.ov-p{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,24px);margin-bottom:clamp(40px,5vw,72px)}
+.ov-p img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:16px;box-shadow:0 24px 50px -30px rgba(38,50,58,.4);transition:transform .5s var(--e)}
+.ov-p a:hover img{transform:translateY(-4px)}
+.ov-p span{display:flex;gap:10px;padding:12px 4px 0;font-size:16px}.ov-p b{font-weight:500;color:var(--p)}
+@media(max-width:900px){.ov-p{grid-template-columns:1fr 1fr}}
+.ov-s{font-weight:300;font-size:clamp(22px,2vw,30px);margin-bottom:20px}
+.ov-f{position:relative;aspect-ratio:1440/1000;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 24px 50px -30px rgba(38,50,58,.35);transition:transform .5s var(--e),box-shadow .5s var(--e)}
+.ov-c:hover .ov-f{transform:translateY(-4px);box-shadow:0 1px 0 var(--line),0 34px 60px -30px rgba(38,50,58,.45)}
+.ov-f iframe{position:absolute;top:0;left:0;width:1440px;height:1000px;border:0;transform-origin:0 0;pointer-events:none}
+.ov-t{display:flex;gap:14px;align-items:baseline;padding:16px 4px 0}
+.ov-t b{font-weight:500;font-size:15px;color:var(--p)}
+.ov-t span{font-size:18px}
+.ov-t em{font-style:normal;color:var(--soft);font-size:14px;margin-left:auto}
+@media(max-width:900px){.ov-g{grid-template-columns:1fr}.ov-c,.ov-c:nth-child(4),.ov-c:nth-child(5){grid-column:auto}.ov-t em{display:none}}
+
+/* shared pieces */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px clamp(18px,3.4vw,56px)}
+.nav ul{display:flex;gap:clamp(16px,2.4vw,36px);list-style:none;font-size:15px}
+.nav ul a{opacity:.78;transition:opacity .2s}.nav ul a:hover{opacity:1}
+.nav .r{display:flex;align-items:center;gap:18px;font-size:15px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:99px;font-size:15px;font-weight:500;transition:transform .2s var(--e),background-color .2s}
+.pill:active{transform:scale(.96)}
+.pill.p{background:var(--p);color:#fff}.pill.p:hover{background:#6753b5}
+.pill.w{background:#fff;color:var(--deep)}
+.pill.o{box-shadow:inset 0 0 0 1px currentColor}
+.search{display:flex;align-items:center;gap:12px;background:#fff;border-radius:99px;padding:8px 8px 8px 24px;box-shadow:0 20px 40px -24px rgba(38,50,58,.35);max-width:620px;width:100%}
+.search svg{width:20px;height:20px;flex:none;color:var(--soft)}
+.search input{all:unset;flex:1;min-width:0;font-size:17px;color:var(--deep)}
+.search input::placeholder{color:#93a0a6}
+.search button{padding:12px 22px;border-radius:99px;background:var(--p);color:#fff;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{padding:8px 16px;border-radius:99px;font-size:14px;box-shadow:inset 0 0 0 1px currentColor;opacity:.8;transition:opacity .2s,background-color .2s}
+.chips a:hover{opacity:1}
+.card{border-radius:20px;overflow:hidden;position:relative}
+.card .ic{display:block;width:44%;aspect-ratio:1;margin:auto}
+.asset{display:grid;place-items:center;aspect-ratio:1;border-radius:20px;transition:transform .4s var(--e)}
+.asset:hover{transform:translateY(-3px)}
+.asset .ic{width:42%;aspect-ratio:1}
+.meta{display:flex;justify-content:space-between;font-size:14px;padding:10px 4px 0;color:var(--soft)}
+.meta b{font-weight:400;color:var(--deep)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:40px clamp(18px,3.4vw,56px);font-size:14px}
+.foot nav{display:flex;gap:24px;opacity:.75}
+@media(max-width:820px){.nav ul{display:none}.nav .r .lnk{display:none}}
+
+/* ───── 1 · SILK ───── */
+.d1 .hero{background:var(--g);min-height:100svh;display:grid;grid-template-rows:auto 1fr auto}
+.d1 .mid{display:grid;justify-items:center;align-content:center;text-align:center;gap:26px;padding:20px 18px 40px}
+.d1 .sym{width:clamp(70px,7vw,104px);color:var(--p)}
+.d1 h1{font-weight:200;font-size:clamp(40px,6.4vw,104px);line-height:.98;letter-spacing:-.03em;max-width:11em}
+.d1 .sub{font-size:clamp(17px,1.3vw,20px);color:#2f5040}
+.d1 .chips{justify-content:center;color:var(--deep)}
+.d1 .low{display:flex;justify-content:space-between;padding:0 clamp(18px,3.4vw,56px) 26px;font-size:13px;color:#2f5040;letter-spacing:.04em}
+.d1 .sec{padding:clamp(60px,8vw,130px) clamp(18px,3.4vw,56px)}
+.d1 .sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:34px}
+.d1 .sh h2{font-weight:300;font-size:clamp(28px,3vw,44px);letter-spacing:-.02em;line-height:1}
+.d1 .sh a{font-size:15px;color:var(--p)}
+.d1 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,24px)}
+.d1 .band{position:relative;margin:0 clamp(10px,1.4vw,20px);border-radius:28px;overflow:hidden;aspect-ratio:2261/1000}
+.d1 .band>img{width:100%;height:100%;object-fit:cover}
+.d1 .band p{position:absolute;left:clamp(24px,5vw,80px);bottom:clamp(24px,5vw,80px);color:#fff;font-weight:300;font-size:clamp(30px,4.6vw,76px);line-height:1;letter-spacing:-.02em}
+.d1 .band p span{display:block;text-transform:uppercase;font-weight:500;letter-spacing:0}
+@media(max-width:820px){.d1 .grid{grid-template-columns:1fr 1fr}.d1 .band{aspect-ratio:4/5}.d1 .low{display:none}}
+
+/* ───── 2 · SPLIT ───── */
+.d2 .hero{display:grid;grid-template-columns:2fr 1fr;min-height:100svh;gap:12px;padding:12px}
+.d2 .ph{border-radius:26px;overflow:hidden;position:relative}
+.d2 .ph img{width:100%;height:100%;object-fit:cover}
+.d2 .ph .logo{position:absolute;top:26px;left:30px;color:var(--deep);height:36px}
+.d2 .pn{background:var(--p);color:#fff;border-radius:26px;display:grid;grid-template-rows:auto 1fr;padding:26px clamp(24px,2.6vw,44px) 34px}
+.d2 .pn .top{display:flex;justify-content:flex-end;gap:20px;font-size:15px;align-items:center}
+.d2 .pn .top a:not(.pill):not(.logo){opacity:.8}.d2 .pn .top .logo{margin-right:auto;height:40px;color:#fff}
+.d2 .pn .c{display:grid;align-content:center;gap:22px}
+.d2 h1{font-weight:300;font-size:clamp(38px,3.8vw,64px);line-height:1.02;letter-spacing:-.02em;color:var(--g1)}
+.d2 h1 .sc{font-family:Parisienne,cursive;font-style:normal;font-weight:400;font-size:1.18em;letter-spacing:0;color:#fff;margin-left:.08em}
+.d2 h1 span{display:block;font-weight:500;text-transform:uppercase;color:#fff;letter-spacing:0}
+.d2 .pn p{color:rgba(255,255,255,.78);max-width:22em}
+.d2 .search{box-shadow:none;max-width:340px;padding:5px 5px 5px 16px;gap:8px}.d2 .search svg{width:16px;height:16px}.d2 .search input{font-size:15px}.d2 .search button{background:var(--g);color:var(--deep);padding:9px 18px;font-size:14px}
+.d2 .pn small{font-size:13px;opacity:.7}
+.d2 .cats{padding:clamp(60px,8vw,120px) clamp(18px,3.4vw,56px)}
+.d2 .cats h2{font-weight:300;font-size:clamp(14px,1vw,15px);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:20px}
+.d2 .row{display:grid;grid-template-columns:70px 1fr auto 140px 40px;align-items:center;gap:20px;border-top:1px solid var(--line);padding:22px 0;transition:padding .4s var(--e)}
+.d2 .row:last-child{border-bottom:1px solid var(--line)}
+.d2 .row:hover{padding-left:12px}
+.d2 .row i{font-style:normal;color:var(--p);font-size:15px}
+.d2 .row b{font-weight:500;font-size:clamp(28px,3.4vw,54px);letter-spacing:-.02em;line-height:1}
+.d2 .row em{font-style:normal;color:var(--soft);font-size:15px}
+.d2 .row .pv{display:flex;gap:6px;justify-content:flex-end}
+.d2 .row .pv span{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.d2 .row .pv .ic{width:22px;height:22px}
+.d2 .row svg.ar{width:24px;height:24px;color:var(--p)}
+.d2 .col{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 12px 12px}
+.d2 .col a{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:3/4;display:block}
+.d2 .col img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e)}
+.d2 .col a:hover img{transform:scale(1.03)}
+.d2 .col span{position:absolute;left:18px;bottom:18px;background:#fff;border-radius:99px;padding:8px 16px;font-size:14px}
+.d2 .foot{background:var(--ink);color:#fff;margin:0 12px 12px;border-radius:26px}
+@media(max-width:900px){.d2 .hero{grid-template-columns:1fr}.d2 .ph{aspect-ratio:4/3}.d2 .row{grid-template-columns:40px 1fr 30px}.d2 .row em,.d2 .row .pv{display:none}.d2 .col{grid-template-columns:1fr}}
+
+/* ───── 3 · UNWRAP ───── */
+.d3{background:#fff}
+.d3 .nav{display:grid;grid-template-columns:1fr auto 1fr}
+.d3 .nav .r{justify-content:flex-end}
+.d3 .head{padding:clamp(50px,9vw,150px) clamp(18px,3.4vw,56px) clamp(40px,6vw,90px);display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.d3 h1{font-weight:200;font-size:clamp(46px,8.6vw,150px);line-height:.92;letter-spacing:-.035em}
+.d3 h1 .scr{margin:0 .22em}
+.d3 h1 span{font-weight:500;text-transform:uppercase;letter-spacing:-.01em;color:var(--p)}
+.d3 .side{display:grid;gap:22px;justify-items:start;max-width:300px;padding-bottom:12px}
+.d3 .side .sym{width:44px;color:var(--p)}
+.d3 .side p{color:var(--soft)}
+.d3 .bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(150px,15vw,250px);gap:12px;padding:0 12px}
+.d3 .bento>a{position:relative;border-radius:26px;overflow:hidden;display:block}
+.d3 .bento img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--e)}
+.d3 .bento>a:hover img{transform:scale(1.03)}
+.d3 .lab{position:absolute;left:22px;bottom:20px;font-size:17px;display:flex;gap:10px;align-items:baseline}
+.d3 .lab em{font-style:normal;font-size:13px;opacity:.7}
+.d3 .b1{grid-column:span 7;grid-row:span 2}.d3 .b1 .lab{color:var(--deep)}
+.d3 .b2{grid-column:span 5;background:var(--p);color:#fff;background-image:url(media/svg/pattern-green-on-purple.svg);background-size:520px}
+.d3 .b3{grid-column:span 5;background:var(--mist)}
+.d3 .b3 .ics{position:absolute;inset:20px 24px 56px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;gap:12px;color:var(--p)}
+.d3 .b3 .ics .ic{width:100%;aspect-ratio:1;padding:22%}
+.d3 .b4{grid-column:span 4;grid-row:span 2}.d3 .b4 .lab{color:#fff}
+.d3 .b5{grid-column:span 8;grid-row:span 2}.d3 .b5 .lab{color:var(--deep)}
+.d3 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,60px);padding:clamp(70px,9vw,140px) clamp(18px,3.4vw,56px)}
+.d3 .steps div{border-top:1px solid var(--line);padding-top:20px}
+.d3 .steps i{font-style:normal;color:var(--p);font-size:14px}
+.d3 .steps b{display:block;font-weight:300;font-size:clamp(26px,2.4vw,38px);margin:10px 0 8px;letter-spacing:-.01em}
+.d3 .steps p{color:var(--soft);max-width:20em}
+.d3 .foot{border-top:1px solid var(--line)}
+@media(max-width:900px){.d3 .nav{grid-template-columns:1fr auto}.d3 .nav ul{display:none}.d3 .head{grid-template-columns:1fr}.d3 .bento{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.d3 .bento>a{grid-column:span 2!important;grid-row:span 1!important}.d3 .b1,.d3 .b5{grid-row:span 2!important}.d3 .steps{grid-template-columns:1fr}}
+
+/* ───── 4 · NIGHT BLOOM ───── */
+.d4{background:var(--p);color:#fff}
+.d4 .hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+.d4 .hero::before{content:"";position:absolute;inset:0;background:url(media/svg/pattern-green-on-purple.svg) center/760px;opacity:.16;-webkit-mask:radial-gradient(70% 60% at 50% 55%,transparent 30%,#000 100%);mask:radial-gradient(70% 60% at 50% 55%,transparent 30%,#000 100%)}
+.d4 .nav,.d4 .mid{position:relative}
+.d4 .mid{display:grid;justify-items:center;align-content:center;text-align:center;gap:28px;padding:20px 18px 80px}
+.d4 .sym{width:clamp(110px,11vw,170px);color:var(--g)}
+.d4 h1{font-weight:200;font-size:clamp(40px,5.6vw,92px);line-height:1;letter-spacing:-.03em;color:var(--g1)}
+.d4 .search{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.d4 .search input{color:#fff}.d4 .search input::placeholder{color:rgba(255,255,255,.6)}.d4 .search svg{color:rgba(255,255,255,.7)}
+.d4 .search button{background:var(--g);color:var(--deep)}
+.d4 .pill.g{background:var(--g);color:var(--deep)}
+.d4 .strip{padding:clamp(40px,6vw,90px) 0}
+.d4 .strip h2,.d4 .pack h2{font-weight:300;font-size:clamp(26px,2.6vw,40px);letter-spacing:-.02em;padding:0 clamp(18px,3.4vw,56px);margin-bottom:26px}
+.d4 .rail{display:flex;gap:16px;overflow-x:auto;padding:0 clamp(18px,3.4vw,56px) 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.d4 .rail::-webkit-scrollbar{display:none}
+.d4 .rail>div{flex:0 0 clamp(200px,19vw,290px);scroll-snap-align:start}
+.d4 .rail .asset{color:var(--p)}
+.d4 .rail .meta{color:rgba(255,255,255,.6)}.d4 .rail .meta b{color:#fff}
+.d4 .pack{display:grid;grid-template-columns:3fr 2fr;gap:12px;padding:0 12px}
+.d4 .pack>div{border-radius:26px;overflow:hidden}
+.d4 .pack>div>img{width:100%;height:100%;object-fit:cover}
+.d4 .pk{background:var(--g);color:var(--deep);padding:clamp(28px,4vw,64px);display:grid;align-content:space-between;gap:30px}
+.d4 .pk h2{padding:0;margin:0;font-size:clamp(30px,3.4vw,54px);line-height:1}
+.d4 .pk h2 span{display:block;text-transform:uppercase;font-weight:500;letter-spacing:0}
+.d4 .pk p{color:#2f5040}
+.d4 .plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.d4 .plans>div{border-radius:26px;padding:clamp(26px,3.4vw,52px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.d4 .plans>div:last-child{background:#fff;color:var(--deep);box-shadow:none}
+.d4 .plans b{display:block;font-weight:300;font-size:clamp(30px,3vw,48px);line-height:1}
+.d4 .plans p{opacity:.7;margin-top:8px}
+@media(max-width:900px){.d4 .pack,.d4 .plans{grid-template-columns:1fr}.d4 .pack>div:first-child{aspect-ratio:16/10}.d4 .plans>div{flex-direction:column;align-items:flex-start}}
+
+/* ───── 5 · LIBRARY ───── */
+.d5 .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh;background:var(--mist)}
+.d5 aside{padding:26px 22px;display:flex;flex-direction:column;gap:34px;position:sticky;top:0;height:100vh}
+.d5 aside h3{font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:10px;padding:0 12px}
+.d5 aside ul{list-style:none;display:grid;gap:2px}
+.d5 aside li a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;font-size:15px;transition:background-color .2s}
+.d5 aside li a:hover{background:rgba(255,255,255,.7)}
+.d5 aside li a.on{background:#fff;box-shadow:0 1px 2px rgba(38,50,58,.06)}
+.d5 aside li i{width:10px;height:10px;border-radius:50%;flex:none}
+.d5 aside li em{font-style:normal;margin-left:auto;font-size:13px;color:var(--soft)}
+.d5 aside .up{margin-top:auto;background:#fff;border-radius:18px;padding:18px;display:grid;gap:12px;font-size:14px;color:var(--soft)}
+.d5 aside .up b{color:var(--deep);font-weight:500;font-size:16px}
+.d5 .app>*,.d5 .tb .search{min-width:0}
+.d5 main.m{padding:18px 18px 40px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
+.d5 .tb{display:flex;align-items:center;gap:14px}
+.d5 .tb .search{max-width:none;box-shadow:0 1px 2px rgba(38,50,58,.06);padding:6px 6px 6px 20px}
+.d5 .tb .search button{padding:9px 18px}
+.d5 .tb .av{width:42px;height:42px;border-radius:50%;background:var(--p);color:var(--g1);display:grid;place-items:center;flex:none}
+.d5 .tb .av svg{width:16px}
+.d5 .ban{position:relative;border-radius:26px;overflow:hidden;min-height:clamp(300px,34vw,460px);display:grid;align-content:end;padding:clamp(26px,3.4vw,52px)}
+.d5 .ban>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.d5 .ban>div{position:relative;color:#fff;display:grid;gap:20px;justify-items:start}
+.d5 .ban h1{font-weight:300;font-size:clamp(34px,4.4vw,72px);line-height:1;letter-spacing:-.02em}
+.d5 .ban h1 span{display:block;text-transform:uppercase;font-weight:500;letter-spacing:0}
+.d5 .tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.d5 .tabs a{padding:8px 16px;border-radius:99px;font-size:14px;color:var(--soft)}
+.d5 .tabs a.on{background:var(--deep);color:#fff}
+.d5 .tabs span{margin-left:auto;font-size:14px;color:var(--soft)}
+.d5 .mas{columns:4 220px;column-gap:14px}
+.d5 .mas>div{break-inside:avoid;margin-bottom:14px}
+.d5 .mas .asset{aspect-ratio:auto;height:var(--h,240px)}
+.d5 .mas img{width:100%;border-radius:20px}
+@media(max-width:900px){.d5 .app{grid-template-columns:1fr}.d5 aside{position:static;height:auto;flex-direction:row;gap:12px;overflow-x:auto;padding:16px}.d5 aside>div:not(.logo),.d5 aside .up{display:none}.d5 main.m{padding:0 12px 40px}.d5 .mas{columns:2 140px}}
+</style>
+<meta name="robots" content="noindex">
+<style>/* fonts: local copies */
+/* latin-ext */
+@font-face {
+  font-family: 'Syncopate';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/syncopate-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Syncopate';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/syncopate-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+</head>
+<body>
+
+<!-- ═════════ OVERVIEW ═════════ -->
+<section class="ov">
+  <div class="ov-h">
+    <h1>Cocoon Stock<br>קייס לא רע</h1>
+    <p>The full case, the posters, five sketches for the case hero and five homepage directions. Open any card to see the full page.</p>
+  </div>
+  <a class="ov-c ov-case" href="./"><div class="ov-f"><iframe data-src="./" title="Case" loading="lazy" tabindex="-1"></iframe></div><div class="ov-t"><b>Case</b><span>Cocoon Stock · Brand identity</span><em>The whole case, opens in full</em></div></a>
+  <h2 class="ov-s">Posters · 4</h2>
+  <div class="ov-p">
+    <a href="media/posters2/n2h.jpg" target="_blank"><img src="media/posters2/n2h.jpg" alt="Poster 1: make your designs come alive on purple"><span><b>1</b>Make</span></a>
+    <a href="media/posters2/n3i.jpg" target="_blank"><img src="media/posters2/n3i.jpg" alt="Poster 2: the mark in a green cocoon over bring your products to life on purple"><span><b>2</b>Split</span></a>
+    <a href="media/posters2/n4i.jpg" target="_blank"><img src="media/posters2/n4i.jpg" alt="Poster 3: green, a purple mark, something is about to come alive"><span><b>3</b>Idea</span></a>
+    <a href="media/posters2/n5f.jpg" target="_blank"><img src="media/posters2/n5f.jpg" alt="Poster 4: the slogan inside a green cocoon oval on purple"><span><b>4</b>Window</span></a>
+  </div>
+  <h2 class="ov-s">Case hero · 5 sketches</h2>
+  <div class="ov-g" style="margin-bottom:clamp(40px,5vw,72px)">
+    <a class="ov-c" href="hero.html#1"><div class="ov-f"><iframe data-src="hero.html?solo=1#1" title="Hero sketch 1" loading="lazy" tabindex="-1"></iframe></div><div class="ov-t"><b>1</b><span>Wind</span><em>The mark, huge, leaves the corner</em></div></a>
+    <a class="ov-c" href="hero.html#2"><div class="ov-f"><iframe data-src="hero.html?solo=1#2" title="Hero sketch 2" loading="lazy" tabindex="-1"></iframe></div><div class="ov-t"><b>2</b><span>Egg</span><em>A purple cocoon, the screen rests on it</em></div></a>
+    <a class="ov-c" href="hero.html#3"><div class="ov-f"><iframe data-src="hero.html?solo=1#3" title="Hero sketch 3" loading="lazy" tabindex="-1"></iframe></div><div class="ov-t"><b>3</b><span>Thread</span><em>One thread goes round the screen</em></div></a>
+    <a class="ov-c" href="hero.html#4"><div class="ov-f"><iframe data-src="hero.html?solo=1#4" title="Hero sketch 4" loading="lazy" tabindex="-1"></iframe></div><div class="ov-t"><b>4</b><span>Hatch</span><em>The screen comes out of the cocoon</em></div></a>
+    <a class="ov-c" href="hero.html#5"><div class="ov-f"><iframe data-src="hero.html?solo=1#5" title="Hero sketch 5" loading="lazy" tabindex="-1"></iframe></div><div class="ov-t"><b>5</b><span>Split</span><em>Two tiles, like the homepage</em></div></a>
+  </div>
+  <h2 class="ov-s">Homepage</h2>
+  <div class="ov-g">
+    <a class="ov-c" href="#1"><div class="ov-f"><iframe data-src="?solo=1#1" title="Sketch 1" loading="lazy" tabindex="-1"></iframe></div><div class="ov-t"><b>1</b><span>Silk</span><em>Green field, the mark winds, search first</em></div></a>
+    <a class="ov-c" href="#2"><div class="ov-f"><iframe data-src="?solo=1#2" title="Sketch 2" loading="lazy" tabindex="-1"></iframe></div><div class="ov-t"><b>2</b><span>Split</span><em>2/3 photo, 1/3 purple</em></div></a>
+    <a class="ov-c" href="#3"><div class="ov-f"><iframe data-src="?solo=1#3" title="Sketch 3" loading="lazy" tabindex="-1"></iframe></div><div class="ov-t"><b>3</b><span>Unwrap</span><em>White, big type, bento</em></div></a>
+    <a class="ov-c" href="#4"><div class="ov-f"><iframe data-src="?solo=1#4" title="Sketch 4" loading="lazy" tabindex="-1"></iframe></div><div class="ov-t"><b>4</b><span>Night bloom</span><em>Purple field, green mark</em></div></a>
+    <a class="ov-c" href="#5"><div class="ov-f"><iframe data-src="?solo=1#5" title="Sketch 5" loading="lazy" tabindex="-1"></iframe></div><div class="ov-t"><b>5</b><span>Library</span><em>Portal with a sidebar</em></div></a>
+  </div>
+</section>
+
+<nav class="bar" aria-label="Sketches"><a class="all" href="#">← All designs</a><a href="#1">1</a><a href="#2">2</a><a href="#3">3</a><a href="#4">4</a><a href="#5">5</a></nav>
+
+<!-- ═════════ 1 · SILK ═════════ -->
+<main class="d d1" data-n="1">
+  <header class="hero">
+    <div class="nav">
+      <a class="logo" href="#1" style="color:var(--deep)"><svg viewBox="494.54 121.7 214.27 86.6" fill="none" aria-label="Cocoon Stock"><g id="h1_Logo / Horizontal">
+<g id="h1_symbol_3">
+<path id="h1_Vector_24" d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z" stroke-width="3" stroke="currentColor" />
+<g clip-path="url(#h1_ovC)">
+<path id="h1_Vector_25" d="M495.549 160.437C505.083 144.329 520.37 133.888 537.599 133.888C539.352 133.888 541.08 133.995 542.783 134.205" stroke-width="3" stroke="currentColor" />
+<path id="h1_Vector_26" d="M550.783 174.743C539.43 168.244 525.665 167.089 513.541 172.867C507.293 175.844 502.209 180.314 498.464 185.713" stroke-width="3" stroke="currentColor" />
+<path id="h1_Vector_27" d="M541.47 198.307C535.652 191.206 527.42 186.138 517.771 184.534C511.14 183.433 504.616 184.097 498.649 186.183" stroke-width="3" stroke="currentColor" />
+<path id="h1_Vector_28" d="M551.197 158.425C543.807 146.883 531.766 139.274 518.046 139.031C511.266 138.911 504.833 140.606 499.122 143.707" stroke-width="3" stroke="currentColor" />
+<path id="h1_Vector_29" d="M495.716 164.505C507.609 156.575 522.072 154.377 534.843 159.952C541.421 162.822 546.786 167.42 550.749 173.132" stroke-width="3" stroke="currentColor" />
+</g>
+</g>
+<g id="h1_wordmark" clip-path="url(#h1_clip3_0_1)">
+<g id="h1_cocoon_2">
+<path id="h1_Vector_30" d="M586.323 162.62C584.423 162.62 582.713 162.19 581.193 161.32C579.673 160.44 578.473 159.26 577.583 157.77C576.713 156.28 576.273 154.62 576.273 152.79C576.273 150.94 576.713 149.28 577.583 147.8C578.473 146.33 579.673 145.16 581.193 144.32C582.713 143.47 584.423 143.04 586.323 143.04C587.793 143.04 589.173 143.3 590.433 143.83C591.703 144.37 592.773 145.11 593.653 146.07L591.713 147.99C591.053 147.27 590.263 146.72 589.333 146.33C588.423 145.95 587.413 145.76 586.323 145.76C584.973 145.76 583.763 146.07 582.693 146.68C581.633 147.28 580.793 148.11 580.193 149.16C579.593 150.22 579.293 151.42 579.293 152.79C579.293 154.14 579.593 155.36 580.193 156.44C580.793 157.52 581.633 158.36 582.693 158.98C583.763 159.59 584.973 159.9 586.323 159.9C587.413 159.9 588.433 159.71 589.363 159.32C590.303 158.94 591.113 158.38 591.793 157.66L593.723 159.54C592.823 160.52 591.723 161.28 590.443 161.82C589.173 162.35 587.793 162.62 586.323 162.62Z" fill="currentColor" />
+<path id="h1_Vector_31" d="M606.653 162.62C604.753 162.62 603.053 162.18 601.543 161.3C600.043 160.42 598.843 159.23 597.943 157.74C597.053 156.24 596.603 154.58 596.603 152.74C596.603 150.93 597.053 149.3 597.943 147.83C598.843 146.37 600.043 145.2 601.543 144.33C603.053 143.47 604.753 143.04 606.653 143.04C608.513 143.04 610.203 143.47 611.733 144.32C613.263 145.16 614.463 146.33 615.353 147.8C616.253 149.28 616.693 150.93 616.693 152.74C616.693 154.61 616.253 156.28 615.353 157.76C614.463 159.24 613.263 160.42 611.733 161.3C610.203 162.18 608.513 162.62 606.653 162.62ZM606.653 159.9C607.993 159.9 609.203 159.59 610.273 158.98C611.343 158.36 612.183 157.51 612.773 156.41C613.373 155.32 613.683 154.1 613.683 152.74C613.683 151.41 613.373 150.22 612.763 149.16C612.143 148.11 611.303 147.28 610.243 146.68C609.193 146.07 607.993 145.76 606.653 145.76C605.303 145.76 604.093 146.07 603.023 146.68C601.963 147.28 601.123 148.11 600.523 149.16C599.923 150.22 599.623 151.41 599.623 152.74C599.623 154.13 599.923 155.36 600.523 156.44C601.123 157.52 601.963 158.36 603.023 158.98C604.093 159.59 605.303 159.9 606.653 159.9Z" fill="currentColor" />
+<path id="h1_Vector_32" d="M630.523 162.62C628.623 162.62 626.913 162.19 625.393 161.32C623.873 160.44 622.673 159.26 621.783 157.77C620.913 156.28 620.473 154.62 620.473 152.79C620.473 150.94 620.913 149.28 621.783 147.8C622.673 146.33 623.873 145.16 625.393 144.32C626.913 143.47 628.623 143.04 630.523 143.04C631.993 143.04 633.373 143.3 634.633 143.83C635.903 144.37 636.973 145.11 637.853 146.07L635.913 147.99C635.253 147.27 634.463 146.72 633.533 146.33C632.623 145.95 631.613 145.76 630.523 145.76C629.173 145.76 627.963 146.07 626.893 146.68C625.833 147.28 624.993 148.11 624.393 149.16C623.793 150.22 623.493 151.42 623.493 152.79C623.493 154.14 623.793 155.36 624.393 156.44C624.993 157.52 625.833 158.36 626.893 158.98C627.963 159.59 629.173 159.9 630.523 159.9C631.613 159.9 632.633 159.71 633.563 159.32C634.503 158.94 635.313 158.38 635.993 157.66L637.923 159.54C637.023 160.52 635.923 161.28 634.643 161.82C633.373 162.35 631.993 162.62 630.523 162.62Z" fill="currentColor" />
+<path id="h1_Vector_33" d="M650.843 162.62C648.943 162.62 647.243 162.18 645.733 161.3C644.233 160.42 643.033 159.23 642.133 157.74C641.243 156.24 640.793 154.58 640.793 152.74C640.793 150.93 641.243 149.3 642.133 147.83C643.033 146.37 644.233 145.2 645.733 144.33C647.243 143.47 648.943 143.04 650.843 143.04C652.703 143.04 654.393 143.47 655.923 144.32C657.453 145.16 658.653 146.33 659.543 147.8C660.443 149.28 660.883 150.93 660.883 152.74C660.883 154.61 660.443 156.28 659.543 157.76C658.653 159.24 657.453 160.42 655.923 161.3C654.393 162.18 652.703 162.62 650.843 162.62ZM650.843 159.9C652.183 159.9 653.393 159.59 654.463 158.98C655.533 158.36 656.373 157.51 656.963 156.41C657.563 155.32 657.873 154.1 657.873 152.74C657.873 151.41 657.563 150.22 656.953 149.16C656.333 148.11 655.493 147.28 654.433 146.68C653.383 146.07 652.183 145.76 650.843 145.76C649.493 145.76 648.283 146.07 647.213 146.68C646.153 147.28 645.313 148.11 644.713 149.16C644.113 150.22 643.813 151.41 643.813 152.74C643.813 154.13 644.113 155.36 644.713 156.44C645.313 157.52 646.153 158.36 647.213 158.98C648.283 159.59 649.493 159.9 650.843 159.9Z" fill="currentColor" />
+<path id="h1_Vector_34" d="M674.713 162.62C672.813 162.62 671.113 162.18 669.603 161.3C668.103 160.42 666.903 159.23 666.003 157.74C665.113 156.24 664.663 154.58 664.663 152.74C664.663 150.93 665.113 149.3 666.003 147.83C666.903 146.37 668.103 145.2 669.603 144.33C671.113 143.47 672.813 143.04 674.713 143.04C676.573 143.04 678.263 143.47 679.793 144.32C681.323 145.16 682.523 146.33 683.413 147.8C684.313 149.28 684.753 150.93 684.753 152.74C684.753 154.61 684.313 156.28 683.413 157.76C682.523 159.24 681.323 160.42 679.793 161.3C678.263 162.18 676.573 162.62 674.713 162.62ZM674.713 159.9C676.053 159.9 677.263 159.59 678.333 158.98C679.403 158.36 680.243 157.51 680.833 156.41C681.433 155.32 681.743 154.1 681.743 152.74C681.743 151.41 681.433 150.22 680.823 149.16C680.203 148.11 679.363 147.28 678.303 146.68C677.253 146.07 676.053 145.76 674.713 145.76C673.363 145.76 672.153 146.07 671.083 146.68C670.023 147.28 669.183 148.11 668.583 149.16C667.983 150.22 667.683 151.41 667.683 152.74C667.683 154.13 667.983 155.36 668.583 156.44C669.183 157.52 670.023 158.36 671.083 158.98C672.153 159.59 673.363 159.9 674.713 159.9Z" fill="currentColor" />
+<path id="h1_Vector_35" d="M703.893 162.21V151.18C703.893 149.55 703.383 148.23 702.363 147.21C701.353 146.18 700.023 145.66 698.373 145.66C697.283 145.66 696.303 145.9 695.453 146.37C694.603 146.83 693.923 147.48 693.423 148.3C692.933 149.13 692.693 150.08 692.693 151.15L691.373 150.43C691.373 149.01 691.723 147.75 692.413 146.63C693.093 145.51 694.023 144.63 695.203 143.99C696.383 143.36 697.713 143.04 699.203 143.04C700.683 143.04 701.993 143.39 703.143 144.09C704.303 144.77 705.193 145.71 705.843 146.88C706.493 148.05 706.813 149.33 706.813 150.71V162.21H703.893ZM689.773 162.21V143.43H692.693V162.21H689.773Z" fill="currentColor" />
+</g>
+<g id="h1_stock_2">
+<path id="h1_Vector_36" d="M580.113 186.96C579.593 186.96 579.093 186.89 578.613 186.76C578.133 186.62 577.693 186.42 577.303 186.17C576.913 185.91 576.573 185.6 576.273 185.26L577.213 184.34C577.593 184.8 578.033 185.14 578.523 185.35C579.013 185.57 579.553 185.68 580.163 185.68C580.783 185.68 581.283 185.56 581.643 185.32C582.013 185.08 582.193 184.75 582.193 184.32C582.193 183.93 582.063 183.62 581.803 183.4C581.553 183.18 581.213 183.01 580.803 182.87C580.393 182.72 579.963 182.59 579.523 182.46C579.073 182.33 578.643 182.17 578.243 181.98C577.833 181.78 577.493 181.52 577.243 181.18C576.983 180.84 576.853 180.38 576.853 179.81C576.853 179.28 576.983 178.82 577.253 178.43C577.523 178.04 577.903 177.73 578.393 177.51C578.893 177.29 579.493 177.18 580.193 177.18C580.923 177.18 581.573 177.31 582.163 177.56C582.753 177.81 583.233 178.18 583.603 178.67L582.643 179.59C582.373 179.24 582.023 178.96 581.583 178.76C581.153 178.55 580.673 178.45 580.133 178.45C579.513 178.45 579.043 178.57 578.723 178.81C578.403 179.04 578.243 179.34 578.243 179.71C578.243 180.07 578.373 180.35 578.633 180.56C578.893 180.77 579.223 180.93 579.633 181.06C580.033 181.18 580.463 181.31 580.913 181.45C581.373 181.57 581.803 181.74 582.213 181.95C582.623 182.15 582.963 182.42 583.213 182.78C583.463 183.13 583.603 183.6 583.603 184.2C583.603 185.04 583.283 185.71 582.663 186.21C582.033 186.71 581.183 186.96 580.113 186.96Z" fill="currentColor" />
+<path id="h1_Vector_37" d="M587.603 186.76V173.42H589.073V186.76H587.603ZM585.183 178.65V177.37H591.493V178.65H585.183Z" fill="currentColor" />
+<path id="h1_Vector_38" d="M597.743 186.96C596.793 186.96 595.943 186.74 595.183 186.31C594.433 185.86 593.833 185.27 593.383 184.53C592.953 183.78 592.733 182.94 592.733 182.03C592.733 181.12 592.953 180.3 593.383 179.57C593.833 178.85 594.433 178.27 595.183 177.84C595.943 177.4 596.793 177.18 597.743 177.18C598.683 177.18 599.533 177.4 600.293 177.82C601.053 178.24 601.653 178.82 602.093 179.56C602.533 180.3 602.763 181.12 602.763 182.03C602.763 182.96 602.533 183.8 602.093 184.54C601.653 185.27 601.053 185.86 600.293 186.31C599.533 186.74 598.683 186.96 597.743 186.96ZM597.743 185.6C598.423 185.6 599.023 185.46 599.563 185.15C600.093 184.84 600.503 184.41 600.813 183.87C601.113 183.32 601.263 182.71 601.263 182.03C601.263 181.36 601.103 180.77 600.793 180.24C600.493 179.71 600.073 179.3 599.543 178.99C599.023 178.68 598.423 178.53 597.743 178.53C597.063 178.53 596.463 178.68 595.933 178.99C595.403 179.3 594.983 179.71 594.683 180.24C594.383 180.77 594.233 181.36 594.233 182.03C594.233 182.72 594.383 183.35 594.683 183.88C594.983 184.42 595.403 184.84 595.933 185.15C596.463 185.46 597.063 185.6 597.743 185.6Z" fill="currentColor" />
+<path id="h1_Vector_39" d="M609.683 186.96C608.733 186.96 607.883 186.75 607.123 186.32C606.363 185.88 605.763 185.3 605.323 184.56C604.893 183.81 604.673 182.97 604.673 182.04C604.673 181.13 604.893 180.3 605.323 179.56C605.763 178.82 606.363 178.24 607.123 177.82C607.883 177.4 608.733 177.18 609.683 177.18C610.423 177.18 611.113 177.32 611.733 177.59C612.363 177.85 612.903 178.22 613.343 178.7L612.393 179.65C612.053 179.3 611.663 179.02 611.203 178.82C610.743 178.63 610.233 178.53 609.683 178.53C609.003 178.53 608.403 178.68 607.873 178.99C607.343 179.3 606.923 179.71 606.623 180.24C606.323 180.77 606.173 181.37 606.173 182.04C606.173 182.73 606.323 183.35 606.623 183.88C606.923 184.42 607.343 184.84 607.873 185.15C608.403 185.46 609.003 185.6 609.683 185.6C610.233 185.6 610.743 185.51 611.203 185.32C611.673 185.13 612.073 184.85 612.423 184.48L613.393 185.42C612.943 185.92 612.393 186.3 611.753 186.57C611.113 186.83 610.423 186.96 609.683 186.96Z" fill="currentColor" />
+<path id="h1_Vector_40" d="M621.893 186.76L616.943 181.95L621.803 177.37H623.603L618.303 182.32L618.363 181.51L623.803 186.76H621.893ZM615.633 186.76V172.62H617.103V186.76H615.633Z" fill="currentColor" />
+</g>
+</g>
+</g>
+<defs><clipPath id="h1_ovC"><path d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z"/></clipPath><clipPath id="h1_clip2_0_1">
+<rect width="57.7333" height="86.6" fill="currentColor" transform="translate(494.54 121.7)" />
+</clipPath>
+<clipPath id="h1_clip3_0_1">
+<rect width="134.54" height="47.92" fill="currentColor" transform="translate(574.273 141.04)" />
+</clipPath>
+</defs></svg></a>
+      <ul><li><a href="#1">Library</a></li><li><a href="#1">Collections</a></li><li><a href="#1">Free</a></li><li><a href="#1">Pricing</a></li></ul>
+      <div class="r"><a class="lnk" href="#1">Sign in</a><a class="pill p" href="#1">Join</a></div>
+    </div>
+    <div class="mid">
+      <div class="sym draw"><svg viewBox="60 60 140 210" fill="none" aria-label="Cocoon Stock"><g id="h10_Logo / Symbol">
+<g id="h10_symbol">
+<path id="h10_Vector" d="M198.019 165C198.019 221.89 167.569 268 130.019 268C92.4593 268 62.0193 221.89 62.0193 165C62.0193 108.11 92.4593 62 130.019 62C167.569 62 198.019 108.11 198.019 165Z" pathLength="1" stroke-width="6" stroke="currentColor" />
+<g clip-path="url(#h10_ovA)">
+<path id="h10_Vector_2" d="M62.4468 153.935C85.5668 114.875 122.637 89.5546 164.417 89.5546C168.667 89.5546 172.857 89.8146 176.987 90.3246" pathLength="1" stroke-width="6" stroke="currentColor" />
+<path id="h10_Vector_3" d="M196.386 188.627C168.856 172.867 135.476 170.067 106.076 184.077C90.9265 191.297 78.5965 202.137 69.5165 215.227" pathLength="1" stroke-width="6" stroke="currentColor" />
+<path id="h10_Vector_4" d="M173.803 245.769C159.693 228.549 139.733 216.259 116.333 212.369C100.253 209.699 84.4334 211.309 69.9634 216.369" pathLength="1" stroke-width="6" stroke="currentColor" />
+<path id="h10_Vector_5" d="M197.391 149.057C179.471 121.067 150.271 102.617 117.001 102.027C100.561 101.737 84.9606 105.847 71.1106 113.367" pathLength="1" stroke-width="6" stroke="currentColor" />
+<path id="h10_Vector_6" d="M62.8527 163.799C91.6927 144.569 126.763 139.239 157.733 152.759C173.683 159.719 186.693 170.869 196.303 184.719" pathLength="1" stroke-width="6" stroke="currentColor" />
+</g>
+</g>
+</g>
+<defs><clipPath id="h10_ovA"><path d="M198.019 165C198.019 221.89 167.569 268 130.019 268C92.4593 268 62.0193 221.89 62.0193 165C62.0193 108.11 92.4593 62 130.019 62C167.569 62 198.019 108.11 198.019 165Z"/></clipPath><clipPath id="h10_clip0_0_1">
+<rect width="140" height="210" fill="currentColor" transform="translate(60 60)" />
+</clipPath>
+</defs></svg></div>
+      <h1>Something is about to come alive.</h1>
+      <p class="sub">A library of vector assets for designers.</p>
+      <form class="search" onsubmit="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input placeholder="Search icons, illustrations, patterns" aria-label="Search"><button>Search</button></form>
+      <div class="chips"><a href="#1">Icons</a><a href="#1">Illustrations</a><a href="#1">Patterns</a><a href="#1">Backgrounds</a><a href="#1">Mockups</a></div>
+    </div>
+    <div class="low"><span>Vector · SVG · AI · Figma</span><span>New every week</span></div>
+  </header>
+  <section class="sec">
+    <div class="sh"><h2>Fresh from the cocoon</h2><a href="#1">See all →</a></div>
+    <div class="grid" data-assets="8" data-style="silk"></div>
+  </section>
+  <div class="band"><img src="media/img/bg-purple.jpg" alt="Purple silk cocoons" loading="lazy"><p>make your <span>designs</span><img class="scr" src="media/svg/script-come-g.svg" alt="come">alive</p></div>
+  <footer class="foot"><a class="logo" href="#1" style="height:26px;color:var(--p)"><svg viewBox="494.54 121.7 214.27 86.6" fill="none" aria-label="Cocoon Stock"><g id="h2_Logo / Horizontal">
+<g id="h2_symbol_3">
+<path id="h2_Vector_24" d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z" stroke-width="3" stroke="currentColor" />
+<g clip-path="url(#h2_ovC)">
+<path id="h2_Vector_25" d="M495.549 160.437C505.083 144.329 520.37 133.888 537.599 133.888C539.352 133.888 541.08 133.995 542.783 134.205" stroke-width="3" stroke="currentColor" />
+<path id="h2_Vector_26" d="M550.783 174.743C539.43 168.244 525.665 167.089 513.541 172.867C507.293 175.844 502.209 180.314 498.464 185.713" stroke-width="3" stroke="currentColor" />
+<path id="h2_Vector_27" d="M541.47 198.307C535.652 191.206 527.42 186.138 517.771 184.534C511.14 183.433 504.616 184.097 498.649 186.183" stroke-width="3" stroke="currentColor" />
+<path id="h2_Vector_28" d="M551.197 158.425C543.807 146.883 531.766 139.274 518.046 139.031C511.266 138.911 504.833 140.606 499.122 143.707" stroke-width="3" stroke="currentColor" />
+<path id="h2_Vector_29" d="M495.716 164.505C507.609 156.575 522.072 154.377 534.843 159.952C541.421 162.822 546.786 167.42 550.749 173.132" stroke-width="3" stroke="currentColor" />
+</g>
+</g>
+<g id="h2_wordmark" clip-path="url(#h2_clip3_0_1)">
+<g id="h2_cocoon_2">
+<path id="h2_Vector_30" d="M586.323 162.62C584.423 162.62 582.713 162.19 581.193 161.32C579.673 160.44 578.473 159.26 577.583 157.77C576.713 156.28 576.273 154.62 576.273 152.79C576.273 150.94 576.713 149.28 577.583 147.8C578.473 146.33 579.673 145.16 581.193 144.32C582.713 143.47 584.423 143.04 586.323 143.04C587.793 143.04 589.173 143.3 590.433 143.83C591.703 144.37 592.773 145.11 593.653 146.07L591.713 147.99C591.053 147.27 590.263 146.72 589.333 146.33C588.423 145.95 587.413 145.76 586.323 145.76C584.973 145.76 583.763 146.07 582.693 146.68C581.633 147.28 580.793 148.11 580.193 149.16C579.593 150.22 579.293 151.42 579.293 152.79C579.293 154.14 579.593 155.36 580.193 156.44C580.793 157.52 581.633 158.36 582.693 158.98C583.763 159.59 584.973 159.9 586.323 159.9C587.413 159.9 588.433 159.71 589.363 159.32C590.303 158.94 591.113 158.38 591.793 157.66L593.723 159.54C592.823 160.52 591.723 161.28 590.443 161.82C589.173 162.35 587.793 162.62 586.323 162.62Z" fill="currentColor" />
+<path id="h2_Vector_31" d="M606.653 162.62C604.753 162.62 603.053 162.18 601.543 161.3C600.043 160.42 598.843 159.23 597.943 157.74C597.053 156.24 596.603 154.58 596.603 152.74C596.603 150.93 597.053 149.3 597.943 147.83C598.843 146.37 600.043 145.2 601.543 144.33C603.053 143.47 604.753 143.04 606.653 143.04C608.513 143.04 610.203 143.47 611.733 144.32C613.263 145.16 614.463 146.33 615.353 147.8C616.253 149.28 616.693 150.93 616.693 152.74C616.693 154.61 616.253 156.28 615.353 157.76C614.463 159.24 613.263 160.42 611.733 161.3C610.203 162.18 608.513 162.62 606.653 162.62ZM606.653 159.9C607.993 159.9 609.203 159.59 610.273 158.98C611.343 158.36 612.183 157.51 612.773 156.41C613.373 155.32 613.683 154.1 613.683 152.74C613.683 151.41 613.373 150.22 612.763 149.16C612.143 148.11 611.303 147.28 610.243 146.68C609.193 146.07 607.993 145.76 606.653 145.76C605.303 145.76 604.093 146.07 603.023 146.68C601.963 147.28 601.123 148.11 600.523 149.16C599.923 150.22 599.623 151.41 599.623 152.74C599.623 154.13 599.923 155.36 600.523 156.44C601.123 157.52 601.963 158.36 603.023 158.98C604.093 159.59 605.303 159.9 606.653 159.9Z" fill="currentColor" />
+<path id="h2_Vector_32" d="M630.523 162.62C628.623 162.62 626.913 162.19 625.393 161.32C623.873 160.44 622.673 159.26 621.783 157.77C620.913 156.28 620.473 154.62 620.473 152.79C620.473 150.94 620.913 149.28 621.783 147.8C622.673 146.33 623.873 145.16 625.393 144.32C626.913 143.47 628.623 143.04 630.523 143.04C631.993 143.04 633.373 143.3 634.633 143.83C635.903 144.37 636.973 145.11 637.853 146.07L635.913 147.99C635.253 147.27 634.463 146.72 633.533 146.33C632.623 145.95 631.613 145.76 630.523 145.76C629.173 145.76 627.963 146.07 626.893 146.68C625.833 147.28 624.993 148.11 624.393 149.16C623.793 150.22 623.493 151.42 623.493 152.79C623.493 154.14 623.793 155.36 624.393 156.44C624.993 157.52 625.833 158.36 626.893 158.98C627.963 159.59 629.173 159.9 630.523 159.9C631.613 159.9 632.633 159.71 633.563 159.32C634.503 158.94 635.313 158.38 635.993 157.66L637.923 159.54C637.023 160.52 635.923 161.28 634.643 161.82C633.373 162.35 631.993 162.62 630.523 162.62Z" fill="currentColor" />
+<path id="h2_Vector_33" d="M650.843 162.62C648.943 162.62 647.243 162.18 645.733 161.3C644.233 160.42 643.033 159.23 642.133 157.74C641.243 156.24 640.793 154.58 640.793 152.74C640.793 150.93 641.243 149.3 642.133 147.83C643.033 146.37 644.233 145.2 645.733 144.33C647.243 143.47 648.943 143.04 650.843 143.04C652.703 143.04 654.393 143.47 655.923 144.32C657.453 145.16 658.653 146.33 659.543 147.8C660.443 149.28 660.883 150.93 660.883 152.74C660.883 154.61 660.443 156.28 659.543 157.76C658.653 159.24 657.453 160.42 655.923 161.3C654.393 162.18 652.703 162.62 650.843 162.62ZM650.843 159.9C652.183 159.9 653.393 159.59 654.463 158.98C655.533 158.36 656.373 157.51 656.963 156.41C657.563 155.32 657.873 154.1 657.873 152.74C657.873 151.41 657.563 150.22 656.953 149.16C656.333 148.11 655.493 147.28 654.433 146.68C653.383 146.07 652.183 145.76 650.843 145.76C649.493 145.76 648.283 146.07 647.213 146.68C646.153 147.28 645.313 148.11 644.713 149.16C644.113 150.22 643.813 151.41 643.813 152.74C643.813 154.13 644.113 155.36 644.713 156.44C645.313 157.52 646.153 158.36 647.213 158.98C648.283 159.59 649.493 159.9 650.843 159.9Z" fill="currentColor" />
+<path id="h2_Vector_34" d="M674.713 162.62C672.813 162.62 671.113 162.18 669.603 161.3C668.103 160.42 666.903 159.23 666.003 157.74C665.113 156.24 664.663 154.58 664.663 152.74C664.663 150.93 665.113 149.3 666.003 147.83C666.903 146.37 668.103 145.2 669.603 144.33C671.113 143.47 672.813 143.04 674.713 143.04C676.573 143.04 678.263 143.47 679.793 144.32C681.323 145.16 682.523 146.33 683.413 147.8C684.313 149.28 684.753 150.93 684.753 152.74C684.753 154.61 684.313 156.28 683.413 157.76C682.523 159.24 681.323 160.42 679.793 161.3C678.263 162.18 676.573 162.62 674.713 162.62ZM674.713 159.9C676.053 159.9 677.263 159.59 678.333 158.98C679.403 158.36 680.243 157.51 680.833 156.41C681.433 155.32 681.743 154.1 681.743 152.74C681.743 151.41 681.433 150.22 680.823 149.16C680.203 148.11 679.363 147.28 678.303 146.68C677.253 146.07 676.053 145.76 674.713 145.76C673.363 145.76 672.153 146.07 671.083 146.68C670.023 147.28 669.183 148.11 668.583 149.16C667.983 150.22 667.683 151.41 667.683 152.74C667.683 154.13 667.983 155.36 668.583 156.44C669.183 157.52 670.023 158.36 671.083 158.98C672.153 159.59 673.363 159.9 674.713 159.9Z" fill="currentColor" />
+<path id="h2_Vector_35" d="M703.893 162.21V151.18C703.893 149.55 703.383 148.23 702.363 147.21C701.353 146.18 700.023 145.66 698.373 145.66C697.283 145.66 696.303 145.9 695.453 146.37C694.603 146.83 693.923 147.48 693.423 148.3C692.933 149.13 692.693 150.08 692.693 151.15L691.373 150.43C691.373 149.01 691.723 147.75 692.413 146.63C693.093 145.51 694.023 144.63 695.203 143.99C696.383 143.36 697.713 143.04 699.203 143.04C700.683 143.04 701.993 143.39 703.143 144.09C704.303 144.77 705.193 145.71 705.843 146.88C706.493 148.05 706.813 149.33 706.813 150.71V162.21H703.893ZM689.773 162.21V143.43H692.693V162.21H689.773Z" fill="currentColor" />
+</g>
+<g id="h2_stock_2">
+<path id="h2_Vector_36" d="M580.113 186.96C579.593 186.96 579.093 186.89 578.613 186.76C578.133 186.62 577.693 186.42 577.303 186.17C576.913 185.91 576.573 185.6 576.273 185.26L577.213 184.34C577.593 184.8 578.033 185.14 578.523 185.35C579.013 185.57 579.553 185.68 580.163 185.68C580.783 185.68 581.283 185.56 581.643 185.32C582.013 185.08 582.193 184.75 582.193 184.32C582.193 183.93 582.063 183.62 581.803 183.4C581.553 183.18 581.213 183.01 580.803 182.87C580.393 182.72 579.963 182.59 579.523 182.46C579.073 182.33 578.643 182.17 578.243 181.98C577.833 181.78 577.493 181.52 577.243 181.18C576.983 180.84 576.853 180.38 576.853 179.81C576.853 179.28 576.983 178.82 577.253 178.43C577.523 178.04 577.903 177.73 578.393 177.51C578.893 177.29 579.493 177.18 580.193 177.18C580.923 177.18 581.573 177.31 582.163 177.56C582.753 177.81 583.233 178.18 583.603 178.67L582.643 179.59C582.373 179.24 582.023 178.96 581.583 178.76C581.153 178.55 580.673 178.45 580.133 178.45C579.513 178.45 579.043 178.57 578.723 178.81C578.403 179.04 578.243 179.34 578.243 179.71C578.243 180.07 578.373 180.35 578.633 180.56C578.893 180.77 579.223 180.93 579.633 181.06C580.033 181.18 580.463 181.31 580.913 181.45C581.373 181.57 581.803 181.74 582.213 181.95C582.623 182.15 582.963 182.42 583.213 182.78C583.463 183.13 583.603 183.6 583.603 184.2C583.603 185.04 583.283 185.71 582.663 186.21C582.033 186.71 581.183 186.96 580.113 186.96Z" fill="currentColor" />
+<path id="h2_Vector_37" d="M587.603 186.76V173.42H589.073V186.76H587.603ZM585.183 178.65V177.37H591.493V178.65H585.183Z" fill="currentColor" />
+<path id="h2_Vector_38" d="M597.743 186.96C596.793 186.96 595.943 186.74 595.183 186.31C594.433 185.86 593.833 185.27 593.383 184.53C592.953 183.78 592.733 182.94 592.733 182.03C592.733 181.12 592.953 180.3 593.383 179.57C593.833 178.85 594.433 178.27 595.183 177.84C595.943 177.4 596.793 177.18 597.743 177.18C598.683 177.18 599.533 177.4 600.293 177.82C601.053 178.24 601.653 178.82 602.093 179.56C602.533 180.3 602.763 181.12 602.763 182.03C602.763 182.96 602.533 183.8 602.093 184.54C601.653 185.27 601.053 185.86 600.293 186.31C599.533 186.74 598.683 186.96 597.743 186.96ZM597.743 185.6C598.423 185.6 599.023 185.46 599.563 185.15C600.093 184.84 600.503 184.41 600.813 183.87C601.113 183.32 601.263 182.71 601.263 182.03C601.263 181.36 601.103 180.77 600.793 180.24C600.493 179.71 600.073 179.3 599.543 178.99C599.023 178.68 598.423 178.53 597.743 178.53C597.063 178.53 596.463 178.68 595.933 178.99C595.403 179.3 594.983 179.71 594.683 180.24C594.383 180.77 594.233 181.36 594.233 182.03C594.233 182.72 594.383 183.35 594.683 183.88C594.983 184.42 595.403 184.84 595.933 185.15C596.463 185.46 597.063 185.6 597.743 185.6Z" fill="currentColor" />
+<path id="h2_Vector_39" d="M609.683 186.96C608.733 186.96 607.883 186.75 607.123 186.32C606.363 185.88 605.763 185.3 605.323 184.56C604.893 183.81 604.673 182.97 604.673 182.04C604.673 181.13 604.893 180.3 605.323 179.56C605.763 178.82 606.363 178.24 607.123 177.82C607.883 177.4 608.733 177.18 609.683 177.18C610.423 177.18 611.113 177.32 611.733 177.59C612.363 177.85 612.903 178.22 613.343 178.7L612.393 179.65C612.053 179.3 611.663 179.02 611.203 178.82C610.743 178.63 610.233 178.53 609.683 178.53C609.003 178.53 608.403 178.68 607.873 178.99C607.343 179.3 606.923 179.71 606.623 180.24C606.323 180.77 606.173 181.37 606.173 182.04C606.173 182.73 606.323 183.35 606.623 183.88C606.923 184.42 607.343 184.84 607.873 185.15C608.403 185.46 609.003 185.6 609.683 185.6C610.233 185.6 610.743 185.51 611.203 185.32C611.673 185.13 612.073 184.85 612.423 184.48L613.393 185.42C612.943 185.92 612.393 186.3 611.753 186.57C611.113 186.83 610.423 186.96 609.683 186.96Z" fill="currentColor" />
+<path id="h2_Vector_40" d="M621.893 186.76L616.943 181.95L621.803 177.37H623.603L618.303 182.32L618.363 181.51L623.803 186.76H621.893ZM615.633 186.76V172.62H617.103V186.76H615.633Z" fill="currentColor" />
+</g>
+</g>
+</g>
+<defs><clipPath id="h2_ovC"><path d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z"/></clipPath><clipPath id="h2_clip2_0_1">
+<rect width="57.7333" height="86.6" fill="currentColor" transform="translate(494.54 121.7)" />
+</clipPath>
+<clipPath id="h2_clip3_0_1">
+<rect width="134.54" height="47.92" fill="currentColor" transform="translate(574.273 141.04)" />
+</clipPath>
+</defs></svg></a><nav><a href="#1">Library</a><a href="#1">License</a><a href="#1">About</a><a href="#1">Contact</a></nav></footer>
+</main>
+
+<!-- ═════════ 2 · SPLIT ═════════ -->
+<main class="d d2" data-n="2">
+  <header class="hero">
+    <div class="ph"><img src="media/img/phone-eggs-g.jpg" alt="Phone with a green screen among silver cocoons wound with thread"><img class="alt2" src="media/img/phone-eggs-p3.jpg" alt="Phone with a purple screen among silver cocoons wound with thread"><div class="pa"><span class="pl"><svg viewBox="280 86.74 134.54 156.52" fill="none" aria-label="Cocoon Stock"><g id="hv_Logo / Vertical">
+<g id="hv_symbol_2">
+<path id="hv_Vector_7" d="M375.32 130.04C375.32 153.5 362.763 172.515 347.278 172.515C331.789 172.515 319.236 153.5 319.236 130.04C319.236 106.58 331.789 87.5647 347.278 87.5647C362.763 87.5647 375.32 106.58 375.32 130.04Z" stroke-width="3" stroke="currentColor" />
+<g clip-path="url(#hv_ovB)">
+<path id="hv_Vector_8" d="M319.412 125.477C328.947 109.369 344.234 98.9278 361.463 98.9278C363.215 98.9278 364.943 99.035 366.646 99.2453" stroke-width="3" stroke="currentColor" />
+<path id="hv_Vector_9" d="M374.647 139.783C363.294 133.284 349.528 132.129 337.404 137.907C331.157 140.884 326.072 145.354 322.328 150.753" stroke-width="3" stroke="currentColor" />
+<path id="hv_Vector_10" d="M365.334 163.347C359.515 156.246 351.284 151.178 341.634 149.574C335.003 148.473 328.479 149.137 322.512 151.223" stroke-width="3" stroke="currentColor" />
+<path id="hv_Vector_11" d="M375.061 123.465C367.671 111.923 355.629 104.314 341.909 104.071C335.13 103.951 328.697 105.646 322.985 108.747" stroke-width="3" stroke="currentColor" />
+<path id="hv_Vector_12" d="M319.58 129.545C331.473 121.615 345.935 119.417 358.706 124.992C365.284 127.862 370.649 132.46 374.612 138.172" stroke-width="3" stroke="currentColor" />
+</g>
+</g>
+<g id="hv_cocoon">
+<path id="hv_Vector_13" d="M292.05 214.92C290.15 214.92 288.44 214.49 286.92 213.62C285.4 212.74 284.2 211.56 283.31 210.07C282.44 208.58 282 206.92 282 205.09C282 203.24 282.44 201.58 283.31 200.1C284.2 198.63 285.4 197.46 286.92 196.62C288.44 195.77 290.15 195.34 292.05 195.34C293.52 195.34 294.9 195.6 296.16 196.13C297.43 196.67 298.5 197.41 299.38 198.37L297.44 200.29C296.78 199.57 295.99 199.02 295.06 198.63C294.15 198.25 293.14 198.06 292.05 198.06C290.7 198.06 289.49 198.37 288.42 198.98C287.36 199.58 286.52 200.41 285.92 201.46C285.32 202.52 285.02 203.72 285.02 205.09C285.02 206.44 285.32 207.66 285.92 208.74C286.52 209.82 287.36 210.66 288.42 211.28C289.49 211.89 290.7 212.2 292.05 212.2C293.14 212.2 294.16 212.01 295.09 211.62C296.03 211.24 296.84 210.68 297.52 209.96L299.45 211.84C298.55 212.82 297.45 213.58 296.17 214.12C294.9 214.65 293.52 214.92 292.05 214.92Z" fill="currentColor" />
+<path id="hv_Vector_14" d="M312.38 214.92C310.48 214.92 308.78 214.48 307.27 213.6C305.77 212.72 304.57 211.53 303.67 210.04C302.78 208.54 302.33 206.88 302.33 205.04C302.33 203.23 302.78 201.6 303.67 200.13C304.57 198.67 305.77 197.5 307.27 196.63C308.78 195.77 310.48 195.34 312.38 195.34C314.24 195.34 315.93 195.77 317.46 196.62C318.99 197.46 320.19 198.63 321.08 200.1C321.98 201.58 322.42 203.23 322.42 205.04C322.42 206.91 321.98 208.58 321.08 210.06C320.19 211.54 318.99 212.72 317.46 213.6C315.93 214.48 314.24 214.92 312.38 214.92ZM312.38 212.2C313.72 212.2 314.93 211.89 316 211.28C317.07 210.66 317.91 209.81 318.5 208.71C319.1 207.62 319.41 206.4 319.41 205.04C319.41 203.71 319.1 202.52 318.49 201.46C317.87 200.41 317.03 199.58 315.97 198.98C314.92 198.37 313.72 198.06 312.38 198.06C311.03 198.06 309.82 198.37 308.75 198.98C307.69 199.58 306.85 200.41 306.25 201.46C305.65 202.52 305.35 203.71 305.35 205.04C305.35 206.43 305.65 207.66 306.25 208.74C306.85 209.82 307.69 210.66 308.75 211.28C309.82 211.89 311.03 212.2 312.38 212.2Z" fill="currentColor" />
+<path id="hv_Vector_15" d="M336.25 214.92C334.35 214.92 332.64 214.49 331.12 213.62C329.6 212.74 328.4 211.56 327.51 210.07C326.64 208.58 326.2 206.92 326.2 205.09C326.2 203.24 326.64 201.58 327.51 200.1C328.4 198.63 329.6 197.46 331.12 196.62C332.64 195.77 334.35 195.34 336.25 195.34C337.72 195.34 339.1 195.6 340.36 196.13C341.63 196.67 342.7 197.41 343.58 198.37L341.64 200.29C340.98 199.57 340.19 199.02 339.26 198.63C338.35 198.25 337.34 198.06 336.25 198.06C334.9 198.06 333.69 198.37 332.62 198.98C331.56 199.58 330.72 200.41 330.12 201.46C329.52 202.52 329.22 203.72 329.22 205.09C329.22 206.44 329.52 207.66 330.12 208.74C330.72 209.82 331.56 210.66 332.62 211.28C333.69 211.89 334.9 212.2 336.25 212.2C337.34 212.2 338.36 212.01 339.29 211.62C340.23 211.24 341.04 210.68 341.72 209.96L343.65 211.84C342.75 212.82 341.65 213.58 340.37 214.12C339.1 214.65 337.72 214.92 336.25 214.92Z" fill="currentColor" />
+<path id="hv_Vector_16" d="M356.57 214.92C354.67 214.92 352.97 214.48 351.46 213.6C349.96 212.72 348.76 211.53 347.86 210.04C346.97 208.54 346.52 206.88 346.52 205.04C346.52 203.23 346.97 201.6 347.86 200.13C348.76 198.67 349.96 197.5 351.46 196.63C352.97 195.77 354.67 195.34 356.57 195.34C358.43 195.34 360.12 195.77 361.65 196.62C363.18 197.46 364.38 198.63 365.27 200.1C366.17 201.58 366.61 203.23 366.61 205.04C366.61 206.91 366.17 208.58 365.27 210.06C364.38 211.54 363.18 212.72 361.65 213.6C360.12 214.48 358.43 214.92 356.57 214.92ZM356.57 212.2C357.91 212.2 359.12 211.89 360.19 211.28C361.26 210.66 362.1 209.81 362.69 208.71C363.29 207.62 363.6 206.4 363.6 205.04C363.6 203.71 363.29 202.52 362.68 201.46C362.06 200.41 361.22 199.58 360.16 198.98C359.11 198.37 357.91 198.06 356.57 198.06C355.22 198.06 354.01 198.37 352.94 198.98C351.88 199.58 351.04 200.41 350.44 201.46C349.84 202.52 349.54 203.71 349.54 205.04C349.54 206.43 349.84 207.66 350.44 208.74C351.04 209.82 351.88 210.66 352.94 211.28C354.01 211.89 355.22 212.2 356.57 212.2Z" fill="currentColor" />
+<path id="hv_Vector_17" d="M380.44 214.92C378.54 214.92 376.84 214.48 375.33 213.6C373.83 212.72 372.63 211.53 371.73 210.04C370.84 208.54 370.39 206.88 370.39 205.04C370.39 203.23 370.84 201.6 371.73 200.13C372.63 198.67 373.83 197.5 375.33 196.63C376.84 195.77 378.54 195.34 380.44 195.34C382.3 195.34 383.99 195.77 385.52 196.62C387.05 197.46 388.25 198.63 389.14 200.1C390.04 201.58 390.48 203.23 390.48 205.04C390.48 206.91 390.04 208.58 389.14 210.06C388.25 211.54 387.05 212.72 385.52 213.6C383.99 214.48 382.3 214.92 380.44 214.92ZM380.44 212.2C381.78 212.2 382.99 211.89 384.06 211.28C385.13 210.66 385.97 209.81 386.56 208.71C387.16 207.62 387.47 206.4 387.47 205.04C387.47 203.71 387.16 202.52 386.55 201.46C385.93 200.41 385.09 199.58 384.03 198.98C382.98 198.37 381.78 198.06 380.44 198.06C379.09 198.06 377.88 198.37 376.81 198.98C375.75 199.58 374.91 200.41 374.31 201.46C373.71 202.52 373.41 203.71 373.41 205.04C373.41 206.43 373.71 207.66 374.31 208.74C374.91 209.82 375.75 210.66 376.81 211.28C377.88 211.89 379.09 212.2 380.44 212.2Z" fill="currentColor" />
+<path id="hv_Vector_18" d="M409.62 214.51V203.48C409.62 201.85 409.11 200.53 408.09 199.51C407.08 198.48 405.75 197.96 404.1 197.96C403.01 197.96 402.03 198.2 401.18 198.67C400.33 199.13 399.65 199.78 399.15 200.6C398.66 201.43 398.42 202.38 398.42 203.45L397.1 202.73C397.1 201.31 397.45 200.05 398.14 198.93C398.82 197.81 399.75 196.93 400.93 196.29C402.11 195.66 403.44 195.34 404.93 195.34C406.41 195.34 407.72 195.69 408.87 196.39C410.03 197.07 410.92 198.01 411.57 199.18C412.22 200.35 412.54 201.63 412.54 203.01V214.51H409.62ZM395.5 214.51V195.73H398.42V214.51H395.5Z" fill="currentColor" />
+</g>
+<g id="hv_stock">
+<path id="hv_Vector_19" d="M327.345 241.26C326.825 241.26 326.325 241.19 325.845 241.06C325.365 240.92 324.925 240.72 324.535 240.47C324.145 240.21 323.805 239.9 323.505 239.56L324.445 238.64C324.825 239.1 325.265 239.44 325.755 239.65C326.245 239.87 326.785 239.98 327.395 239.98C328.015 239.98 328.515 239.86 328.875 239.62C329.245 239.38 329.425 239.05 329.425 238.62C329.425 238.23 329.295 237.92 329.035 237.7C328.785 237.48 328.445 237.31 328.035 237.17C327.625 237.02 327.195 236.89 326.755 236.76C326.305 236.63 325.875 236.47 325.475 236.28C325.065 236.08 324.725 235.82 324.475 235.48C324.215 235.14 324.085 234.68 324.085 234.11C324.085 233.58 324.215 233.12 324.485 232.73C324.755 232.34 325.135 232.03 325.625 231.81C326.125 231.59 326.725 231.48 327.425 231.48C328.155 231.48 328.805 231.61 329.395 231.86C329.985 232.11 330.465 232.48 330.835 232.97L329.875 233.89C329.605 233.54 329.255 233.26 328.815 233.06C328.385 232.85 327.905 232.75 327.365 232.75C326.745 232.75 326.275 232.87 325.955 233.11C325.635 233.34 325.475 233.64 325.475 234.01C325.475 234.37 325.605 234.65 325.865 234.86C326.125 235.07 326.455 235.23 326.865 235.36C327.265 235.48 327.695 235.61 328.145 235.75C328.605 235.87 329.035 236.04 329.445 236.25C329.855 236.45 330.195 236.72 330.445 237.08C330.695 237.43 330.835 237.9 330.835 238.5C330.835 239.34 330.515 240.01 329.895 240.51C329.265 241.01 328.415 241.26 327.345 241.26Z" fill="currentColor" />
+<path id="hv_Vector_20" d="M334.835 241.06V227.72H336.305V241.06H334.835ZM332.415 232.95V231.67H338.725V232.95H332.415Z" fill="currentColor" />
+<path id="hv_Vector_21" d="M344.975 241.26C344.025 241.26 343.175 241.04 342.415 240.61C341.665 240.16 341.065 239.57 340.615 238.83C340.185 238.08 339.965 237.24 339.965 236.33C339.965 235.42 340.185 234.6 340.615 233.87C341.065 233.15 341.665 232.57 342.415 232.14C343.175 231.7 344.025 231.48 344.975 231.48C345.915 231.48 346.765 231.7 347.525 232.12C348.285 232.54 348.885 233.12 349.325 233.86C349.765 234.6 349.995 235.42 349.995 236.33C349.995 237.26 349.765 238.1 349.325 238.84C348.885 239.57 348.285 240.16 347.525 240.61C346.765 241.04 345.915 241.26 344.975 241.26ZM344.975 239.9C345.655 239.9 346.255 239.76 346.795 239.45C347.325 239.14 347.735 238.71 348.045 238.17C348.345 237.62 348.495 237.01 348.495 236.33C348.495 235.66 348.335 235.07 348.025 234.54C347.725 234.01 347.305 233.6 346.775 233.29C346.255 232.98 345.655 232.83 344.975 232.83C344.295 232.83 343.695 232.98 343.165 233.29C342.635 233.6 342.215 234.01 341.915 234.54C341.615 235.07 341.465 235.66 341.465 236.33C341.465 237.02 341.615 237.65 341.915 238.18C342.215 238.72 342.635 239.14 343.165 239.45C343.695 239.76 344.295 239.9 344.975 239.9Z" fill="currentColor" />
+<path id="hv_Vector_22" d="M356.915 241.26C355.965 241.26 355.115 241.05 354.355 240.62C353.595 240.18 352.995 239.6 352.555 238.86C352.125 238.11 351.905 237.27 351.905 236.34C351.905 235.43 352.125 234.6 352.555 233.86C352.995 233.12 353.595 232.54 354.355 232.12C355.115 231.7 355.965 231.48 356.915 231.48C357.655 231.48 358.345 231.62 358.965 231.89C359.595 232.15 360.135 232.52 360.575 233L359.625 233.95C359.285 233.6 358.895 233.32 358.435 233.12C357.975 232.93 357.465 232.83 356.915 232.83C356.235 232.83 355.635 232.98 355.105 233.29C354.575 233.6 354.155 234.01 353.855 234.54C353.555 235.07 353.405 235.67 353.405 236.34C353.405 237.03 353.555 237.65 353.855 238.18C354.155 238.72 354.575 239.14 355.105 239.45C355.635 239.76 356.235 239.9 356.915 239.9C357.465 239.9 357.975 239.81 358.435 239.62C358.905 239.43 359.305 239.15 359.655 238.78L360.625 239.72C360.175 240.22 359.625 240.6 358.985 240.87C358.345 241.13 357.655 241.26 356.915 241.26Z" fill="currentColor" />
+<path id="hv_Vector_23" d="M369.125 241.06L364.175 236.25L369.035 231.67H370.835L365.535 236.62L365.595 235.81L371.035 241.06H369.125ZM362.865 241.06V226.92H364.335V241.06H362.865Z" fill="currentColor" />
+</g>
+</g>
+<defs><clipPath id="hv_ovB"><path d="M375.32 130.04C375.32 153.5 362.763 172.515 347.278 172.515C331.789 172.515 319.236 153.5 319.236 130.04C319.236 106.58 331.789 87.5647 347.278 87.5647C362.763 87.5647 375.32 106.58 375.32 130.04Z"/></clipPath><clipPath id="hv_clip1_0_1">
+<rect width="57.7333" height="86.6" fill="currentColor" transform="translate(318.403 86.74)" />
+</clipPath>
+</defs></svg></span></div></div>
+    <div class="pn">
+      <div class="top"><a class="logo" href="#2"><svg viewBox="494.54 121.7 214.27 86.6" fill="none" aria-label="Cocoon Stock"><g id="h3_Logo / Horizontal">
+<g id="h3_symbol_3">
+<path id="h3_Vector_24" d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z" stroke-width="3" stroke="currentColor" />
+<g clip-path="url(#h3_ovC)">
+<path id="h3_Vector_25" d="M495.549 160.437C505.083 144.329 520.37 133.888 537.599 133.888C539.352 133.888 541.08 133.995 542.783 134.205" stroke-width="3" stroke="currentColor" />
+<path id="h3_Vector_26" d="M550.783 174.743C539.43 168.244 525.665 167.089 513.541 172.867C507.293 175.844 502.209 180.314 498.464 185.713" stroke-width="3" stroke="currentColor" />
+<path id="h3_Vector_27" d="M541.47 198.307C535.652 191.206 527.42 186.138 517.771 184.534C511.14 183.433 504.616 184.097 498.649 186.183" stroke-width="3" stroke="currentColor" />
+<path id="h3_Vector_28" d="M551.197 158.425C543.807 146.883 531.766 139.274 518.046 139.031C511.266 138.911 504.833 140.606 499.122 143.707" stroke-width="3" stroke="currentColor" />
+<path id="h3_Vector_29" d="M495.716 164.505C507.609 156.575 522.072 154.377 534.843 159.952C541.421 162.822 546.786 167.42 550.749 173.132" stroke-width="3" stroke="currentColor" />
+</g>
+</g>
+<g id="h3_wordmark" clip-path="url(#h3_clip3_0_1)">
+<g id="h3_cocoon_2">
+<path id="h3_Vector_30" d="M586.323 162.62C584.423 162.62 582.713 162.19 581.193 161.32C579.673 160.44 578.473 159.26 577.583 157.77C576.713 156.28 576.273 154.62 576.273 152.79C576.273 150.94 576.713 149.28 577.583 147.8C578.473 146.33 579.673 145.16 581.193 144.32C582.713 143.47 584.423 143.04 586.323 143.04C587.793 143.04 589.173 143.3 590.433 143.83C591.703 144.37 592.773 145.11 593.653 146.07L591.713 147.99C591.053 147.27 590.263 146.72 589.333 146.33C588.423 145.95 587.413 145.76 586.323 145.76C584.973 145.76 583.763 146.07 582.693 146.68C581.633 147.28 580.793 148.11 580.193 149.16C579.593 150.22 579.293 151.42 579.293 152.79C579.293 154.14 579.593 155.36 580.193 156.44C580.793 157.52 581.633 158.36 582.693 158.98C583.763 159.59 584.973 159.9 586.323 159.9C587.413 159.9 588.433 159.71 589.363 159.32C590.303 158.94 591.113 158.38 591.793 157.66L593.723 159.54C592.823 160.52 591.723 161.28 590.443 161.82C589.173 162.35 587.793 162.62 586.323 162.62Z" fill="currentColor" />
+<path id="h3_Vector_31" d="M606.653 162.62C604.753 162.62 603.053 162.18 601.543 161.3C600.043 160.42 598.843 159.23 597.943 157.74C597.053 156.24 596.603 154.58 596.603 152.74C596.603 150.93 597.053 149.3 597.943 147.83C598.843 146.37 600.043 145.2 601.543 144.33C603.053 143.47 604.753 143.04 606.653 143.04C608.513 143.04 610.203 143.47 611.733 144.32C613.263 145.16 614.463 146.33 615.353 147.8C616.253 149.28 616.693 150.93 616.693 152.74C616.693 154.61 616.253 156.28 615.353 157.76C614.463 159.24 613.263 160.42 611.733 161.3C610.203 162.18 608.513 162.62 606.653 162.62ZM606.653 159.9C607.993 159.9 609.203 159.59 610.273 158.98C611.343 158.36 612.183 157.51 612.773 156.41C613.373 155.32 613.683 154.1 613.683 152.74C613.683 151.41 613.373 150.22 612.763 149.16C612.143 148.11 611.303 147.28 610.243 146.68C609.193 146.07 607.993 145.76 606.653 145.76C605.303 145.76 604.093 146.07 603.023 146.68C601.963 147.28 601.123 148.11 600.523 149.16C599.923 150.22 599.623 151.41 599.623 152.74C599.623 154.13 599.923 155.36 600.523 156.44C601.123 157.52 601.963 158.36 603.023 158.98C604.093 159.59 605.303 159.9 606.653 159.9Z" fill="currentColor" />
+<path id="h3_Vector_32" d="M630.523 162.62C628.623 162.62 626.913 162.19 625.393 161.32C623.873 160.44 622.673 159.26 621.783 157.77C620.913 156.28 620.473 154.62 620.473 152.79C620.473 150.94 620.913 149.28 621.783 147.8C622.673 146.33 623.873 145.16 625.393 144.32C626.913 143.47 628.623 143.04 630.523 143.04C631.993 143.04 633.373 143.3 634.633 143.83C635.903 144.37 636.973 145.11 637.853 146.07L635.913 147.99C635.253 147.27 634.463 146.72 633.533 146.33C632.623 145.95 631.613 145.76 630.523 145.76C629.173 145.76 627.963 146.07 626.893 146.68C625.833 147.28 624.993 148.11 624.393 149.16C623.793 150.22 623.493 151.42 623.493 152.79C623.493 154.14 623.793 155.36 624.393 156.44C624.993 157.52 625.833 158.36 626.893 158.98C627.963 159.59 629.173 159.9 630.523 159.9C631.613 159.9 632.633 159.71 633.563 159.32C634.503 158.94 635.313 158.38 635.993 157.66L637.923 159.54C637.023 160.52 635.923 161.28 634.643 161.82C633.373 162.35 631.993 162.62 630.523 162.62Z" fill="currentColor" />
+<path id="h3_Vector_33" d="M650.843 162.62C648.943 162.62 647.243 162.18 645.733 161.3C644.233 160.42 643.033 159.23 642.133 157.74C641.243 156.24 640.793 154.58 640.793 152.74C640.793 150.93 641.243 149.3 642.133 147.83C643.033 146.37 644.233 145.2 645.733 144.33C647.243 143.47 648.943 143.04 650.843 143.04C652.703 143.04 654.393 143.47 655.923 144.32C657.453 145.16 658.653 146.33 659.543 147.8C660.443 149.28 660.883 150.93 660.883 152.74C660.883 154.61 660.443 156.28 659.543 157.76C658.653 159.24 657.453 160.42 655.923 161.3C654.393 162.18 652.703 162.62 650.843 162.62ZM650.843 159.9C652.183 159.9 653.393 159.59 654.463 158.98C655.533 158.36 656.373 157.51 656.963 156.41C657.563 155.32 657.873 154.1 657.873 152.74C657.873 151.41 657.563 150.22 656.953 149.16C656.333 148.11 655.493 147.28 654.433 146.68C653.383 146.07 652.183 145.76 650.843 145.76C649.493 145.76 648.283 146.07 647.213 146.68C646.153 147.28 645.313 148.11 644.713 149.16C644.113 150.22 643.813 151.41 643.813 152.74C643.813 154.13 644.113 155.36 644.713 156.44C645.313 157.52 646.153 158.36 647.213 158.98C648.283 159.59 649.493 159.9 650.843 159.9Z" fill="currentColor" />
+<path id="h3_Vector_34" d="M674.713 162.62C672.813 162.62 671.113 162.18 669.603 161.3C668.103 160.42 666.903 159.23 666.003 157.74C665.113 156.24 664.663 154.58 664.663 152.74C664.663 150.93 665.113 149.3 666.003 147.83C666.903 146.37 668.103 145.2 669.603 144.33C671.113 143.47 672.813 143.04 674.713 143.04C676.573 143.04 678.263 143.47 679.793 144.32C681.323 145.16 682.523 146.33 683.413 147.8C684.313 149.28 684.753 150.93 684.753 152.74C684.753 154.61 684.313 156.28 683.413 157.76C682.523 159.24 681.323 160.42 679.793 161.3C678.263 162.18 676.573 162.62 674.713 162.62ZM674.713 159.9C676.053 159.9 677.263 159.59 678.333 158.98C679.403 158.36 680.243 157.51 680.833 156.41C681.433 155.32 681.743 154.1 681.743 152.74C681.743 151.41 681.433 150.22 680.823 149.16C680.203 148.11 679.363 147.28 678.303 146.68C677.253 146.07 676.053 145.76 674.713 145.76C673.363 145.76 672.153 146.07 671.083 146.68C670.023 147.28 669.183 148.11 668.583 149.16C667.983 150.22 667.683 151.41 667.683 152.74C667.683 154.13 667.983 155.36 668.583 156.44C669.183 157.52 670.023 158.36 671.083 158.98C672.153 159.59 673.363 159.9 674.713 159.9Z" fill="currentColor" />
+<path id="h3_Vector_35" d="M703.893 162.21V151.18C703.893 149.55 703.383 148.23 702.363 147.21C701.353 146.18 700.023 145.66 698.373 145.66C697.283 145.66 696.303 145.9 695.453 146.37C694.603 146.83 693.923 147.48 693.423 148.3C692.933 149.13 692.693 150.08 692.693 151.15L691.373 150.43C691.373 149.01 691.723 147.75 692.413 146.63C693.093 145.51 694.023 144.63 695.203 143.99C696.383 143.36 697.713 143.04 699.203 143.04C700.683 143.04 701.993 143.39 703.143 144.09C704.303 144.77 705.193 145.71 705.843 146.88C706.493 148.05 706.813 149.33 706.813 150.71V162.21H703.893ZM689.773 162.21V143.43H692.693V162.21H689.773Z" fill="currentColor" />
+</g>
+<g id="h3_stock_2">
+<path id="h3_Vector_36" d="M580.113 186.96C579.593 186.96 579.093 186.89 578.613 186.76C578.133 186.62 577.693 186.42 577.303 186.17C576.913 185.91 576.573 185.6 576.273 185.26L577.213 184.34C577.593 184.8 578.033 185.14 578.523 185.35C579.013 185.57 579.553 185.68 580.163 185.68C580.783 185.68 581.283 185.56 581.643 185.32C582.013 185.08 582.193 184.75 582.193 184.32C582.193 183.93 582.063 183.62 581.803 183.4C581.553 183.18 581.213 183.01 580.803 182.87C580.393 182.72 579.963 182.59 579.523 182.46C579.073 182.33 578.643 182.17 578.243 181.98C577.833 181.78 577.493 181.52 577.243 181.18C576.983 180.84 576.853 180.38 576.853 179.81C576.853 179.28 576.983 178.82 577.253 178.43C577.523 178.04 577.903 177.73 578.393 177.51C578.893 177.29 579.493 177.18 580.193 177.18C580.923 177.18 581.573 177.31 582.163 177.56C582.753 177.81 583.233 178.18 583.603 178.67L582.643 179.59C582.373 179.24 582.023 178.96 581.583 178.76C581.153 178.55 580.673 178.45 580.133 178.45C579.513 178.45 579.043 178.57 578.723 178.81C578.403 179.04 578.243 179.34 578.243 179.71C578.243 180.07 578.373 180.35 578.633 180.56C578.893 180.77 579.223 180.93 579.633 181.06C580.033 181.18 580.463 181.31 580.913 181.45C581.373 181.57 581.803 181.74 582.213 181.95C582.623 182.15 582.963 182.42 583.213 182.78C583.463 183.13 583.603 183.6 583.603 184.2C583.603 185.04 583.283 185.71 582.663 186.21C582.033 186.71 581.183 186.96 580.113 186.96Z" fill="currentColor" />
+<path id="h3_Vector_37" d="M587.603 186.76V173.42H589.073V186.76H587.603ZM585.183 178.65V177.37H591.493V178.65H585.183Z" fill="currentColor" />
+<path id="h3_Vector_38" d="M597.743 186.96C596.793 186.96 595.943 186.74 595.183 186.31C594.433 185.86 593.833 185.27 593.383 184.53C592.953 183.78 592.733 182.94 592.733 182.03C592.733 181.12 592.953 180.3 593.383 179.57C593.833 178.85 594.433 178.27 595.183 177.84C595.943 177.4 596.793 177.18 597.743 177.18C598.683 177.18 599.533 177.4 600.293 177.82C601.053 178.24 601.653 178.82 602.093 179.56C602.533 180.3 602.763 181.12 602.763 182.03C602.763 182.96 602.533 183.8 602.093 184.54C601.653 185.27 601.053 185.86 600.293 186.31C599.533 186.74 598.683 186.96 597.743 186.96ZM597.743 185.6C598.423 185.6 599.023 185.46 599.563 185.15C600.093 184.84 600.503 184.41 600.813 183.87C601.113 183.32 601.263 182.71 601.263 182.03C601.263 181.36 601.103 180.77 600.793 180.24C600.493 179.71 600.073 179.3 599.543 178.99C599.023 178.68 598.423 178.53 597.743 178.53C597.063 178.53 596.463 178.68 595.933 178.99C595.403 179.3 594.983 179.71 594.683 180.24C594.383 180.77 594.233 181.36 594.233 182.03C594.233 182.72 594.383 183.35 594.683 183.88C594.983 184.42 595.403 184.84 595.933 185.15C596.463 185.46 597.063 185.6 597.743 185.6Z" fill="currentColor" />
+<path id="h3_Vector_39" d="M609.683 186.96C608.733 186.96 607.883 186.75 607.123 186.32C606.363 185.88 605.763 185.3 605.323 184.56C604.893 183.81 604.673 182.97 604.673 182.04C604.673 181.13 604.893 180.3 605.323 179.56C605.763 178.82 606.363 178.24 607.123 177.82C607.883 177.4 608.733 177.18 609.683 177.18C610.423 177.18 611.113 177.32 611.733 177.59C612.363 177.85 612.903 178.22 613.343 178.7L612.393 179.65C612.053 179.3 611.663 179.02 611.203 178.82C610.743 178.63 610.233 178.53 609.683 178.53C609.003 178.53 608.403 178.68 607.873 178.99C607.343 179.3 606.923 179.71 606.623 180.24C606.323 180.77 606.173 181.37 606.173 182.04C606.173 182.73 606.323 183.35 606.623 183.88C606.923 184.42 607.343 184.84 607.873 185.15C608.403 185.46 609.003 185.6 609.683 185.6C610.233 185.6 610.743 185.51 611.203 185.32C611.673 185.13 612.073 184.85 612.423 184.48L613.393 185.42C612.943 185.92 612.393 186.3 611.753 186.57C611.113 186.83 610.423 186.96 609.683 186.96Z" fill="currentColor" />
+<path id="h3_Vector_40" d="M621.893 186.76L616.943 181.95L621.803 177.37H623.603L618.303 182.32L618.363 181.51L623.803 186.76H621.893ZM615.633 186.76V172.62H617.103V186.76H615.633Z" fill="currentColor" />
+</g>
+</g>
+</g>
+<defs><clipPath id="h3_ovC"><path d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z"/></clipPath><clipPath id="h3_clip2_0_1">
+<rect width="57.7333" height="86.6" fill="currentColor" transform="translate(494.54 121.7)" />
+</clipPath>
+<clipPath id="h3_clip3_0_1">
+<rect width="134.54" height="47.92" fill="currentColor" transform="translate(574.273 141.04)" />
+</clipPath>
+</defs></svg></a><a href="#2">Library</a><a href="#2">Sign in</a><a class="pill w" href="#2">Join</a></div>
+      <div class="c">
+        <h1>a library of <span>vector</span>assets for <em class="sc">designers</em></h1>
+        <p>Icons, illustrations and patterns.</p>
+        <form class="search" onsubmit="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input placeholder="Search vectors" aria-label="Search"><button>Go</button></form>
+      </div>
+    </div>
+  </header>
+  <section class="cats">
+    <h2>Browse the library</h2>
+    <div data-rows></div>
+  </section>
+  <section class="col">
+    <a href="#2"><img src="media/posters/make.jpg" alt="Collection: Come alive" loading="lazy"><span>Come alive</span></a>
+    <a href="#2"><img src="media/posters/light.jpg" alt="Collection: Patterns" loading="lazy"><span>Patterns</span></a>
+    <a href="#2"><img src="media/posters/bring.jpg" alt="Collection: Products" loading="lazy"><span>Products to life</span></a>
+  </section>
+  <footer class="foot"><a class="logo" href="#2" style="height:26px"><svg viewBox="494.54 121.7 214.27 86.6" fill="none" aria-label="Cocoon Stock"><g id="h4_Logo / Horizontal">
+<g id="h4_symbol_3">
+<path id="h4_Vector_24" d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z" stroke-width="3" stroke="currentColor" />
+<g clip-path="url(#h4_ovC)">
+<path id="h4_Vector_25" d="M495.549 160.437C505.083 144.329 520.37 133.888 537.599 133.888C539.352 133.888 541.08 133.995 542.783 134.205" stroke-width="3" stroke="currentColor" />
+<path id="h4_Vector_26" d="M550.783 174.743C539.43 168.244 525.665 167.089 513.541 172.867C507.293 175.844 502.209 180.314 498.464 185.713" stroke-width="3" stroke="currentColor" />
+<path id="h4_Vector_27" d="M541.47 198.307C535.652 191.206 527.42 186.138 517.771 184.534C511.14 183.433 504.616 184.097 498.649 186.183" stroke-width="3" stroke="currentColor" />
+<path id="h4_Vector_28" d="M551.197 158.425C543.807 146.883 531.766 139.274 518.046 139.031C511.266 138.911 504.833 140.606 499.122 143.707" stroke-width="3" stroke="currentColor" />
+<path id="h4_Vector_29" d="M495.716 164.505C507.609 156.575 522.072 154.377 534.843 159.952C541.421 162.822 546.786 167.42 550.749 173.132" stroke-width="3" stroke="currentColor" />
+</g>
+</g>
+<g id="h4_wordmark" clip-path="url(#h4_clip3_0_1)">
+<g id="h4_cocoon_2">
+<path id="h4_Vector_30" d="M586.323 162.62C584.423 162.62 582.713 162.19 581.193 161.32C579.673 160.44 578.473 159.26 577.583 157.77C576.713 156.28 576.273 154.62 576.273 152.79C576.273 150.94 576.713 149.28 577.583 147.8C578.473 146.33 579.673 145.16 581.193 144.32C582.713 143.47 584.423 143.04 586.323 143.04C587.793 143.04 589.173 143.3 590.433 143.83C591.703 144.37 592.773 145.11 593.653 146.07L591.713 147.99C591.053 147.27 590.263 146.72 589.333 146.33C588.423 145.95 587.413 145.76 586.323 145.76C584.973 145.76 583.763 146.07 582.693 146.68C581.633 147.28 580.793 148.11 580.193 149.16C579.593 150.22 579.293 151.42 579.293 152.79C579.293 154.14 579.593 155.36 580.193 156.44C580.793 157.52 581.633 158.36 582.693 158.98C583.763 159.59 584.973 159.9 586.323 159.9C587.413 159.9 588.433 159.71 589.363 159.32C590.303 158.94 591.113 158.38 591.793 157.66L593.723 159.54C592.823 160.52 591.723 161.28 590.443 161.82C589.173 162.35 587.793 162.62 586.323 162.62Z" fill="currentColor" />
+<path id="h4_Vector_31" d="M606.653 162.62C604.753 162.62 603.053 162.18 601.543 161.3C600.043 160.42 598.843 159.23 597.943 157.74C597.053 156.24 596.603 154.58 596.603 152.74C596.603 150.93 597.053 149.3 597.943 147.83C598.843 146.37 600.043 145.2 601.543 144.33C603.053 143.47 604.753 143.04 606.653 143.04C608.513 143.04 610.203 143.47 611.733 144.32C613.263 145.16 614.463 146.33 615.353 147.8C616.253 149.28 616.693 150.93 616.693 152.74C616.693 154.61 616.253 156.28 615.353 157.76C614.463 159.24 613.263 160.42 611.733 161.3C610.203 162.18 608.513 162.62 606.653 162.62ZM606.653 159.9C607.993 159.9 609.203 159.59 610.273 158.98C611.343 158.36 612.183 157.51 612.773 156.41C613.373 155.32 613.683 154.1 613.683 152.74C613.683 151.41 613.373 150.22 612.763 149.16C612.143 148.11 611.303 147.28 610.243 146.68C609.193 146.07 607.993 145.76 606.653 145.76C605.303 145.76 604.093 146.07 603.023 146.68C601.963 147.28 601.123 148.11 600.523 149.16C599.923 150.22 599.623 151.41 599.623 152.74C599.623 154.13 599.923 155.36 600.523 156.44C601.123 157.52 601.963 158.36 603.023 158.98C604.093 159.59 605.303 159.9 606.653 159.9Z" fill="currentColor" />
+<path id="h4_Vector_32" d="M630.523 162.62C628.623 162.62 626.913 162.19 625.393 161.32C623.873 160.44 622.673 159.26 621.783 157.77C620.913 156.28 620.473 154.62 620.473 152.79C620.473 150.94 620.913 149.28 621.783 147.8C622.673 146.33 623.873 145.16 625.393 144.32C626.913 143.47 628.623 143.04 630.523 143.04C631.993 143.04 633.373 143.3 634.633 143.83C635.903 144.37 636.973 145.11 637.853 146.07L635.913 147.99C635.253 147.27 634.463 146.72 633.533 146.33C632.623 145.95 631.613 145.76 630.523 145.76C629.173 145.76 627.963 146.07 626.893 146.68C625.833 147.28 624.993 148.11 624.393 149.16C623.793 150.22 623.493 151.42 623.493 152.79C623.493 154.14 623.793 155.36 624.393 156.44C624.993 157.52 625.833 158.36 626.893 158.98C627.963 159.59 629.173 159.9 630.523 159.9C631.613 159.9 632.633 159.71 633.563 159.32C634.503 158.94 635.313 158.38 635.993 157.66L637.923 159.54C637.023 160.52 635.923 161.28 634.643 161.82C633.373 162.35 631.993 162.62 630.523 162.62Z" fill="currentColor" />
+<path id="h4_Vector_33" d="M650.843 162.62C648.943 162.62 647.243 162.18 645.733 161.3C644.233 160.42 643.033 159.23 642.133 157.74C641.243 156.24 640.793 154.58 640.793 152.74C640.793 150.93 641.243 149.3 642.133 147.83C643.033 146.37 644.233 145.2 645.733 144.33C647.243 143.47 648.943 143.04 650.843 143.04C652.703 143.04 654.393 143.47 655.923 144.32C657.453 145.16 658.653 146.33 659.543 147.8C660.443 149.28 660.883 150.93 660.883 152.74C660.883 154.61 660.443 156.28 659.543 157.76C658.653 159.24 657.453 160.42 655.923 161.3C654.393 162.18 652.703 162.62 650.843 162.62ZM650.843 159.9C652.183 159.9 653.393 159.59 654.463 158.98C655.533 158.36 656.373 157.51 656.963 156.41C657.563 155.32 657.873 154.1 657.873 152.74C657.873 151.41 657.563 150.22 656.953 149.16C656.333 148.11 655.493 147.28 654.433 146.68C653.383 146.07 652.183 145.76 650.843 145.76C649.493 145.76 648.283 146.07 647.213 146.68C646.153 147.28 645.313 148.11 644.713 149.16C644.113 150.22 643.813 151.41 643.813 152.74C643.813 154.13 644.113 155.36 644.713 156.44C645.313 157.52 646.153 158.36 647.213 158.98C648.283 159.59 649.493 159.9 650.843 159.9Z" fill="currentColor" />
+<path id="h4_Vector_34" d="M674.713 162.62C672.813 162.62 671.113 162.18 669.603 161.3C668.103 160.42 666.903 159.23 666.003 157.74C665.113 156.24 664.663 154.58 664.663 152.74C664.663 150.93 665.113 149.3 666.003 147.83C666.903 146.37 668.103 145.2 669.603 144.33C671.113 143.47 672.813 143.04 674.713 143.04C676.573 143.04 678.263 143.47 679.793 144.32C681.323 145.16 682.523 146.33 683.413 147.8C684.313 149.28 684.753 150.93 684.753 152.74C684.753 154.61 684.313 156.28 683.413 157.76C682.523 159.24 681.323 160.42 679.793 161.3C678.263 162.18 676.573 162.62 674.713 162.62ZM674.713 159.9C676.053 159.9 677.263 159.59 678.333 158.98C679.403 158.36 680.243 157.51 680.833 156.41C681.433 155.32 681.743 154.1 681.743 152.74C681.743 151.41 681.433 150.22 680.823 149.16C680.203 148.11 679.363 147.28 678.303 146.68C677.253 146.07 676.053 145.76 674.713 145.76C673.363 145.76 672.153 146.07 671.083 146.68C670.023 147.28 669.183 148.11 668.583 149.16C667.983 150.22 667.683 151.41 667.683 152.74C667.683 154.13 667.983 155.36 668.583 156.44C669.183 157.52 670.023 158.36 671.083 158.98C672.153 159.59 673.363 159.9 674.713 159.9Z" fill="currentColor" />
+<path id="h4_Vector_35" d="M703.893 162.21V151.18C703.893 149.55 703.383 148.23 702.363 147.21C701.353 146.18 700.023 145.66 698.373 145.66C697.283 145.66 696.303 145.9 695.453 146.37C694.603 146.83 693.923 147.48 693.423 148.3C692.933 149.13 692.693 150.08 692.693 151.15L691.373 150.43C691.373 149.01 691.723 147.75 692.413 146.63C693.093 145.51 694.023 144.63 695.203 143.99C696.383 143.36 697.713 143.04 699.203 143.04C700.683 143.04 701.993 143.39 703.143 144.09C704.303 144.77 705.193 145.71 705.843 146.88C706.493 148.05 706.813 149.33 706.813 150.71V162.21H703.893ZM689.773 162.21V143.43H692.693V162.21H689.773Z" fill="currentColor" />
+</g>
+<g id="h4_stock_2">
+<path id="h4_Vector_36" d="M580.113 186.96C579.593 186.96 579.093 186.89 578.613 186.76C578.133 186.62 577.693 186.42 577.303 186.17C576.913 185.91 576.573 185.6 576.273 185.26L577.213 184.34C577.593 184.8 578.033 185.14 578.523 185.35C579.013 185.57 579.553 185.68 580.163 185.68C580.783 185.68 581.283 185.56 581.643 185.32C582.013 185.08 582.193 184.75 582.193 184.32C582.193 183.93 582.063 183.62 581.803 183.4C581.553 183.18 581.213 183.01 580.803 182.87C580.393 182.72 579.963 182.59 579.523 182.46C579.073 182.33 578.643 182.17 578.243 181.98C577.833 181.78 577.493 181.52 577.243 181.18C576.983 180.84 576.853 180.38 576.853 179.81C576.853 179.28 576.983 178.82 577.253 178.43C577.523 178.04 577.903 177.73 578.393 177.51C578.893 177.29 579.493 177.18 580.193 177.18C580.923 177.18 581.573 177.31 582.163 177.56C582.753 177.81 583.233 178.18 583.603 178.67L582.643 179.59C582.373 179.24 582.023 178.96 581.583 178.76C581.153 178.55 580.673 178.45 580.133 178.45C579.513 178.45 579.043 178.57 578.723 178.81C578.403 179.04 578.243 179.34 578.243 179.71C578.243 180.07 578.373 180.35 578.633 180.56C578.893 180.77 579.223 180.93 579.633 181.06C580.033 181.18 580.463 181.31 580.913 181.45C581.373 181.57 581.803 181.74 582.213 181.95C582.623 182.15 582.963 182.42 583.213 182.78C583.463 183.13 583.603 183.6 583.603 184.2C583.603 185.04 583.283 185.71 582.663 186.21C582.033 186.71 581.183 186.96 580.113 186.96Z" fill="currentColor" />
+<path id="h4_Vector_37" d="M587.603 186.76V173.42H589.073V186.76H587.603ZM585.183 178.65V177.37H591.493V178.65H585.183Z" fill="currentColor" />
+<path id="h4_Vector_38" d="M597.743 186.96C596.793 186.96 595.943 186.74 595.183 186.31C594.433 185.86 593.833 185.27 593.383 184.53C592.953 183.78 592.733 182.94 592.733 182.03C592.733 181.12 592.953 180.3 593.383 179.57C593.833 178.85 594.433 178.27 595.183 177.84C595.943 177.4 596.793 177.18 597.743 177.18C598.683 177.18 599.533 177.4 600.293 177.82C601.053 178.24 601.653 178.82 602.093 179.56C602.533 180.3 602.763 181.12 602.763 182.03C602.763 182.96 602.533 183.8 602.093 184.54C601.653 185.27 601.053 185.86 600.293 186.31C599.533 186.74 598.683 186.96 597.743 186.96ZM597.743 185.6C598.423 185.6 599.023 185.46 599.563 185.15C600.093 184.84 600.503 184.41 600.813 183.87C601.113 183.32 601.263 182.71 601.263 182.03C601.263 181.36 601.103 180.77 600.793 180.24C600.493 179.71 600.073 179.3 599.543 178.99C599.023 178.68 598.423 178.53 597.743 178.53C597.063 178.53 596.463 178.68 595.933 178.99C595.403 179.3 594.983 179.71 594.683 180.24C594.383 180.77 594.233 181.36 594.233 182.03C594.233 182.72 594.383 183.35 594.683 183.88C594.983 184.42 595.403 184.84 595.933 185.15C596.463 185.46 597.063 185.6 597.743 185.6Z" fill="currentColor" />
+<path id="h4_Vector_39" d="M609.683 186.96C608.733 186.96 607.883 186.75 607.123 186.32C606.363 185.88 605.763 185.3 605.323 184.56C604.893 183.81 604.673 182.97 604.673 182.04C604.673 181.13 604.893 180.3 605.323 179.56C605.763 178.82 606.363 178.24 607.123 177.82C607.883 177.4 608.733 177.18 609.683 177.18C610.423 177.18 611.113 177.32 611.733 177.59C612.363 177.85 612.903 178.22 613.343 178.7L612.393 179.65C612.053 179.3 611.663 179.02 611.203 178.82C610.743 178.63 610.233 178.53 609.683 178.53C609.003 178.53 608.403 178.68 607.873 178.99C607.343 179.3 606.923 179.71 606.623 180.24C606.323 180.77 606.173 181.37 606.173 182.04C606.173 182.73 606.323 183.35 606.623 183.88C606.923 184.42 607.343 184.84 607.873 185.15C608.403 185.46 609.003 185.6 609.683 185.6C610.233 185.6 610.743 185.51 611.203 185.32C611.673 185.13 612.073 184.85 612.423 184.48L613.393 185.42C612.943 185.92 612.393 186.3 611.753 186.57C611.113 186.83 610.423 186.96 609.683 186.96Z" fill="currentColor" />
+<path id="h4_Vector_40" d="M621.893 186.76L616.943 181.95L621.803 177.37H623.603L618.303 182.32L618.363 181.51L623.803 186.76H621.893ZM615.633 186.76V172.62H617.103V186.76H615.633Z" fill="currentColor" />
+</g>
+</g>
+</g>
+<defs><clipPath id="h4_ovC"><path d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z"/></clipPath><clipPath id="h4_clip2_0_1">
+<rect width="57.7333" height="86.6" fill="currentColor" transform="translate(494.54 121.7)" />
+</clipPath>
+<clipPath id="h4_clip3_0_1">
+<rect width="134.54" height="47.92" fill="currentColor" transform="translate(574.273 141.04)" />
+</clipPath>
+</defs></svg></a><nav><a href="#2">Library</a><a href="#2">License</a><a href="#2">About</a><a href="#2">Contact</a></nav></footer>
+</main>
+
+<!-- ═════════ 3 · UNWRAP ═════════ -->
+<main class="d d3" data-n="3">
+  <div class="nav">
+    <ul><li><a href="#3">Library</a></li><li><a href="#3">Collections</a></li><li><a href="#3">Pricing</a></li></ul>
+    <a class="logo" href="#3" style="color:var(--p)"><svg viewBox="494.54 121.7 214.27 86.6" fill="none" aria-label="Cocoon Stock"><g id="h5_Logo / Horizontal">
+<g id="h5_symbol_3">
+<path id="h5_Vector_24" d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z" stroke-width="3" stroke="currentColor" />
+<g clip-path="url(#h5_ovC)">
+<path id="h5_Vector_25" d="M495.549 160.437C505.083 144.329 520.37 133.888 537.599 133.888C539.352 133.888 541.08 133.995 542.783 134.205" stroke-width="3" stroke="currentColor" />
+<path id="h5_Vector_26" d="M550.783 174.743C539.43 168.244 525.665 167.089 513.541 172.867C507.293 175.844 502.209 180.314 498.464 185.713" stroke-width="3" stroke="currentColor" />
+<path id="h5_Vector_27" d="M541.47 198.307C535.652 191.206 527.42 186.138 517.771 184.534C511.14 183.433 504.616 184.097 498.649 186.183" stroke-width="3" stroke="currentColor" />
+<path id="h5_Vector_28" d="M551.197 158.425C543.807 146.883 531.766 139.274 518.046 139.031C511.266 138.911 504.833 140.606 499.122 143.707" stroke-width="3" stroke="currentColor" />
+<path id="h5_Vector_29" d="M495.716 164.505C507.609 156.575 522.072 154.377 534.843 159.952C541.421 162.822 546.786 167.42 550.749 173.132" stroke-width="3" stroke="currentColor" />
+</g>
+</g>
+<g id="h5_wordmark" clip-path="url(#h5_clip3_0_1)">
+<g id="h5_cocoon_2">
+<path id="h5_Vector_30" d="M586.323 162.62C584.423 162.62 582.713 162.19 581.193 161.32C579.673 160.44 578.473 159.26 577.583 157.77C576.713 156.28 576.273 154.62 576.273 152.79C576.273 150.94 576.713 149.28 577.583 147.8C578.473 146.33 579.673 145.16 581.193 144.32C582.713 143.47 584.423 143.04 586.323 143.04C587.793 143.04 589.173 143.3 590.433 143.83C591.703 144.37 592.773 145.11 593.653 146.07L591.713 147.99C591.053 147.27 590.263 146.72 589.333 146.33C588.423 145.95 587.413 145.76 586.323 145.76C584.973 145.76 583.763 146.07 582.693 146.68C581.633 147.28 580.793 148.11 580.193 149.16C579.593 150.22 579.293 151.42 579.293 152.79C579.293 154.14 579.593 155.36 580.193 156.44C580.793 157.52 581.633 158.36 582.693 158.98C583.763 159.59 584.973 159.9 586.323 159.9C587.413 159.9 588.433 159.71 589.363 159.32C590.303 158.94 591.113 158.38 591.793 157.66L593.723 159.54C592.823 160.52 591.723 161.28 590.443 161.82C589.173 162.35 587.793 162.62 586.323 162.62Z" fill="currentColor" />
+<path id="h5_Vector_31" d="M606.653 162.62C604.753 162.62 603.053 162.18 601.543 161.3C600.043 160.42 598.843 159.23 597.943 157.74C597.053 156.24 596.603 154.58 596.603 152.74C596.603 150.93 597.053 149.3 597.943 147.83C598.843 146.37 600.043 145.2 601.543 144.33C603.053 143.47 604.753 143.04 606.653 143.04C608.513 143.04 610.203 143.47 611.733 144.32C613.263 145.16 614.463 146.33 615.353 147.8C616.253 149.28 616.693 150.93 616.693 152.74C616.693 154.61 616.253 156.28 615.353 157.76C614.463 159.24 613.263 160.42 611.733 161.3C610.203 162.18 608.513 162.62 606.653 162.62ZM606.653 159.9C607.993 159.9 609.203 159.59 610.273 158.98C611.343 158.36 612.183 157.51 612.773 156.41C613.373 155.32 613.683 154.1 613.683 152.74C613.683 151.41 613.373 150.22 612.763 149.16C612.143 148.11 611.303 147.28 610.243 146.68C609.193 146.07 607.993 145.76 606.653 145.76C605.303 145.76 604.093 146.07 603.023 146.68C601.963 147.28 601.123 148.11 600.523 149.16C599.923 150.22 599.623 151.41 599.623 152.74C599.623 154.13 599.923 155.36 600.523 156.44C601.123 157.52 601.963 158.36 603.023 158.98C604.093 159.59 605.303 159.9 606.653 159.9Z" fill="currentColor" />
+<path id="h5_Vector_32" d="M630.523 162.62C628.623 162.62 626.913 162.19 625.393 161.32C623.873 160.44 622.673 159.26 621.783 157.77C620.913 156.28 620.473 154.62 620.473 152.79C620.473 150.94 620.913 149.28 621.783 147.8C622.673 146.33 623.873 145.16 625.393 144.32C626.913 143.47 628.623 143.04 630.523 143.04C631.993 143.04 633.373 143.3 634.633 143.83C635.903 144.37 636.973 145.11 637.853 146.07L635.913 147.99C635.253 147.27 634.463 146.72 633.533 146.33C632.623 145.95 631.613 145.76 630.523 145.76C629.173 145.76 627.963 146.07 626.893 146.68C625.833 147.28 624.993 148.11 624.393 149.16C623.793 150.22 623.493 151.42 623.493 152.79C623.493 154.14 623.793 155.36 624.393 156.44C624.993 157.52 625.833 158.36 626.893 158.98C627.963 159.59 629.173 159.9 630.523 159.9C631.613 159.9 632.633 159.71 633.563 159.32C634.503 158.94 635.313 158.38 635.993 157.66L637.923 159.54C637.023 160.52 635.923 161.28 634.643 161.82C633.373 162.35 631.993 162.62 630.523 162.62Z" fill="currentColor" />
+<path id="h5_Vector_33" d="M650.843 162.62C648.943 162.62 647.243 162.18 645.733 161.3C644.233 160.42 643.033 159.23 642.133 157.74C641.243 156.24 640.793 154.58 640.793 152.74C640.793 150.93 641.243 149.3 642.133 147.83C643.033 146.37 644.233 145.2 645.733 144.33C647.243 143.47 648.943 143.04 650.843 143.04C652.703 143.04 654.393 143.47 655.923 144.32C657.453 145.16 658.653 146.33 659.543 147.8C660.443 149.28 660.883 150.93 660.883 152.74C660.883 154.61 660.443 156.28 659.543 157.76C658.653 159.24 657.453 160.42 655.923 161.3C654.393 162.18 652.703 162.62 650.843 162.62ZM650.843 159.9C652.183 159.9 653.393 159.59 654.463 158.98C655.533 158.36 656.373 157.51 656.963 156.41C657.563 155.32 657.873 154.1 657.873 152.74C657.873 151.41 657.563 150.22 656.953 149.16C656.333 148.11 655.493 147.28 654.433 146.68C653.383 146.07 652.183 145.76 650.843 145.76C649.493 145.76 648.283 146.07 647.213 146.68C646.153 147.28 645.313 148.11 644.713 149.16C644.113 150.22 643.813 151.41 643.813 152.74C643.813 154.13 644.113 155.36 644.713 156.44C645.313 157.52 646.153 158.36 647.213 158.98C648.283 159.59 649.493 159.9 650.843 159.9Z" fill="currentColor" />
+<path id="h5_Vector_34" d="M674.713 162.62C672.813 162.62 671.113 162.18 669.603 161.3C668.103 160.42 666.903 159.23 666.003 157.74C665.113 156.24 664.663 154.58 664.663 152.74C664.663 150.93 665.113 149.3 666.003 147.83C666.903 146.37 668.103 145.2 669.603 144.33C671.113 143.47 672.813 143.04 674.713 143.04C676.573 143.04 678.263 143.47 679.793 144.32C681.323 145.16 682.523 146.33 683.413 147.8C684.313 149.28 684.753 150.93 684.753 152.74C684.753 154.61 684.313 156.28 683.413 157.76C682.523 159.24 681.323 160.42 679.793 161.3C678.263 162.18 676.573 162.62 674.713 162.62ZM674.713 159.9C676.053 159.9 677.263 159.59 678.333 158.98C679.403 158.36 680.243 157.51 680.833 156.41C681.433 155.32 681.743 154.1 681.743 152.74C681.743 151.41 681.433 150.22 680.823 149.16C680.203 148.11 679.363 147.28 678.303 146.68C677.253 146.07 676.053 145.76 674.713 145.76C673.363 145.76 672.153 146.07 671.083 146.68C670.023 147.28 669.183 148.11 668.583 149.16C667.983 150.22 667.683 151.41 667.683 152.74C667.683 154.13 667.983 155.36 668.583 156.44C669.183 157.52 670.023 158.36 671.083 158.98C672.153 159.59 673.363 159.9 674.713 159.9Z" fill="currentColor" />
+<path id="h5_Vector_35" d="M703.893 162.21V151.18C703.893 149.55 703.383 148.23 702.363 147.21C701.353 146.18 700.023 145.66 698.373 145.66C697.283 145.66 696.303 145.9 695.453 146.37C694.603 146.83 693.923 147.48 693.423 148.3C692.933 149.13 692.693 150.08 692.693 151.15L691.373 150.43C691.373 149.01 691.723 147.75 692.413 146.63C693.093 145.51 694.023 144.63 695.203 143.99C696.383 143.36 697.713 143.04 699.203 143.04C700.683 143.04 701.993 143.39 703.143 144.09C704.303 144.77 705.193 145.71 705.843 146.88C706.493 148.05 706.813 149.33 706.813 150.71V162.21H703.893ZM689.773 162.21V143.43H692.693V162.21H689.773Z" fill="currentColor" />
+</g>
+<g id="h5_stock_2">
+<path id="h5_Vector_36" d="M580.113 186.96C579.593 186.96 579.093 186.89 578.613 186.76C578.133 186.62 577.693 186.42 577.303 186.17C576.913 185.91 576.573 185.6 576.273 185.26L577.213 184.34C577.593 184.8 578.033 185.14 578.523 185.35C579.013 185.57 579.553 185.68 580.163 185.68C580.783 185.68 581.283 185.56 581.643 185.32C582.013 185.08 582.193 184.75 582.193 184.32C582.193 183.93 582.063 183.62 581.803 183.4C581.553 183.18 581.213 183.01 580.803 182.87C580.393 182.72 579.963 182.59 579.523 182.46C579.073 182.33 578.643 182.17 578.243 181.98C577.833 181.78 577.493 181.52 577.243 181.18C576.983 180.84 576.853 180.38 576.853 179.81C576.853 179.28 576.983 178.82 577.253 178.43C577.523 178.04 577.903 177.73 578.393 177.51C578.893 177.29 579.493 177.18 580.193 177.18C580.923 177.18 581.573 177.31 582.163 177.56C582.753 177.81 583.233 178.18 583.603 178.67L582.643 179.59C582.373 179.24 582.023 178.96 581.583 178.76C581.153 178.55 580.673 178.45 580.133 178.45C579.513 178.45 579.043 178.57 578.723 178.81C578.403 179.04 578.243 179.34 578.243 179.71C578.243 180.07 578.373 180.35 578.633 180.56C578.893 180.77 579.223 180.93 579.633 181.06C580.033 181.18 580.463 181.31 580.913 181.45C581.373 181.57 581.803 181.74 582.213 181.95C582.623 182.15 582.963 182.42 583.213 182.78C583.463 183.13 583.603 183.6 583.603 184.2C583.603 185.04 583.283 185.71 582.663 186.21C582.033 186.71 581.183 186.96 580.113 186.96Z" fill="currentColor" />
+<path id="h5_Vector_37" d="M587.603 186.76V173.42H589.073V186.76H587.603ZM585.183 178.65V177.37H591.493V178.65H585.183Z" fill="currentColor" />
+<path id="h5_Vector_38" d="M597.743 186.96C596.793 186.96 595.943 186.74 595.183 186.31C594.433 185.86 593.833 185.27 593.383 184.53C592.953 183.78 592.733 182.94 592.733 182.03C592.733 181.12 592.953 180.3 593.383 179.57C593.833 178.85 594.433 178.27 595.183 177.84C595.943 177.4 596.793 177.18 597.743 177.18C598.683 177.18 599.533 177.4 600.293 177.82C601.053 178.24 601.653 178.82 602.093 179.56C602.533 180.3 602.763 181.12 602.763 182.03C602.763 182.96 602.533 183.8 602.093 184.54C601.653 185.27 601.053 185.86 600.293 186.31C599.533 186.74 598.683 186.96 597.743 186.96ZM597.743 185.6C598.423 185.6 599.023 185.46 599.563 185.15C600.093 184.84 600.503 184.41 600.813 183.87C601.113 183.32 601.263 182.71 601.263 182.03C601.263 181.36 601.103 180.77 600.793 180.24C600.493 179.71 600.073 179.3 599.543 178.99C599.023 178.68 598.423 178.53 597.743 178.53C597.063 178.53 596.463 178.68 595.933 178.99C595.403 179.3 594.983 179.71 594.683 180.24C594.383 180.77 594.233 181.36 594.233 182.03C594.233 182.72 594.383 183.35 594.683 183.88C594.983 184.42 595.403 184.84 595.933 185.15C596.463 185.46 597.063 185.6 597.743 185.6Z" fill="currentColor" />
+<path id="h5_Vector_39" d="M609.683 186.96C608.733 186.96 607.883 186.75 607.123 186.32C606.363 185.88 605.763 185.3 605.323 184.56C604.893 183.81 604.673 182.97 604.673 182.04C604.673 181.13 604.893 180.3 605.323 179.56C605.763 178.82 606.363 178.24 607.123 177.82C607.883 177.4 608.733 177.18 609.683 177.18C610.423 177.18 611.113 177.32 611.733 177.59C612.363 177.85 612.903 178.22 613.343 178.7L612.393 179.65C612.053 179.3 611.663 179.02 611.203 178.82C610.743 178.63 610.233 178.53 609.683 178.53C609.003 178.53 608.403 178.68 607.873 178.99C607.343 179.3 606.923 179.71 606.623 180.24C606.323 180.77 606.173 181.37 606.173 182.04C606.173 182.73 606.323 183.35 606.623 183.88C606.923 184.42 607.343 184.84 607.873 185.15C608.403 185.46 609.003 185.6 609.683 185.6C610.233 185.6 610.743 185.51 611.203 185.32C611.673 185.13 612.073 184.85 612.423 184.48L613.393 185.42C612.943 185.92 612.393 186.3 611.753 186.57C611.113 186.83 610.423 186.96 609.683 186.96Z" fill="currentColor" />
+<path id="h5_Vector_40" d="M621.893 186.76L616.943 181.95L621.803 177.37H623.603L618.303 182.32L618.363 181.51L623.803 186.76H621.893ZM615.633 186.76V172.62H617.103V186.76H615.633Z" fill="currentColor" />
+</g>
+</g>
+</g>
+<defs><clipPath id="h5_ovC"><path d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z"/></clipPath><clipPath id="h5_clip2_0_1">
+<rect width="57.7333" height="86.6" fill="currentColor" transform="translate(494.54 121.7)" />
+</clipPath>
+<clipPath id="h5_clip3_0_1">
+<rect width="134.54" height="47.92" fill="currentColor" transform="translate(574.273 141.04)" />
+</clipPath>
+</defs></svg></a>
+    <div class="r"><a class="lnk" href="#3">Sign in</a><a class="pill p" href="#3">Join</a></div>
+  </div>
+  <section class="head">
+    <h1>bring your<br><span>products</span><img class="scr" src="media/svg/script-to.svg" alt="to">life</h1>
+    <div class="side"><div class="sym draw"><svg viewBox="60 60 140 210" fill="none" aria-label="Cocoon Stock"><g id="h11_Logo / Symbol">
+<g id="h11_symbol">
+<path id="h11_Vector" d="M198.019 165C198.019 221.89 167.569 268 130.019 268C92.4593 268 62.0193 221.89 62.0193 165C62.0193 108.11 92.4593 62 130.019 62C167.569 62 198.019 108.11 198.019 165Z" pathLength="1" stroke-width="6" stroke="currentColor" />
+<g clip-path="url(#h11_ovA)">
+<path id="h11_Vector_2" d="M62.4468 153.935C85.5668 114.875 122.637 89.5546 164.417 89.5546C168.667 89.5546 172.857 89.8146 176.987 90.3246" pathLength="1" stroke-width="6" stroke="currentColor" />
+<path id="h11_Vector_3" d="M196.386 188.627C168.856 172.867 135.476 170.067 106.076 184.077C90.9265 191.297 78.5965 202.137 69.5165 215.227" pathLength="1" stroke-width="6" stroke="currentColor" />
+<path id="h11_Vector_4" d="M173.803 245.769C159.693 228.549 139.733 216.259 116.333 212.369C100.253 209.699 84.4334 211.309 69.9634 216.369" pathLength="1" stroke-width="6" stroke="currentColor" />
+<path id="h11_Vector_5" d="M197.391 149.057C179.471 121.067 150.271 102.617 117.001 102.027C100.561 101.737 84.9606 105.847 71.1106 113.367" pathLength="1" stroke-width="6" stroke="currentColor" />
+<path id="h11_Vector_6" d="M62.8527 163.799C91.6927 144.569 126.763 139.239 157.733 152.759C173.683 159.719 186.693 170.869 196.303 184.719" pathLength="1" stroke-width="6" stroke="currentColor" />
+</g>
+</g>
+</g>
+<defs><clipPath id="h11_ovA"><path d="M198.019 165C198.019 221.89 167.569 268 130.019 268C92.4593 268 62.0193 221.89 62.0193 165C62.0193 108.11 92.4593 62 130.019 62C167.569 62 198.019 108.11 198.019 165Z"/></clipPath><clipPath id="h11_clip0_0_1">
+<rect width="140" height="210" fill="currentColor" transform="translate(60 60)" />
+</clipPath>
+</defs></svg></div><p>A library of vector assets for designers. Wrapped with care, ready to open.</p><a class="pill p" href="#3">Open the library</a></div>
+  </section>
+  <section class="bento">
+    <a class="b1" href="#3"><img src="media/img/bg-green.jpg" alt="Green silk cocoons" loading="lazy"><span class="lab">Backgrounds <em>3D · photo</em></span></a>
+    <a class="b2" href="#3"><span class="lab">Patterns <em>seamless</em></span></a>
+    <a class="b3" href="#3"><div class="ics" data-icons="5"></div><span class="lab">Icons <em>line · round</em></span></a>
+    <a class="b4" href="#3"><img src="media/posters/symbol.jpg" alt="Poster with the symbol" loading="lazy"><span class="lab">Posters <em>3:4</em></span></a>
+    <a class="b5" href="#3"><img src="media/merch/clay-phone.jpg" alt="Phone mockup on green" loading="lazy"><span class="lab">Mockups <em>PSD · Figma</em></span></a>
+  </section>
+  <section class="steps">
+    <div><i>01</i><b>Find</b><p>Search the library or open a collection.</p></div>
+    <div><i>02</i><b>Download</b><p>SVG, AI or straight into Figma.</p></div>
+    <div><i>03</i><b>Make it alive</b><p>Change the colours, the lines stay clean.</p></div>
+  </section>
+  <footer class="foot"><a class="logo" href="#3" style="height:26px;color:var(--p)"><svg viewBox="494.54 121.7 214.27 86.6" fill="none" aria-label="Cocoon Stock"><g id="h6_Logo / Horizontal">
+<g id="h6_symbol_3">
+<path id="h6_Vector_24" d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z" stroke-width="3" stroke="currentColor" />
+<g clip-path="url(#h6_ovC)">
+<path id="h6_Vector_25" d="M495.549 160.437C505.083 144.329 520.37 133.888 537.599 133.888C539.352 133.888 541.08 133.995 542.783 134.205" stroke-width="3" stroke="currentColor" />
+<path id="h6_Vector_26" d="M550.783 174.743C539.43 168.244 525.665 167.089 513.541 172.867C507.293 175.844 502.209 180.314 498.464 185.713" stroke-width="3" stroke="currentColor" />
+<path id="h6_Vector_27" d="M541.47 198.307C535.652 191.206 527.42 186.138 517.771 184.534C511.14 183.433 504.616 184.097 498.649 186.183" stroke-width="3" stroke="currentColor" />
+<path id="h6_Vector_28" d="M551.197 158.425C543.807 146.883 531.766 139.274 518.046 139.031C511.266 138.911 504.833 140.606 499.122 143.707" stroke-width="3" stroke="currentColor" />
+<path id="h6_Vector_29" d="M495.716 164.505C507.609 156.575 522.072 154.377 534.843 159.952C541.421 162.822 546.786 167.42 550.749 173.132" stroke-width="3" stroke="currentColor" />
+</g>
+</g>
+<g id="h6_wordmark" clip-path="url(#h6_clip3_0_1)">
+<g id="h6_cocoon_2">
+<path id="h6_Vector_30" d="M586.323 162.62C584.423 162.62 582.713 162.19 581.193 161.32C579.673 160.44 578.473 159.26 577.583 157.77C576.713 156.28 576.273 154.62 576.273 152.79C576.273 150.94 576.713 149.28 577.583 147.8C578.473 146.33 579.673 145.16 581.193 144.32C582.713 143.47 584.423 143.04 586.323 143.04C587.793 143.04 589.173 143.3 590.433 143.83C591.703 144.37 592.773 145.11 593.653 146.07L591.713 147.99C591.053 147.27 590.263 146.72 589.333 146.33C588.423 145.95 587.413 145.76 586.323 145.76C584.973 145.76 583.763 146.07 582.693 146.68C581.633 147.28 580.793 148.11 580.193 149.16C579.593 150.22 579.293 151.42 579.293 152.79C579.293 154.14 579.593 155.36 580.193 156.44C580.793 157.52 581.633 158.36 582.693 158.98C583.763 159.59 584.973 159.9 586.323 159.9C587.413 159.9 588.433 159.71 589.363 159.32C590.303 158.94 591.113 158.38 591.793 157.66L593.723 159.54C592.823 160.52 591.723 161.28 590.443 161.82C589.173 162.35 587.793 162.62 586.323 162.62Z" fill="currentColor" />
+<path id="h6_Vector_31" d="M606.653 162.62C604.753 162.62 603.053 162.18 601.543 161.3C600.043 160.42 598.843 159.23 597.943 157.74C597.053 156.24 596.603 154.58 596.603 152.74C596.603 150.93 597.053 149.3 597.943 147.83C598.843 146.37 600.043 145.2 601.543 144.33C603.053 143.47 604.753 143.04 606.653 143.04C608.513 143.04 610.203 143.47 611.733 144.32C613.263 145.16 614.463 146.33 615.353 147.8C616.253 149.28 616.693 150.93 616.693 152.74C616.693 154.61 616.253 156.28 615.353 157.76C614.463 159.24 613.263 160.42 611.733 161.3C610.203 162.18 608.513 162.62 606.653 162.62ZM606.653 159.9C607.993 159.9 609.203 159.59 610.273 158.98C611.343 158.36 612.183 157.51 612.773 156.41C613.373 155.32 613.683 154.1 613.683 152.74C613.683 151.41 613.373 150.22 612.763 149.16C612.143 148.11 611.303 147.28 610.243 146.68C609.193 146.07 607.993 145.76 606.653 145.76C605.303 145.76 604.093 146.07 603.023 146.68C601.963 147.28 601.123 148.11 600.523 149.16C599.923 150.22 599.623 151.41 599.623 152.74C599.623 154.13 599.923 155.36 600.523 156.44C601.123 157.52 601.963 158.36 603.023 158.98C604.093 159.59 605.303 159.9 606.653 159.9Z" fill="currentColor" />
+<path id="h6_Vector_32" d="M630.523 162.62C628.623 162.62 626.913 162.19 625.393 161.32C623.873 160.44 622.673 159.26 621.783 157.77C620.913 156.28 620.473 154.62 620.473 152.79C620.473 150.94 620.913 149.28 621.783 147.8C622.673 146.33 623.873 145.16 625.393 144.32C626.913 143.47 628.623 143.04 630.523 143.04C631.993 143.04 633.373 143.3 634.633 143.83C635.903 144.37 636.973 145.11 637.853 146.07L635.913 147.99C635.253 147.27 634.463 146.72 633.533 146.33C632.623 145.95 631.613 145.76 630.523 145.76C629.173 145.76 627.963 146.07 626.893 146.68C625.833 147.28 624.993 148.11 624.393 149.16C623.793 150.22 623.493 151.42 623.493 152.79C623.493 154.14 623.793 155.36 624.393 156.44C624.993 157.52 625.833 158.36 626.893 158.98C627.963 159.59 629.173 159.9 630.523 159.9C631.613 159.9 632.633 159.71 633.563 159.32C634.503 158.94 635.313 158.38 635.993 157.66L637.923 159.54C637.023 160.52 635.923 161.28 634.643 161.82C633.373 162.35 631.993 162.62 630.523 162.62Z" fill="currentColor" />
+<path id="h6_Vector_33" d="M650.843 162.62C648.943 162.62 647.243 162.18 645.733 161.3C644.233 160.42 643.033 159.23 642.133 157.74C641.243 156.24 640.793 154.58 640.793 152.74C640.793 150.93 641.243 149.3 642.133 147.83C643.033 146.37 644.233 145.2 645.733 144.33C647.243 143.47 648.943 143.04 650.843 143.04C652.703 143.04 654.393 143.47 655.923 144.32C657.453 145.16 658.653 146.33 659.543 147.8C660.443 149.28 660.883 150.93 660.883 152.74C660.883 154.61 660.443 156.28 659.543 157.76C658.653 159.24 657.453 160.42 655.923 161.3C654.393 162.18 652.703 162.62 650.843 162.62ZM650.843 159.9C652.183 159.9 653.393 159.59 654.463 158.98C655.533 158.36 656.373 157.51 656.963 156.41C657.563 155.32 657.873 154.1 657.873 152.74C657.873 151.41 657.563 150.22 656.953 149.16C656.333 148.11 655.493 147.28 654.433 146.68C653.383 146.07 652.183 145.76 650.843 145.76C649.493 145.76 648.283 146.07 647.213 146.68C646.153 147.28 645.313 148.11 644.713 149.16C644.113 150.22 643.813 151.41 643.813 152.74C643.813 154.13 644.113 155.36 644.713 156.44C645.313 157.52 646.153 158.36 647.213 158.98C648.283 159.59 649.493 159.9 650.843 159.9Z" fill="currentColor" />
+<path id="h6_Vector_34" d="M674.713 162.62C672.813 162.62 671.113 162.18 669.603 161.3C668.103 160.42 666.903 159.23 666.003 157.74C665.113 156.24 664.663 154.58 664.663 152.74C664.663 150.93 665.113 149.3 666.003 147.83C666.903 146.37 668.103 145.2 669.603 144.33C671.113 143.47 672.813 143.04 674.713 143.04C676.573 143.04 678.263 143.47 679.793 144.32C681.323 145.16 682.523 146.33 683.413 147.8C684.313 149.28 684.753 150.93 684.753 152.74C684.753 154.61 684.313 156.28 683.413 157.76C682.523 159.24 681.323 160.42 679.793 161.3C678.263 162.18 676.573 162.62 674.713 162.62ZM674.713 159.9C676.053 159.9 677.263 159.59 678.333 158.98C679.403 158.36 680.243 157.51 680.833 156.41C681.433 155.32 681.743 154.1 681.743 152.74C681.743 151.41 681.433 150.22 680.823 149.16C680.203 148.11 679.363 147.28 678.303 146.68C677.253 146.07 676.053 145.76 674.713 145.76C673.363 145.76 672.153 146.07 671.083 146.68C670.023 147.28 669.183 148.11 668.583 149.16C667.983 150.22 667.683 151.41 667.683 152.74C667.683 154.13 667.983 155.36 668.583 156.44C669.183 157.52 670.023 158.36 671.083 158.98C672.153 159.59 673.363 159.9 674.713 159.9Z" fill="currentColor" />
+<path id="h6_Vector_35" d="M703.893 162.21V151.18C703.893 149.55 703.383 148.23 702.363 147.21C701.353 146.18 700.023 145.66 698.373 145.66C697.283 145.66 696.303 145.9 695.453 146.37C694.603 146.83 693.923 147.48 693.423 148.3C692.933 149.13 692.693 150.08 692.693 151.15L691.373 150.43C691.373 149.01 691.723 147.75 692.413 146.63C693.093 145.51 694.023 144.63 695.203 143.99C696.383 143.36 697.713 143.04 699.203 143.04C700.683 143.04 701.993 143.39 703.143 144.09C704.303 144.77 705.193 145.71 705.843 146.88C706.493 148.05 706.813 149.33 706.813 150.71V162.21H703.893ZM689.773 162.21V143.43H692.693V162.21H689.773Z" fill="currentColor" />
+</g>
+<g id="h6_stock_2">
+<path id="h6_Vector_36" d="M580.113 186.96C579.593 186.96 579.093 186.89 578.613 186.76C578.133 186.62 577.693 186.42 577.303 186.17C576.913 185.91 576.573 185.6 576.273 185.26L577.213 184.34C577.593 184.8 578.033 185.14 578.523 185.35C579.013 185.57 579.553 185.68 580.163 185.68C580.783 185.68 581.283 185.56 581.643 185.32C582.013 185.08 582.193 184.75 582.193 184.32C582.193 183.93 582.063 183.62 581.803 183.4C581.553 183.18 581.213 183.01 580.803 182.87C580.393 182.72 579.963 182.59 579.523 182.46C579.073 182.33 578.643 182.17 578.243 181.98C577.833 181.78 577.493 181.52 577.243 181.18C576.983 180.84 576.853 180.38 576.853 179.81C576.853 179.28 576.983 178.82 577.253 178.43C577.523 178.04 577.903 177.73 578.393 177.51C578.893 177.29 579.493 177.18 580.193 177.18C580.923 177.18 581.573 177.31 582.163 177.56C582.753 177.81 583.233 178.18 583.603 178.67L582.643 179.59C582.373 179.24 582.023 178.96 581.583 178.76C581.153 178.55 580.673 178.45 580.133 178.45C579.513 178.45 579.043 178.57 578.723 178.81C578.403 179.04 578.243 179.34 578.243 179.71C578.243 180.07 578.373 180.35 578.633 180.56C578.893 180.77 579.223 180.93 579.633 181.06C580.033 181.18 580.463 181.31 580.913 181.45C581.373 181.57 581.803 181.74 582.213 181.95C582.623 182.15 582.963 182.42 583.213 182.78C583.463 183.13 583.603 183.6 583.603 184.2C583.603 185.04 583.283 185.71 582.663 186.21C582.033 186.71 581.183 186.96 580.113 186.96Z" fill="currentColor" />
+<path id="h6_Vector_37" d="M587.603 186.76V173.42H589.073V186.76H587.603ZM585.183 178.65V177.37H591.493V178.65H585.183Z" fill="currentColor" />
+<path id="h6_Vector_38" d="M597.743 186.96C596.793 186.96 595.943 186.74 595.183 186.31C594.433 185.86 593.833 185.27 593.383 184.53C592.953 183.78 592.733 182.94 592.733 182.03C592.733 181.12 592.953 180.3 593.383 179.57C593.833 178.85 594.433 178.27 595.183 177.84C595.943 177.4 596.793 177.18 597.743 177.18C598.683 177.18 599.533 177.4 600.293 177.82C601.053 178.24 601.653 178.82 602.093 179.56C602.533 180.3 602.763 181.12 602.763 182.03C602.763 182.96 602.533 183.8 602.093 184.54C601.653 185.27 601.053 185.86 600.293 186.31C599.533 186.74 598.683 186.96 597.743 186.96ZM597.743 185.6C598.423 185.6 599.023 185.46 599.563 185.15C600.093 184.84 600.503 184.41 600.813 183.87C601.113 183.32 601.263 182.71 601.263 182.03C601.263 181.36 601.103 180.77 600.793 180.24C600.493 179.71 600.073 179.3 599.543 178.99C599.023 178.68 598.423 178.53 597.743 178.53C597.063 178.53 596.463 178.68 595.933 178.99C595.403 179.3 594.983 179.71 594.683 180.24C594.383 180.77 594.233 181.36 594.233 182.03C594.233 182.72 594.383 183.35 594.683 183.88C594.983 184.42 595.403 184.84 595.933 185.15C596.463 185.46 597.063 185.6 597.743 185.6Z" fill="currentColor" />
+<path id="h6_Vector_39" d="M609.683 186.96C608.733 186.96 607.883 186.75 607.123 186.32C606.363 185.88 605.763 185.3 605.323 184.56C604.893 183.81 604.673 182.97 604.673 182.04C604.673 181.13 604.893 180.3 605.323 179.56C605.763 178.82 606.363 178.24 607.123 177.82C607.883 177.4 608.733 177.18 609.683 177.18C610.423 177.18 611.113 177.32 611.733 177.59C612.363 177.85 612.903 178.22 613.343 178.7L612.393 179.65C612.053 179.3 611.663 179.02 611.203 178.82C610.743 178.63 610.233 178.53 609.683 178.53C609.003 178.53 608.403 178.68 607.873 178.99C607.343 179.3 606.923 179.71 606.623 180.24C606.323 180.77 606.173 181.37 606.173 182.04C606.173 182.73 606.323 183.35 606.623 183.88C606.923 184.42 607.343 184.84 607.873 185.15C608.403 185.46 609.003 185.6 609.683 185.6C610.233 185.6 610.743 185.51 611.203 185.32C611.673 185.13 612.073 184.85 612.423 184.48L613.393 185.42C612.943 185.92 612.393 186.3 611.753 186.57C611.113 186.83 610.423 186.96 609.683 186.96Z" fill="currentColor" />
+<path id="h6_Vector_40" d="M621.893 186.76L616.943 181.95L621.803 177.37H623.603L618.303 182.32L618.363 181.51L623.803 186.76H621.893ZM615.633 186.76V172.62H617.103V186.76H615.633Z" fill="currentColor" />
+</g>
+</g>
+</g>
+<defs><clipPath id="h6_ovC"><path d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z"/></clipPath><clipPath id="h6_clip2_0_1">
+<rect width="57.7333" height="86.6" fill="currentColor" transform="translate(494.54 121.7)" />
+</clipPath>
+<clipPath id="h6_clip3_0_1">
+<rect width="134.54" height="47.92" fill="currentColor" transform="translate(574.273 141.04)" />
+</clipPath>
+</defs></svg></a><nav><a href="#3">Library</a><a href="#3">License</a><a href="#3">About</a><a href="#3">Contact</a></nav></footer>
+</main>
+
+<!-- ═════════ 4 · NIGHT BLOOM ═════════ -->
+<main class="d d4" data-n="4">
+  <header class="hero">
+    <div class="nav">
+      <a class="logo" href="#4" style="color:var(--g)"><svg viewBox="494.54 121.7 214.27 86.6" fill="none" aria-label="Cocoon Stock"><g id="h7_Logo / Horizontal">
+<g id="h7_symbol_3">
+<path id="h7_Vector_24" d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z" stroke-width="3" stroke="currentColor" />
+<g clip-path="url(#h7_ovC)">
+<path id="h7_Vector_25" d="M495.549 160.437C505.083 144.329 520.37 133.888 537.599 133.888C539.352 133.888 541.08 133.995 542.783 134.205" stroke-width="3" stroke="currentColor" />
+<path id="h7_Vector_26" d="M550.783 174.743C539.43 168.244 525.665 167.089 513.541 172.867C507.293 175.844 502.209 180.314 498.464 185.713" stroke-width="3" stroke="currentColor" />
+<path id="h7_Vector_27" d="M541.47 198.307C535.652 191.206 527.42 186.138 517.771 184.534C511.14 183.433 504.616 184.097 498.649 186.183" stroke-width="3" stroke="currentColor" />
+<path id="h7_Vector_28" d="M551.197 158.425C543.807 146.883 531.766 139.274 518.046 139.031C511.266 138.911 504.833 140.606 499.122 143.707" stroke-width="3" stroke="currentColor" />
+<path id="h7_Vector_29" d="M495.716 164.505C507.609 156.575 522.072 154.377 534.843 159.952C541.421 162.822 546.786 167.42 550.749 173.132" stroke-width="3" stroke="currentColor" />
+</g>
+</g>
+<g id="h7_wordmark" clip-path="url(#h7_clip3_0_1)">
+<g id="h7_cocoon_2">
+<path id="h7_Vector_30" d="M586.323 162.62C584.423 162.62 582.713 162.19 581.193 161.32C579.673 160.44 578.473 159.26 577.583 157.77C576.713 156.28 576.273 154.62 576.273 152.79C576.273 150.94 576.713 149.28 577.583 147.8C578.473 146.33 579.673 145.16 581.193 144.32C582.713 143.47 584.423 143.04 586.323 143.04C587.793 143.04 589.173 143.3 590.433 143.83C591.703 144.37 592.773 145.11 593.653 146.07L591.713 147.99C591.053 147.27 590.263 146.72 589.333 146.33C588.423 145.95 587.413 145.76 586.323 145.76C584.973 145.76 583.763 146.07 582.693 146.68C581.633 147.28 580.793 148.11 580.193 149.16C579.593 150.22 579.293 151.42 579.293 152.79C579.293 154.14 579.593 155.36 580.193 156.44C580.793 157.52 581.633 158.36 582.693 158.98C583.763 159.59 584.973 159.9 586.323 159.9C587.413 159.9 588.433 159.71 589.363 159.32C590.303 158.94 591.113 158.38 591.793 157.66L593.723 159.54C592.823 160.52 591.723 161.28 590.443 161.82C589.173 162.35 587.793 162.62 586.323 162.62Z" fill="currentColor" />
+<path id="h7_Vector_31" d="M606.653 162.62C604.753 162.62 603.053 162.18 601.543 161.3C600.043 160.42 598.843 159.23 597.943 157.74C597.053 156.24 596.603 154.58 596.603 152.74C596.603 150.93 597.053 149.3 597.943 147.83C598.843 146.37 600.043 145.2 601.543 144.33C603.053 143.47 604.753 143.04 606.653 143.04C608.513 143.04 610.203 143.47 611.733 144.32C613.263 145.16 614.463 146.33 615.353 147.8C616.253 149.28 616.693 150.93 616.693 152.74C616.693 154.61 616.253 156.28 615.353 157.76C614.463 159.24 613.263 160.42 611.733 161.3C610.203 162.18 608.513 162.62 606.653 162.62ZM606.653 159.9C607.993 159.9 609.203 159.59 610.273 158.98C611.343 158.36 612.183 157.51 612.773 156.41C613.373 155.32 613.683 154.1 613.683 152.74C613.683 151.41 613.373 150.22 612.763 149.16C612.143 148.11 611.303 147.28 610.243 146.68C609.193 146.07 607.993 145.76 606.653 145.76C605.303 145.76 604.093 146.07 603.023 146.68C601.963 147.28 601.123 148.11 600.523 149.16C599.923 150.22 599.623 151.41 599.623 152.74C599.623 154.13 599.923 155.36 600.523 156.44C601.123 157.52 601.963 158.36 603.023 158.98C604.093 159.59 605.303 159.9 606.653 159.9Z" fill="currentColor" />
+<path id="h7_Vector_32" d="M630.523 162.62C628.623 162.62 626.913 162.19 625.393 161.32C623.873 160.44 622.673 159.26 621.783 157.77C620.913 156.28 620.473 154.62 620.473 152.79C620.473 150.94 620.913 149.28 621.783 147.8C622.673 146.33 623.873 145.16 625.393 144.32C626.913 143.47 628.623 143.04 630.523 143.04C631.993 143.04 633.373 143.3 634.633 143.83C635.903 144.37 636.973 145.11 637.853 146.07L635.913 147.99C635.253 147.27 634.463 146.72 633.533 146.33C632.623 145.95 631.613 145.76 630.523 145.76C629.173 145.76 627.963 146.07 626.893 146.68C625.833 147.28 624.993 148.11 624.393 149.16C623.793 150.22 623.493 151.42 623.493 152.79C623.493 154.14 623.793 155.36 624.393 156.44C624.993 157.52 625.833 158.36 626.893 158.98C627.963 159.59 629.173 159.9 630.523 159.9C631.613 159.9 632.633 159.71 633.563 159.32C634.503 158.94 635.313 158.38 635.993 157.66L637.923 159.54C637.023 160.52 635.923 161.28 634.643 161.82C633.373 162.35 631.993 162.62 630.523 162.62Z" fill="currentColor" />
+<path id="h7_Vector_33" d="M650.843 162.62C648.943 162.62 647.243 162.18 645.733 161.3C644.233 160.42 643.033 159.23 642.133 157.74C641.243 156.24 640.793 154.58 640.793 152.74C640.793 150.93 641.243 149.3 642.133 147.83C643.033 146.37 644.233 145.2 645.733 144.33C647.243 143.47 648.943 143.04 650.843 143.04C652.703 143.04 654.393 143.47 655.923 144.32C657.453 145.16 658.653 146.33 659.543 147.8C660.443 149.28 660.883 150.93 660.883 152.74C660.883 154.61 660.443 156.28 659.543 157.76C658.653 159.24 657.453 160.42 655.923 161.3C654.393 162.18 652.703 162.62 650.843 162.62ZM650.843 159.9C652.183 159.9 653.393 159.59 654.463 158.98C655.533 158.36 656.373 157.51 656.963 156.41C657.563 155.32 657.873 154.1 657.873 152.74C657.873 151.41 657.563 150.22 656.953 149.16C656.333 148.11 655.493 147.28 654.433 146.68C653.383 146.07 652.183 145.76 650.843 145.76C649.493 145.76 648.283 146.07 647.213 146.68C646.153 147.28 645.313 148.11 644.713 149.16C644.113 150.22 643.813 151.41 643.813 152.74C643.813 154.13 644.113 155.36 644.713 156.44C645.313 157.52 646.153 158.36 647.213 158.98C648.283 159.59 649.493 159.9 650.843 159.9Z" fill="currentColor" />
+<path id="h7_Vector_34" d="M674.713 162.62C672.813 162.62 671.113 162.18 669.603 161.3C668.103 160.42 666.903 159.23 666.003 157.74C665.113 156.24 664.663 154.58 664.663 152.74C664.663 150.93 665.113 149.3 666.003 147.83C666.903 146.37 668.103 145.2 669.603 144.33C671.113 143.47 672.813 143.04 674.713 143.04C676.573 143.04 678.263 143.47 679.793 144.32C681.323 145.16 682.523 146.33 683.413 147.8C684.313 149.28 684.753 150.93 684.753 152.74C684.753 154.61 684.313 156.28 683.413 157.76C682.523 159.24 681.323 160.42 679.793 161.3C678.263 162.18 676.573 162.62 674.713 162.62ZM674.713 159.9C676.053 159.9 677.263 159.59 678.333 158.98C679.403 158.36 680.243 157.51 680.833 156.41C681.433 155.32 681.743 154.1 681.743 152.74C681.743 151.41 681.433 150.22 680.823 149.16C680.203 148.11 679.363 147.28 678.303 146.68C677.253 146.07 676.053 145.76 674.713 145.76C673.363 145.76 672.153 146.07 671.083 146.68C670.023 147.28 669.183 148.11 668.583 149.16C667.983 150.22 667.683 151.41 667.683 152.74C667.683 154.13 667.983 155.36 668.583 156.44C669.183 157.52 670.023 158.36 671.083 158.98C672.153 159.59 673.363 159.9 674.713 159.9Z" fill="currentColor" />
+<path id="h7_Vector_35" d="M703.893 162.21V151.18C703.893 149.55 703.383 148.23 702.363 147.21C701.353 146.18 700.023 145.66 698.373 145.66C697.283 145.66 696.303 145.9 695.453 146.37C694.603 146.83 693.923 147.48 693.423 148.3C692.933 149.13 692.693 150.08 692.693 151.15L691.373 150.43C691.373 149.01 691.723 147.75 692.413 146.63C693.093 145.51 694.023 144.63 695.203 143.99C696.383 143.36 697.713 143.04 699.203 143.04C700.683 143.04 701.993 143.39 703.143 144.09C704.303 144.77 705.193 145.71 705.843 146.88C706.493 148.05 706.813 149.33 706.813 150.71V162.21H703.893ZM689.773 162.21V143.43H692.693V162.21H689.773Z" fill="currentColor" />
+</g>
+<g id="h7_stock_2">
+<path id="h7_Vector_36" d="M580.113 186.96C579.593 186.96 579.093 186.89 578.613 186.76C578.133 186.62 577.693 186.42 577.303 186.17C576.913 185.91 576.573 185.6 576.273 185.26L577.213 184.34C577.593 184.8 578.033 185.14 578.523 185.35C579.013 185.57 579.553 185.68 580.163 185.68C580.783 185.68 581.283 185.56 581.643 185.32C582.013 185.08 582.193 184.75 582.193 184.32C582.193 183.93 582.063 183.62 581.803 183.4C581.553 183.18 581.213 183.01 580.803 182.87C580.393 182.72 579.963 182.59 579.523 182.46C579.073 182.33 578.643 182.17 578.243 181.98C577.833 181.78 577.493 181.52 577.243 181.18C576.983 180.84 576.853 180.38 576.853 179.81C576.853 179.28 576.983 178.82 577.253 178.43C577.523 178.04 577.903 177.73 578.393 177.51C578.893 177.29 579.493 177.18 580.193 177.18C580.923 177.18 581.573 177.31 582.163 177.56C582.753 177.81 583.233 178.18 583.603 178.67L582.643 179.59C582.373 179.24 582.023 178.96 581.583 178.76C581.153 178.55 580.673 178.45 580.133 178.45C579.513 178.45 579.043 178.57 578.723 178.81C578.403 179.04 578.243 179.34 578.243 179.71C578.243 180.07 578.373 180.35 578.633 180.56C578.893 180.77 579.223 180.93 579.633 181.06C580.033 181.18 580.463 181.31 580.913 181.45C581.373 181.57 581.803 181.74 582.213 181.95C582.623 182.15 582.963 182.42 583.213 182.78C583.463 183.13 583.603 183.6 583.603 184.2C583.603 185.04 583.283 185.71 582.663 186.21C582.033 186.71 581.183 186.96 580.113 186.96Z" fill="currentColor" />
+<path id="h7_Vector_37" d="M587.603 186.76V173.42H589.073V186.76H587.603ZM585.183 178.65V177.37H591.493V178.65H585.183Z" fill="currentColor" />
+<path id="h7_Vector_38" d="M597.743 186.96C596.793 186.96 595.943 186.74 595.183 186.31C594.433 185.86 593.833 185.27 593.383 184.53C592.953 183.78 592.733 182.94 592.733 182.03C592.733 181.12 592.953 180.3 593.383 179.57C593.833 178.85 594.433 178.27 595.183 177.84C595.943 177.4 596.793 177.18 597.743 177.18C598.683 177.18 599.533 177.4 600.293 177.82C601.053 178.24 601.653 178.82 602.093 179.56C602.533 180.3 602.763 181.12 602.763 182.03C602.763 182.96 602.533 183.8 602.093 184.54C601.653 185.27 601.053 185.86 600.293 186.31C599.533 186.74 598.683 186.96 597.743 186.96ZM597.743 185.6C598.423 185.6 599.023 185.46 599.563 185.15C600.093 184.84 600.503 184.41 600.813 183.87C601.113 183.32 601.263 182.71 601.263 182.03C601.263 181.36 601.103 180.77 600.793 180.24C600.493 179.71 600.073 179.3 599.543 178.99C599.023 178.68 598.423 178.53 597.743 178.53C597.063 178.53 596.463 178.68 595.933 178.99C595.403 179.3 594.983 179.71 594.683 180.24C594.383 180.77 594.233 181.36 594.233 182.03C594.233 182.72 594.383 183.35 594.683 183.88C594.983 184.42 595.403 184.84 595.933 185.15C596.463 185.46 597.063 185.6 597.743 185.6Z" fill="currentColor" />
+<path id="h7_Vector_39" d="M609.683 186.96C608.733 186.96 607.883 186.75 607.123 186.32C606.363 185.88 605.763 185.3 605.323 184.56C604.893 183.81 604.673 182.97 604.673 182.04C604.673 181.13 604.893 180.3 605.323 179.56C605.763 178.82 606.363 178.24 607.123 177.82C607.883 177.4 608.733 177.18 609.683 177.18C610.423 177.18 611.113 177.32 611.733 177.59C612.363 177.85 612.903 178.22 613.343 178.7L612.393 179.65C612.053 179.3 611.663 179.02 611.203 178.82C610.743 178.63 610.233 178.53 609.683 178.53C609.003 178.53 608.403 178.68 607.873 178.99C607.343 179.3 606.923 179.71 606.623 180.24C606.323 180.77 606.173 181.37 606.173 182.04C606.173 182.73 606.323 183.35 606.623 183.88C606.923 184.42 607.343 184.84 607.873 185.15C608.403 185.46 609.003 185.6 609.683 185.6C610.233 185.6 610.743 185.51 611.203 185.32C611.673 185.13 612.073 184.85 612.423 184.48L613.393 185.42C612.943 185.92 612.393 186.3 611.753 186.57C611.113 186.83 610.423 186.96 609.683 186.96Z" fill="currentColor" />
+<path id="h7_Vector_40" d="M621.893 186.76L616.943 181.95L621.803 177.37H623.603L618.303 182.32L618.363 181.51L623.803 186.76H621.893ZM615.633 186.76V172.62H617.103V186.76H615.633Z" fill="currentColor" />
+</g>
+</g>
+</g>
+<defs><clipPath id="h7_ovC"><path d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z"/></clipPath><clipPath id="h7_clip2_0_1">
+<rect width="57.7333" height="86.6" fill="currentColor" transform="translate(494.54 121.7)" />
+</clipPath>
+<clipPath id="h7_clip3_0_1">
+<rect width="134.54" height="47.92" fill="currentColor" transform="translate(574.273 141.04)" />
+</clipPath>
+</defs></svg></a>
+      <ul><li><a href="#4">Library</a></li><li><a href="#4">Collections</a></li><li><a href="#4">Free</a></li><li><a href="#4">Pricing</a></li></ul>
+      <div class="r"><a class="lnk" href="#4">Sign in</a><a class="pill g" href="#4">Join</a></div>
+    </div>
+    <div class="mid">
+      <div class="sym draw"><svg viewBox="60 60 140 210" fill="none" aria-label="Cocoon Stock"><g id="h12_Logo / Symbol">
+<g id="h12_symbol">
+<path id="h12_Vector" d="M198.019 165C198.019 221.89 167.569 268 130.019 268C92.4593 268 62.0193 221.89 62.0193 165C62.0193 108.11 92.4593 62 130.019 62C167.569 62 198.019 108.11 198.019 165Z" pathLength="1" stroke-width="6" stroke="currentColor" />
+<g clip-path="url(#h12_ovA)">
+<path id="h12_Vector_2" d="M62.4468 153.935C85.5668 114.875 122.637 89.5546 164.417 89.5546C168.667 89.5546 172.857 89.8146 176.987 90.3246" pathLength="1" stroke-width="6" stroke="currentColor" />
+<path id="h12_Vector_3" d="M196.386 188.627C168.856 172.867 135.476 170.067 106.076 184.077C90.9265 191.297 78.5965 202.137 69.5165 215.227" pathLength="1" stroke-width="6" stroke="currentColor" />
+<path id="h12_Vector_4" d="M173.803 245.769C159.693 228.549 139.733 216.259 116.333 212.369C100.253 209.699 84.4334 211.309 69.9634 216.369" pathLength="1" stroke-width="6" stroke="currentColor" />
+<path id="h12_Vector_5" d="M197.391 149.057C179.471 121.067 150.271 102.617 117.001 102.027C100.561 101.737 84.9606 105.847 71.1106 113.367" pathLength="1" stroke-width="6" stroke="currentColor" />
+<path id="h12_Vector_6" d="M62.8527 163.799C91.6927 144.569 126.763 139.239 157.733 152.759C173.683 159.719 186.693 170.869 196.303 184.719" pathLength="1" stroke-width="6" stroke="currentColor" />
+</g>
+</g>
+</g>
+<defs><clipPath id="h12_ovA"><path d="M198.019 165C198.019 221.89 167.569 268 130.019 268C92.4593 268 62.0193 221.89 62.0193 165C62.0193 108.11 92.4593 62 130.019 62C167.569 62 198.019 108.11 198.019 165Z"/></clipPath><clipPath id="h12_clip0_0_1">
+<rect width="140" height="210" fill="currentColor" transform="translate(60 60)" />
+</clipPath>
+</defs></svg></div>
+      <h1>Something is about<br>to come alive.</h1>
+      <form class="search" onsubmit="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input placeholder="Search vectors" aria-label="Search"><button>Search</button></form>
+    </div>
+  </header>
+  <section class="strip">
+    <h2>New this week</h2>
+    <div class="rail" data-assets="9" data-style="night"></div>
+  </section>
+  <section class="pack">
+    <div><img src="media/merch/cards.jpg" alt="Purple and green cards" loading="lazy"></div>
+    <div class="pk"><h2>bring your <span>products</span><img class="scr" src="media/svg/script-to.svg" alt="to">life</h2><p>A free pack of mockups for cards, stationery and screens.</p><a class="pill p" href="#4" style="justify-self:start">Get the pack</a></div>
+  </section>
+  <section class="plans">
+    <div><div><b>Free</b><p>Ten assets a month, personal use.</p></div><a class="pill o" href="#4">Start free</a></div>
+    <div><div><b>Pro</b><p>The whole library, commercial license.</p></div><a class="pill p" href="#4">Go Pro</a></div>
+  </section>
+  <footer class="foot"><a class="logo" href="#4" style="height:26px;color:var(--g)"><svg viewBox="494.54 121.7 214.27 86.6" fill="none" aria-label="Cocoon Stock"><g id="h8_Logo / Horizontal">
+<g id="h8_symbol_3">
+<path id="h8_Vector_24" d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z" stroke-width="3" stroke="currentColor" />
+<g clip-path="url(#h8_ovC)">
+<path id="h8_Vector_25" d="M495.549 160.437C505.083 144.329 520.37 133.888 537.599 133.888C539.352 133.888 541.08 133.995 542.783 134.205" stroke-width="3" stroke="currentColor" />
+<path id="h8_Vector_26" d="M550.783 174.743C539.43 168.244 525.665 167.089 513.541 172.867C507.293 175.844 502.209 180.314 498.464 185.713" stroke-width="3" stroke="currentColor" />
+<path id="h8_Vector_27" d="M541.47 198.307C535.652 191.206 527.42 186.138 517.771 184.534C511.14 183.433 504.616 184.097 498.649 186.183" stroke-width="3" stroke="currentColor" />
+<path id="h8_Vector_28" d="M551.197 158.425C543.807 146.883 531.766 139.274 518.046 139.031C511.266 138.911 504.833 140.606 499.122 143.707" stroke-width="3" stroke="currentColor" />
+<path id="h8_Vector_29" d="M495.716 164.505C507.609 156.575 522.072 154.377 534.843 159.952C541.421 162.822 546.786 167.42 550.749 173.132" stroke-width="3" stroke="currentColor" />
+</g>
+</g>
+<g id="h8_wordmark" clip-path="url(#h8_clip3_0_1)">
+<g id="h8_cocoon_2">
+<path id="h8_Vector_30" d="M586.323 162.62C584.423 162.62 582.713 162.19 581.193 161.32C579.673 160.44 578.473 159.26 577.583 157.77C576.713 156.28 576.273 154.62 576.273 152.79C576.273 150.94 576.713 149.28 577.583 147.8C578.473 146.33 579.673 145.16 581.193 144.32C582.713 143.47 584.423 143.04 586.323 143.04C587.793 143.04 589.173 143.3 590.433 143.83C591.703 144.37 592.773 145.11 593.653 146.07L591.713 147.99C591.053 147.27 590.263 146.72 589.333 146.33C588.423 145.95 587.413 145.76 586.323 145.76C584.973 145.76 583.763 146.07 582.693 146.68C581.633 147.28 580.793 148.11 580.193 149.16C579.593 150.22 579.293 151.42 579.293 152.79C579.293 154.14 579.593 155.36 580.193 156.44C580.793 157.52 581.633 158.36 582.693 158.98C583.763 159.59 584.973 159.9 586.323 159.9C587.413 159.9 588.433 159.71 589.363 159.32C590.303 158.94 591.113 158.38 591.793 157.66L593.723 159.54C592.823 160.52 591.723 161.28 590.443 161.82C589.173 162.35 587.793 162.62 586.323 162.62Z" fill="currentColor" />
+<path id="h8_Vector_31" d="M606.653 162.62C604.753 162.62 603.053 162.18 601.543 161.3C600.043 160.42 598.843 159.23 597.943 157.74C597.053 156.24 596.603 154.58 596.603 152.74C596.603 150.93 597.053 149.3 597.943 147.83C598.843 146.37 600.043 145.2 601.543 144.33C603.053 143.47 604.753 143.04 606.653 143.04C608.513 143.04 610.203 143.47 611.733 144.32C613.263 145.16 614.463 146.33 615.353 147.8C616.253 149.28 616.693 150.93 616.693 152.74C616.693 154.61 616.253 156.28 615.353 157.76C614.463 159.24 613.263 160.42 611.733 161.3C610.203 162.18 608.513 162.62 606.653 162.62ZM606.653 159.9C607.993 159.9 609.203 159.59 610.273 158.98C611.343 158.36 612.183 157.51 612.773 156.41C613.373 155.32 613.683 154.1 613.683 152.74C613.683 151.41 613.373 150.22 612.763 149.16C612.143 148.11 611.303 147.28 610.243 146.68C609.193 146.07 607.993 145.76 606.653 145.76C605.303 145.76 604.093 146.07 603.023 146.68C601.963 147.28 601.123 148.11 600.523 149.16C599.923 150.22 599.623 151.41 599.623 152.74C599.623 154.13 599.923 155.36 600.523 156.44C601.123 157.52 601.963 158.36 603.023 158.98C604.093 159.59 605.303 159.9 606.653 159.9Z" fill="currentColor" />
+<path id="h8_Vector_32" d="M630.523 162.62C628.623 162.62 626.913 162.19 625.393 161.32C623.873 160.44 622.673 159.26 621.783 157.77C620.913 156.28 620.473 154.62 620.473 152.79C620.473 150.94 620.913 149.28 621.783 147.8C622.673 146.33 623.873 145.16 625.393 144.32C626.913 143.47 628.623 143.04 630.523 143.04C631.993 143.04 633.373 143.3 634.633 143.83C635.903 144.37 636.973 145.11 637.853 146.07L635.913 147.99C635.253 147.27 634.463 146.72 633.533 146.33C632.623 145.95 631.613 145.76 630.523 145.76C629.173 145.76 627.963 146.07 626.893 146.68C625.833 147.28 624.993 148.11 624.393 149.16C623.793 150.22 623.493 151.42 623.493 152.79C623.493 154.14 623.793 155.36 624.393 156.44C624.993 157.52 625.833 158.36 626.893 158.98C627.963 159.59 629.173 159.9 630.523 159.9C631.613 159.9 632.633 159.71 633.563 159.32C634.503 158.94 635.313 158.38 635.993 157.66L637.923 159.54C637.023 160.52 635.923 161.28 634.643 161.82C633.373 162.35 631.993 162.62 630.523 162.62Z" fill="currentColor" />
+<path id="h8_Vector_33" d="M650.843 162.62C648.943 162.62 647.243 162.18 645.733 161.3C644.233 160.42 643.033 159.23 642.133 157.74C641.243 156.24 640.793 154.58 640.793 152.74C640.793 150.93 641.243 149.3 642.133 147.83C643.033 146.37 644.233 145.2 645.733 144.33C647.243 143.47 648.943 143.04 650.843 143.04C652.703 143.04 654.393 143.47 655.923 144.32C657.453 145.16 658.653 146.33 659.543 147.8C660.443 149.28 660.883 150.93 660.883 152.74C660.883 154.61 660.443 156.28 659.543 157.76C658.653 159.24 657.453 160.42 655.923 161.3C654.393 162.18 652.703 162.62 650.843 162.62ZM650.843 159.9C652.183 159.9 653.393 159.59 654.463 158.98C655.533 158.36 656.373 157.51 656.963 156.41C657.563 155.32 657.873 154.1 657.873 152.74C657.873 151.41 657.563 150.22 656.953 149.16C656.333 148.11 655.493 147.28 654.433 146.68C653.383 146.07 652.183 145.76 650.843 145.76C649.493 145.76 648.283 146.07 647.213 146.68C646.153 147.28 645.313 148.11 644.713 149.16C644.113 150.22 643.813 151.41 643.813 152.74C643.813 154.13 644.113 155.36 644.713 156.44C645.313 157.52 646.153 158.36 647.213 158.98C648.283 159.59 649.493 159.9 650.843 159.9Z" fill="currentColor" />
+<path id="h8_Vector_34" d="M674.713 162.62C672.813 162.62 671.113 162.18 669.603 161.3C668.103 160.42 666.903 159.23 666.003 157.74C665.113 156.24 664.663 154.58 664.663 152.74C664.663 150.93 665.113 149.3 666.003 147.83C666.903 146.37 668.103 145.2 669.603 144.33C671.113 143.47 672.813 143.04 674.713 143.04C676.573 143.04 678.263 143.47 679.793 144.32C681.323 145.16 682.523 146.33 683.413 147.8C684.313 149.28 684.753 150.93 684.753 152.74C684.753 154.61 684.313 156.28 683.413 157.76C682.523 159.24 681.323 160.42 679.793 161.3C678.263 162.18 676.573 162.62 674.713 162.62ZM674.713 159.9C676.053 159.9 677.263 159.59 678.333 158.98C679.403 158.36 680.243 157.51 680.833 156.41C681.433 155.32 681.743 154.1 681.743 152.74C681.743 151.41 681.433 150.22 680.823 149.16C680.203 148.11 679.363 147.28 678.303 146.68C677.253 146.07 676.053 145.76 674.713 145.76C673.363 145.76 672.153 146.07 671.083 146.68C670.023 147.28 669.183 148.11 668.583 149.16C667.983 150.22 667.683 151.41 667.683 152.74C667.683 154.13 667.983 155.36 668.583 156.44C669.183 157.52 670.023 158.36 671.083 158.98C672.153 159.59 673.363 159.9 674.713 159.9Z" fill="currentColor" />
+<path id="h8_Vector_35" d="M703.893 162.21V151.18C703.893 149.55 703.383 148.23 702.363 147.21C701.353 146.18 700.023 145.66 698.373 145.66C697.283 145.66 696.303 145.9 695.453 146.37C694.603 146.83 693.923 147.48 693.423 148.3C692.933 149.13 692.693 150.08 692.693 151.15L691.373 150.43C691.373 149.01 691.723 147.75 692.413 146.63C693.093 145.51 694.023 144.63 695.203 143.99C696.383 143.36 697.713 143.04 699.203 143.04C700.683 143.04 701.993 143.39 703.143 144.09C704.303 144.77 705.193 145.71 705.843 146.88C706.493 148.05 706.813 149.33 706.813 150.71V162.21H703.893ZM689.773 162.21V143.43H692.693V162.21H689.773Z" fill="currentColor" />
+</g>
+<g id="h8_stock_2">
+<path id="h8_Vector_36" d="M580.113 186.96C579.593 186.96 579.093 186.89 578.613 186.76C578.133 186.62 577.693 186.42 577.303 186.17C576.913 185.91 576.573 185.6 576.273 185.26L577.213 184.34C577.593 184.8 578.033 185.14 578.523 185.35C579.013 185.57 579.553 185.68 580.163 185.68C580.783 185.68 581.283 185.56 581.643 185.32C582.013 185.08 582.193 184.75 582.193 184.32C582.193 183.93 582.063 183.62 581.803 183.4C581.553 183.18 581.213 183.01 580.803 182.87C580.393 182.72 579.963 182.59 579.523 182.46C579.073 182.33 578.643 182.17 578.243 181.98C577.833 181.78 577.493 181.52 577.243 181.18C576.983 180.84 576.853 180.38 576.853 179.81C576.853 179.28 576.983 178.82 577.253 178.43C577.523 178.04 577.903 177.73 578.393 177.51C578.893 177.29 579.493 177.18 580.193 177.18C580.923 177.18 581.573 177.31 582.163 177.56C582.753 177.81 583.233 178.18 583.603 178.67L582.643 179.59C582.373 179.24 582.023 178.96 581.583 178.76C581.153 178.55 580.673 178.45 580.133 178.45C579.513 178.45 579.043 178.57 578.723 178.81C578.403 179.04 578.243 179.34 578.243 179.71C578.243 180.07 578.373 180.35 578.633 180.56C578.893 180.77 579.223 180.93 579.633 181.06C580.033 181.18 580.463 181.31 580.913 181.45C581.373 181.57 581.803 181.74 582.213 181.95C582.623 182.15 582.963 182.42 583.213 182.78C583.463 183.13 583.603 183.6 583.603 184.2C583.603 185.04 583.283 185.71 582.663 186.21C582.033 186.71 581.183 186.96 580.113 186.96Z" fill="currentColor" />
+<path id="h8_Vector_37" d="M587.603 186.76V173.42H589.073V186.76H587.603ZM585.183 178.65V177.37H591.493V178.65H585.183Z" fill="currentColor" />
+<path id="h8_Vector_38" d="M597.743 186.96C596.793 186.96 595.943 186.74 595.183 186.31C594.433 185.86 593.833 185.27 593.383 184.53C592.953 183.78 592.733 182.94 592.733 182.03C592.733 181.12 592.953 180.3 593.383 179.57C593.833 178.85 594.433 178.27 595.183 177.84C595.943 177.4 596.793 177.18 597.743 177.18C598.683 177.18 599.533 177.4 600.293 177.82C601.053 178.24 601.653 178.82 602.093 179.56C602.533 180.3 602.763 181.12 602.763 182.03C602.763 182.96 602.533 183.8 602.093 184.54C601.653 185.27 601.053 185.86 600.293 186.31C599.533 186.74 598.683 186.96 597.743 186.96ZM597.743 185.6C598.423 185.6 599.023 185.46 599.563 185.15C600.093 184.84 600.503 184.41 600.813 183.87C601.113 183.32 601.263 182.71 601.263 182.03C601.263 181.36 601.103 180.77 600.793 180.24C600.493 179.71 600.073 179.3 599.543 178.99C599.023 178.68 598.423 178.53 597.743 178.53C597.063 178.53 596.463 178.68 595.933 178.99C595.403 179.3 594.983 179.71 594.683 180.24C594.383 180.77 594.233 181.36 594.233 182.03C594.233 182.72 594.383 183.35 594.683 183.88C594.983 184.42 595.403 184.84 595.933 185.15C596.463 185.46 597.063 185.6 597.743 185.6Z" fill="currentColor" />
+<path id="h8_Vector_39" d="M609.683 186.96C608.733 186.96 607.883 186.75 607.123 186.32C606.363 185.88 605.763 185.3 605.323 184.56C604.893 183.81 604.673 182.97 604.673 182.04C604.673 181.13 604.893 180.3 605.323 179.56C605.763 178.82 606.363 178.24 607.123 177.82C607.883 177.4 608.733 177.18 609.683 177.18C610.423 177.18 611.113 177.32 611.733 177.59C612.363 177.85 612.903 178.22 613.343 178.7L612.393 179.65C612.053 179.3 611.663 179.02 611.203 178.82C610.743 178.63 610.233 178.53 609.683 178.53C609.003 178.53 608.403 178.68 607.873 178.99C607.343 179.3 606.923 179.71 606.623 180.24C606.323 180.77 606.173 181.37 606.173 182.04C606.173 182.73 606.323 183.35 606.623 183.88C606.923 184.42 607.343 184.84 607.873 185.15C608.403 185.46 609.003 185.6 609.683 185.6C610.233 185.6 610.743 185.51 611.203 185.32C611.673 185.13 612.073 184.85 612.423 184.48L613.393 185.42C612.943 185.92 612.393 186.3 611.753 186.57C611.113 186.83 610.423 186.96 609.683 186.96Z" fill="currentColor" />
+<path id="h8_Vector_40" d="M621.893 186.76L616.943 181.95L621.803 177.37H623.603L618.303 182.32L618.363 181.51L623.803 186.76H621.893ZM615.633 186.76V172.62H617.103V186.76H615.633Z" fill="currentColor" />
+</g>
+</g>
+</g>
+<defs><clipPath id="h8_ovC"><path d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z"/></clipPath><clipPath id="h8_clip2_0_1">
+<rect width="57.7333" height="86.6" fill="currentColor" transform="translate(494.54 121.7)" />
+</clipPath>
+<clipPath id="h8_clip3_0_1">
+<rect width="134.54" height="47.92" fill="currentColor" transform="translate(574.273 141.04)" />
+</clipPath>
+</defs></svg></a><nav><a href="#4">Library</a><a href="#4">License</a><a href="#4">About</a><a href="#4">Contact</a></nav></footer>
+</main>
+
+<!-- ═════════ 5 · LIBRARY ═════════ -->
+<main class="d d5" data-n="5">
+  <div class="app">
+    <aside>
+      <a class="logo" href="#5" style="color:var(--p);height:32px"><svg viewBox="494.54 121.7 214.27 86.6" fill="none" aria-label="Cocoon Stock"><g id="h9_Logo / Horizontal">
+<g id="h9_symbol_3">
+<path id="h9_Vector_24" d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z" stroke-width="3" stroke="currentColor" />
+<g clip-path="url(#h9_ovC)">
+<path id="h9_Vector_25" d="M495.549 160.437C505.083 144.329 520.37 133.888 537.599 133.888C539.352 133.888 541.08 133.995 542.783 134.205" stroke-width="3" stroke="currentColor" />
+<path id="h9_Vector_26" d="M550.783 174.743C539.43 168.244 525.665 167.089 513.541 172.867C507.293 175.844 502.209 180.314 498.464 185.713" stroke-width="3" stroke="currentColor" />
+<path id="h9_Vector_27" d="M541.47 198.307C535.652 191.206 527.42 186.138 517.771 184.534C511.14 183.433 504.616 184.097 498.649 186.183" stroke-width="3" stroke="currentColor" />
+<path id="h9_Vector_28" d="M551.197 158.425C543.807 146.883 531.766 139.274 518.046 139.031C511.266 138.911 504.833 140.606 499.122 143.707" stroke-width="3" stroke="currentColor" />
+<path id="h9_Vector_29" d="M495.716 164.505C507.609 156.575 522.072 154.377 534.843 159.952C541.421 162.822 546.786 167.42 550.749 173.132" stroke-width="3" stroke="currentColor" />
+</g>
+</g>
+<g id="h9_wordmark" clip-path="url(#h9_clip3_0_1)">
+<g id="h9_cocoon_2">
+<path id="h9_Vector_30" d="M586.323 162.62C584.423 162.62 582.713 162.19 581.193 161.32C579.673 160.44 578.473 159.26 577.583 157.77C576.713 156.28 576.273 154.62 576.273 152.79C576.273 150.94 576.713 149.28 577.583 147.8C578.473 146.33 579.673 145.16 581.193 144.32C582.713 143.47 584.423 143.04 586.323 143.04C587.793 143.04 589.173 143.3 590.433 143.83C591.703 144.37 592.773 145.11 593.653 146.07L591.713 147.99C591.053 147.27 590.263 146.72 589.333 146.33C588.423 145.95 587.413 145.76 586.323 145.76C584.973 145.76 583.763 146.07 582.693 146.68C581.633 147.28 580.793 148.11 580.193 149.16C579.593 150.22 579.293 151.42 579.293 152.79C579.293 154.14 579.593 155.36 580.193 156.44C580.793 157.52 581.633 158.36 582.693 158.98C583.763 159.59 584.973 159.9 586.323 159.9C587.413 159.9 588.433 159.71 589.363 159.32C590.303 158.94 591.113 158.38 591.793 157.66L593.723 159.54C592.823 160.52 591.723 161.28 590.443 161.82C589.173 162.35 587.793 162.62 586.323 162.62Z" fill="currentColor" />
+<path id="h9_Vector_31" d="M606.653 162.62C604.753 162.62 603.053 162.18 601.543 161.3C600.043 160.42 598.843 159.23 597.943 157.74C597.053 156.24 596.603 154.58 596.603 152.74C596.603 150.93 597.053 149.3 597.943 147.83C598.843 146.37 600.043 145.2 601.543 144.33C603.053 143.47 604.753 143.04 606.653 143.04C608.513 143.04 610.203 143.47 611.733 144.32C613.263 145.16 614.463 146.33 615.353 147.8C616.253 149.28 616.693 150.93 616.693 152.74C616.693 154.61 616.253 156.28 615.353 157.76C614.463 159.24 613.263 160.42 611.733 161.3C610.203 162.18 608.513 162.62 606.653 162.62ZM606.653 159.9C607.993 159.9 609.203 159.59 610.273 158.98C611.343 158.36 612.183 157.51 612.773 156.41C613.373 155.32 613.683 154.1 613.683 152.74C613.683 151.41 613.373 150.22 612.763 149.16C612.143 148.11 611.303 147.28 610.243 146.68C609.193 146.07 607.993 145.76 606.653 145.76C605.303 145.76 604.093 146.07 603.023 146.68C601.963 147.28 601.123 148.11 600.523 149.16C599.923 150.22 599.623 151.41 599.623 152.74C599.623 154.13 599.923 155.36 600.523 156.44C601.123 157.52 601.963 158.36 603.023 158.98C604.093 159.59 605.303 159.9 606.653 159.9Z" fill="currentColor" />
+<path id="h9_Vector_32" d="M630.523 162.62C628.623 162.62 626.913 162.19 625.393 161.32C623.873 160.44 622.673 159.26 621.783 157.77C620.913 156.28 620.473 154.62 620.473 152.79C620.473 150.94 620.913 149.28 621.783 147.8C622.673 146.33 623.873 145.16 625.393 144.32C626.913 143.47 628.623 143.04 630.523 143.04C631.993 143.04 633.373 143.3 634.633 143.83C635.903 144.37 636.973 145.11 637.853 146.07L635.913 147.99C635.253 147.27 634.463 146.72 633.533 146.33C632.623 145.95 631.613 145.76 630.523 145.76C629.173 145.76 627.963 146.07 626.893 146.68C625.833 147.28 624.993 148.11 624.393 149.16C623.793 150.22 623.493 151.42 623.493 152.79C623.493 154.14 623.793 155.36 624.393 156.44C624.993 157.52 625.833 158.36 626.893 158.98C627.963 159.59 629.173 159.9 630.523 159.9C631.613 159.9 632.633 159.71 633.563 159.32C634.503 158.94 635.313 158.38 635.993 157.66L637.923 159.54C637.023 160.52 635.923 161.28 634.643 161.82C633.373 162.35 631.993 162.62 630.523 162.62Z" fill="currentColor" />
+<path id="h9_Vector_33" d="M650.843 162.62C648.943 162.62 647.243 162.18 645.733 161.3C644.233 160.42 643.033 159.23 642.133 157.74C641.243 156.24 640.793 154.58 640.793 152.74C640.793 150.93 641.243 149.3 642.133 147.83C643.033 146.37 644.233 145.2 645.733 144.33C647.243 143.47 648.943 143.04 650.843 143.04C652.703 143.04 654.393 143.47 655.923 144.32C657.453 145.16 658.653 146.33 659.543 147.8C660.443 149.28 660.883 150.93 660.883 152.74C660.883 154.61 660.443 156.28 659.543 157.76C658.653 159.24 657.453 160.42 655.923 161.3C654.393 162.18 652.703 162.62 650.843 162.62ZM650.843 159.9C652.183 159.9 653.393 159.59 654.463 158.98C655.533 158.36 656.373 157.51 656.963 156.41C657.563 155.32 657.873 154.1 657.873 152.74C657.873 151.41 657.563 150.22 656.953 149.16C656.333 148.11 655.493 147.28 654.433 146.68C653.383 146.07 652.183 145.76 650.843 145.76C649.493 145.76 648.283 146.07 647.213 146.68C646.153 147.28 645.313 148.11 644.713 149.16C644.113 150.22 643.813 151.41 643.813 152.74C643.813 154.13 644.113 155.36 644.713 156.44C645.313 157.52 646.153 158.36 647.213 158.98C648.283 159.59 649.493 159.9 650.843 159.9Z" fill="currentColor" />
+<path id="h9_Vector_34" d="M674.713 162.62C672.813 162.62 671.113 162.18 669.603 161.3C668.103 160.42 666.903 159.23 666.003 157.74C665.113 156.24 664.663 154.58 664.663 152.74C664.663 150.93 665.113 149.3 666.003 147.83C666.903 146.37 668.103 145.2 669.603 144.33C671.113 143.47 672.813 143.04 674.713 143.04C676.573 143.04 678.263 143.47 679.793 144.32C681.323 145.16 682.523 146.33 683.413 147.8C684.313 149.28 684.753 150.93 684.753 152.74C684.753 154.61 684.313 156.28 683.413 157.76C682.523 159.24 681.323 160.42 679.793 161.3C678.263 162.18 676.573 162.62 674.713 162.62ZM674.713 159.9C676.053 159.9 677.263 159.59 678.333 158.98C679.403 158.36 680.243 157.51 680.833 156.41C681.433 155.32 681.743 154.1 681.743 152.74C681.743 151.41 681.433 150.22 680.823 149.16C680.203 148.11 679.363 147.28 678.303 146.68C677.253 146.07 676.053 145.76 674.713 145.76C673.363 145.76 672.153 146.07 671.083 146.68C670.023 147.28 669.183 148.11 668.583 149.16C667.983 150.22 667.683 151.41 667.683 152.74C667.683 154.13 667.983 155.36 668.583 156.44C669.183 157.52 670.023 158.36 671.083 158.98C672.153 159.59 673.363 159.9 674.713 159.9Z" fill="currentColor" />
+<path id="h9_Vector_35" d="M703.893 162.21V151.18C703.893 149.55 703.383 148.23 702.363 147.21C701.353 146.18 700.023 145.66 698.373 145.66C697.283 145.66 696.303 145.9 695.453 146.37C694.603 146.83 693.923 147.48 693.423 148.3C692.933 149.13 692.693 150.08 692.693 151.15L691.373 150.43C691.373 149.01 691.723 147.75 692.413 146.63C693.093 145.51 694.023 144.63 695.203 143.99C696.383 143.36 697.713 143.04 699.203 143.04C700.683 143.04 701.993 143.39 703.143 144.09C704.303 144.77 705.193 145.71 705.843 146.88C706.493 148.05 706.813 149.33 706.813 150.71V162.21H703.893ZM689.773 162.21V143.43H692.693V162.21H689.773Z" fill="currentColor" />
+</g>
+<g id="h9_stock_2">
+<path id="h9_Vector_36" d="M580.113 186.96C579.593 186.96 579.093 186.89 578.613 186.76C578.133 186.62 577.693 186.42 577.303 186.17C576.913 185.91 576.573 185.6 576.273 185.26L577.213 184.34C577.593 184.8 578.033 185.14 578.523 185.35C579.013 185.57 579.553 185.68 580.163 185.68C580.783 185.68 581.283 185.56 581.643 185.32C582.013 185.08 582.193 184.75 582.193 184.32C582.193 183.93 582.063 183.62 581.803 183.4C581.553 183.18 581.213 183.01 580.803 182.87C580.393 182.72 579.963 182.59 579.523 182.46C579.073 182.33 578.643 182.17 578.243 181.98C577.833 181.78 577.493 181.52 577.243 181.18C576.983 180.84 576.853 180.38 576.853 179.81C576.853 179.28 576.983 178.82 577.253 178.43C577.523 178.04 577.903 177.73 578.393 177.51C578.893 177.29 579.493 177.18 580.193 177.18C580.923 177.18 581.573 177.31 582.163 177.56C582.753 177.81 583.233 178.18 583.603 178.67L582.643 179.59C582.373 179.24 582.023 178.96 581.583 178.76C581.153 178.55 580.673 178.45 580.133 178.45C579.513 178.45 579.043 178.57 578.723 178.81C578.403 179.04 578.243 179.34 578.243 179.71C578.243 180.07 578.373 180.35 578.633 180.56C578.893 180.77 579.223 180.93 579.633 181.06C580.033 181.18 580.463 181.31 580.913 181.45C581.373 181.57 581.803 181.74 582.213 181.95C582.623 182.15 582.963 182.42 583.213 182.78C583.463 183.13 583.603 183.6 583.603 184.2C583.603 185.04 583.283 185.71 582.663 186.21C582.033 186.71 581.183 186.96 580.113 186.96Z" fill="currentColor" />
+<path id="h9_Vector_37" d="M587.603 186.76V173.42H589.073V186.76H587.603ZM585.183 178.65V177.37H591.493V178.65H585.183Z" fill="currentColor" />
+<path id="h9_Vector_38" d="M597.743 186.96C596.793 186.96 595.943 186.74 595.183 186.31C594.433 185.86 593.833 185.27 593.383 184.53C592.953 183.78 592.733 182.94 592.733 182.03C592.733 181.12 592.953 180.3 593.383 179.57C593.833 178.85 594.433 178.27 595.183 177.84C595.943 177.4 596.793 177.18 597.743 177.18C598.683 177.18 599.533 177.4 600.293 177.82C601.053 178.24 601.653 178.82 602.093 179.56C602.533 180.3 602.763 181.12 602.763 182.03C602.763 182.96 602.533 183.8 602.093 184.54C601.653 185.27 601.053 185.86 600.293 186.31C599.533 186.74 598.683 186.96 597.743 186.96ZM597.743 185.6C598.423 185.6 599.023 185.46 599.563 185.15C600.093 184.84 600.503 184.41 600.813 183.87C601.113 183.32 601.263 182.71 601.263 182.03C601.263 181.36 601.103 180.77 600.793 180.24C600.493 179.71 600.073 179.3 599.543 178.99C599.023 178.68 598.423 178.53 597.743 178.53C597.063 178.53 596.463 178.68 595.933 178.99C595.403 179.3 594.983 179.71 594.683 180.24C594.383 180.77 594.233 181.36 594.233 182.03C594.233 182.72 594.383 183.35 594.683 183.88C594.983 184.42 595.403 184.84 595.933 185.15C596.463 185.46 597.063 185.6 597.743 185.6Z" fill="currentColor" />
+<path id="h9_Vector_39" d="M609.683 186.96C608.733 186.96 607.883 186.75 607.123 186.32C606.363 185.88 605.763 185.3 605.323 184.56C604.893 183.81 604.673 182.97 604.673 182.04C604.673 181.13 604.893 180.3 605.323 179.56C605.763 178.82 606.363 178.24 607.123 177.82C607.883 177.4 608.733 177.18 609.683 177.18C610.423 177.18 611.113 177.32 611.733 177.59C612.363 177.85 612.903 178.22 613.343 178.7L612.393 179.65C612.053 179.3 611.663 179.02 611.203 178.82C610.743 178.63 610.233 178.53 609.683 178.53C609.003 178.53 608.403 178.68 607.873 178.99C607.343 179.3 606.923 179.71 606.623 180.24C606.323 180.77 606.173 181.37 606.173 182.04C606.173 182.73 606.323 183.35 606.623 183.88C606.923 184.42 607.343 184.84 607.873 185.15C608.403 185.46 609.003 185.6 609.683 185.6C610.233 185.6 610.743 185.51 611.203 185.32C611.673 185.13 612.073 184.85 612.423 184.48L613.393 185.42C612.943 185.92 612.393 186.3 611.753 186.57C611.113 186.83 610.423 186.96 609.683 186.96Z" fill="currentColor" />
+<path id="h9_Vector_40" d="M621.893 186.76L616.943 181.95L621.803 177.37H623.603L618.303 182.32L618.363 181.51L623.803 186.76H621.893ZM615.633 186.76V172.62H617.103V186.76H615.633Z" fill="currentColor" />
+</g>
+</g>
+</g>
+<defs><clipPath id="h9_ovC"><path d="M551.456 165C551.456 188.46 538.899 207.475 523.415 207.475C507.926 207.475 495.373 188.46 495.373 165C495.373 141.54 507.926 122.525 523.415 122.525C538.899 122.525 551.456 141.54 551.456 165Z"/></clipPath><clipPath id="h9_clip2_0_1">
+<rect width="57.7333" height="86.6" fill="currentColor" transform="translate(494.54 121.7)" />
+</clipPath>
+<clipPath id="h9_clip3_0_1">
+<rect width="134.54" height="47.92" fill="currentColor" transform="translate(574.273 141.04)" />
+</clipPath>
+</defs></svg></a>
+      <div><h3>Library</h3><ul>
+        <li><a class="on" href="#5"><i style="background:var(--p)"></i>All<em>2,4k</em></a></li>
+        <li><a href="#5"><i style="background:var(--g)"></i>Icons<em>860</em></a></li>
+        <li><a href="#5"><i style="background:var(--p3)"></i>Illustrations<em>540</em></a></li>
+        <li><a href="#5"><i style="background:var(--g4)"></i>Patterns<em>210</em></a></li>
+        <li><a href="#5"><i style="background:var(--p4)"></i>Backgrounds<em>320</em></a></li>
+        <li><a href="#5"><i style="background:var(--g5)"></i>Mockups<em>180</em></a></li>
+      </ul></div>
+      <div><h3>Collections</h3><ul>
+        <li><a href="#5">Come alive</a></li><li><a href="#5">Soft garden</a></li><li><a href="#5">Silk & thread</a></li>
+      </ul></div>
+      <div class="up"><b>Go Pro</b>The whole library, commercial license.<a class="pill p" href="#5" style="justify-content:center">Upgrade</a></div>
+    </aside>
+    <main class="m">
+      <div class="tb"><form class="search" onsubmit="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input placeholder="Search 2,400 vectors" aria-label="Search"><button>Search</button></form><a class="av" href="#5" aria-label="Account"><svg viewBox="60 60 140 210" fill="none" aria-label="Cocoon Stock"><g id="h13_Logo / Symbol">
+<g id="h13_symbol">
+<path id="h13_Vector" d="M198.019 165C198.019 221.89 167.569 268 130.019 268C92.4593 268 62.0193 221.89 62.0193 165C62.0193 108.11 92.4593 62 130.019 62C167.569 62 198.019 108.11 198.019 165Z" stroke-width="6" stroke="currentColor" />
+<g clip-path="url(#h13_ovA)">
+<path id="h13_Vector_2" d="M62.4468 153.935C85.5668 114.875 122.637 89.5546 164.417 89.5546C168.667 89.5546 172.857 89.8146 176.987 90.3246" stroke-width="6" stroke="currentColor" />
+<path id="h13_Vector_3" d="M196.386 188.627C168.856 172.867 135.476 170.067 106.076 184.077C90.9265 191.297 78.5965 202.137 69.5165 215.227" stroke-width="6" stroke="currentColor" />
+<path id="h13_Vector_4" d="M173.803 245.769C159.693 228.549 139.733 216.259 116.333 212.369C100.253 209.699 84.4334 211.309 69.9634 216.369" stroke-width="6" stroke="currentColor" />
+<path id="h13_Vector_5" d="M197.391 149.057C179.471 121.067 150.271 102.617 117.001 102.027C100.561 101.737 84.9606 105.847 71.1106 113.367" stroke-width="6" stroke="currentColor" />
+<path id="h13_Vector_6" d="M62.8527 163.799C91.6927 144.569 126.763 139.239 157.733 152.759C173.683 159.719 186.693 170.869 196.303 184.719" stroke-width="6" stroke="currentColor" />
+</g>
+</g>
+</g>
+<defs><clipPath id="h13_ovA"><path d="M198.019 165C198.019 221.89 167.569 268 130.019 268C92.4593 268 62.0193 221.89 62.0193 165C62.0193 108.11 92.4593 62 130.019 62C167.569 62 198.019 108.11 198.019 165Z"/></clipPath><clipPath id="h13_clip0_0_1">
+<rect width="140" height="210" fill="currentColor" transform="translate(60 60)" />
+</clipPath>
+</defs></svg></a></div>
+      <div class="ban"><img src="media/img/bg-purple.jpg" alt="Purple silk cocoons"><div><h1>make your <span>designs</span><img class="scr" src="media/svg/script-come-g.svg" alt="come">alive</h1><a class="pill w" href="#5">Explore the new drop</a></div></div>
+      <div class="tabs"><a class="on" href="#5">All</a><a href="#5">Icons</a><a href="#5">Illustrations</a><a href="#5">Patterns</a><a href="#5">Mockups</a><span>Newest ↓</span></div>
+      <div class="mas" data-mas></div>
+    </main>
+  </div>
+</main>
+
+<script>
+{
+const P={
+ leaf:'<path d="M14 50C14 28 28 14 50 14C50 36 36 50 14 50Z" stroke="currentColor"/><path d="M14 50L38 26" stroke="currentColor"/>',
+ wave:'<path d="M6 28C14 18 22 18 30 28S46 38 54 28" stroke="currentColor"/><path d="M10 42C18 32 26 32 34 42S50 52 58 42" stroke="currentColor"/>',
+ spark:'<path d="M32 8C34 26 38 30 56 32C38 34 34 38 32 56C30 38 26 34 8 32C26 30 30 26 32 8Z" stroke="currentColor"/>',
+ sun:'<circle cx="32" cy="32" r="11" stroke="currentColor"/><path d="M32 8V14M32 50V56M8 32H14M50 32H56M15 15L19 19M45 45L49 49M49 15L45 19M19 45L15 49" stroke="currentColor"/>',
+ flower:'<circle cx="32" cy="32" r="5" stroke="currentColor"/><path d="M32 27C26 18 28 8 32 8S38 18 32 27ZM37 32C46 26 56 28 56 32S46 38 37 32ZM32 37C38 46 36 56 32 56S26 46 32 37ZM27 32C18 38 8 36 8 32S18 26 27 32Z" stroke="currentColor"/>',
+ fly:'<path d="M32 20V48" stroke="currentColor"/><path d="M32 30C24 14 8 14 10 28C12 37 24 38 32 33C40 38 52 37 54 28C56 14 40 14 32 30Z" stroke="currentColor"/><path d="M32 36C24 40 16 50 23 53C28 55 32 46 32 40C32 46 36 55 41 53C48 50 40 40 32 36Z" stroke="currentColor"/>',
+ cloud:'<path d="M18 46H46A10 10 0 0 0 45 26A14 14 0 0 0 19 29A9 9 0 0 0 18 46Z" stroke="currentColor"/>',
+ moon:'<path d="M38 10A22 22 0 1 0 54 42A18 18 0 1 1 38 10Z" stroke="currentColor"/>',
+ heart:'<path d="M32 52C14 40 8 30 12 21C16 13 27 13 32 22C37 13 48 13 52 21C56 30 50 40 32 52Z" stroke="currentColor"/>',
+ drop:'<path d="M32 8C42 22 48 30 48 39A16 16 0 0 1 16 39C16 30 22 22 32 8Z" stroke="currentColor"/>',
+ spiral:'<path d="M32 32C34 32 35 34 35 35.5C35 38 32 39.5 30 39.5C26 39.5 24 36 24 33C24 27.5 28.5 24 33 24C39 24 43 29 43 34.5C43 41.5 37.5 47 30.5 47C22 47 16 40 16 32C16 22 24 15 33 15C44 15 51 23 51 33" stroke="currentColor"/>',
+ star:'<path d="M32 9L38.5 24.5L55 25.5L42.5 36L46.5 52.5L32 43.5L17.5 52.5L21.5 36L9 25.5L25.5 24.5Z" stroke="currentColor"/>'
+};
+const NAMES=Object.keys(P);
+const icon=n=>`<span class="ic"><svg viewBox="0 0 64 64" fill="none" stroke-width="1.8">${P[n]}</svg></span>`;
+const TITLE={leaf:'Leaf',wave:'Soft waves',spark:'Spark',sun:'Sun',flower:'Bloom',fly:'Butterfly',cloud:'Cloud',moon:'Moon',heart:'Heart',drop:'Drop',spiral:'Thread',star:'Star'};
+const KIND=['Icon','Illustration','Icon','Icon','Illustration','Illustration','Icon','Icon','Icon','Icon','Pattern','Icon'];
+const BG={silk:[['var(--mist)','var(--p)'],['var(--g1)','var(--p)'],['var(--p5)','var(--p)'],['var(--g)','var(--deep)']],
+          night:[['var(--g)','var(--p)'],['var(--g1)','var(--p)'],['#fff','var(--p)'],['var(--p5)','var(--p)']]};
+document.querySelectorAll('[data-assets]').forEach(el=>{
+  const n=+el.dataset.assets,st=el.dataset.style;let h='';
+  for(let i=0;i<n;i++){const k=NAMES[(i*5+1)%NAMES.length],[b,c]=BG[st][i%4];
+    h+=`<div><a class="asset" href="#" style="background:${b};color:${c}">${icon(k)}</a><div class="meta"><b>${TITLE[k]}</b><span>${KIND[NAMES.indexOf(k)]}</span></div></div>`}
+  el.innerHTML=h});
+document.querySelectorAll('[data-icons]').forEach(el=>{el.innerHTML=NAMES.slice(0,+el.dataset.icons).map(icon).join('')});
+const rows=[['Icons','860','var(--g1)',['leaf','sun','star']],['Illustrations','540','var(--p5)',['fly','flower','cloud']],['Patterns','210','var(--g1)',['wave','spiral','spark']],['Backgrounds','320','var(--p5)',['moon','drop','heart']],['Mockups','180','var(--g1)',['cloud','leaf','spark']]];
+const ar='<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12H19M13 6L19 12L13 18"/></svg>';
+document.querySelectorAll('[data-rows]').forEach(el=>{el.innerHTML=rows.map((r,i)=>`<a class="row" href="#2"><i>0${i+1}</i><b>${r[0]}</b><em>${r[1]} assets</em><span class="pv">${r[3].map(k=>`<span style="background:${r[2]};color:var(--p)">${icon(k)}</span>`).join('')}</span>${ar}</a>`).join('')});
+const mas=[['a','spark','var(--g1)',260],['img','media/merch/st-green-a.jpg'],['a','fly','var(--p5)',320],['a','leaf','var(--g)',220],['img','media/img/phone-eggs-p3.jpg'],['a','sun','#fff',240],['a','flower','var(--g1)',300],['img','media/posters/light.jpg'],['a','moon','var(--p5)',220],['a','wave','#fff',260],['img','media/merch/cards.jpg'],['a','heart','var(--g1)',240],['a','spiral','var(--p5)',280],['a','star','var(--g)',220]];
+document.querySelectorAll('[data-mas]').forEach(el=>{el.innerHTML=mas.map(m=>m[0]=='img'?`<div><img src="${m[1]}" alt="" loading="lazy"></div>`:`<div><a class="asset" href="#5" style="--h:${m[3]}px;background:${m[2]};color:var(--p)">${icon(m[1])}</a><div class="meta"><b>${TITLE[m[1]]}</b><span>${KIND[NAMES.indexOf(m[1])]}</span></div></div>`).join('')});
+
+// router: #N shows sketch N, empty hash shows the overview
+const q=new URLSearchParams(location.search);
+if(q.get('solo'))document.body.classList.add('inframe');
+if(q.get('full'))document.body.classList.add('full');
+if(q.get('card'))document.body.classList.add('card');
+if(q.get('mini')){document.body.classList.add('mini');document.documentElement.style.overflow='hidden'}
+const show=()=>{const n=location.hash.slice(1);
+  document.querySelectorAll('.d').forEach(d=>{const on=d.dataset.n===n;d.classList.toggle('on',on);
+    if(on)d.querySelectorAll('.draw').forEach(s=>{s.classList.remove('draw');void s.offsetWidth;s.classList.add('draw')})});
+  document.body.classList.toggle('solo',!!n&&!!document.querySelector('.d.on'));
+  document.querySelectorAll('.bar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+n));
+  if(!q.get('solo'))scrollTo(0,0);};
+addEventListener('hashchange',show);show();
+// thumbnails: scale a 1440 wide page into each card
+if(!q.get('solo')){
+  const fit=()=>document.querySelectorAll('.ov-f').forEach(f=>{f.querySelector('iframe').style.transform=`scale(${f.clientWidth/1440})`});
+  document.querySelectorAll('.ov-f iframe').forEach(i=>i.src=i.dataset.src);
+  fit();addEventListener('resize',fit);
+}
+}
+</script>
+</body>
+</html>

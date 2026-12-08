@@ -1,0 +1,1 @@
+mapboxgl.accessToken='pk.eyJ1IjoibG9yYW1hbHkiLCJhIjoiY21zaXVqZ2JvMGVuNzJ6cDl5MXU1MDdvcSJ9.7fYfMhw8SYRhPMhz0gkBwQ';

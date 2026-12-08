@@ -1,0 +1,14 @@
+/* Loozy demo page: our slim back bar replaces the old site's dark strip; the phone fits under it */
+body{padding:0}
+.demo{min-height:calc(100vh - 40px)!important}
+
+/* the playable phone, from the demo's own css (site-bar.css): the real app at 390 x 845, scaled to --w */
+.lzp{--w:360;position:relative;width:calc(var(--w) * 1px);aspect-ratio:390/845;border-radius:44px;overflow:hidden;background:#f6f4fb;
+  box-shadow:0 40px 80px -20px rgba(8,55,62,.45)}  /* no bezel: only the screen and its big corners */
+.lzp iframe{display:block;width:390px;height:845px;border:0;zoom:calc(var(--w) / 390)}  /* zoom, not transform: the app stays sharp */
+.lzp-reset{margin-top:14px;display:block;margin-inline:auto;font:600 13px/1 Sora,system-ui,sans-serif;color:inherit;
+  background:none;border:1px solid currentColor;border-radius:999px;padding:9px 16px;cursor:pointer;opacity:.8;
+  transition:transform .3s cubic-bezier(.22,.8,.36,1)}
+.lzp-reset:hover{transform:translateY(-1px)}
+@media(max-width:380px){.lzp{--w:280}}
+.demo>div{display:flex;flex-direction:column;align-items:center}

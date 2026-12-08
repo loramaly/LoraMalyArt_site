@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SyncOps - Agentic Dispatch for Fiber Network Operations</title>
+<meta name="description" content="Senior AI Product Designer specializing in UX Strategy, UI Craft &amp; Agentic AI Experiences.">
+
+
+
+<link rel="stylesheet" href="css/styles.css?v=20261127op">
+<link rel="stylesheet" href="css/live-syncops.css?v=20261018e">
+<link rel="stylesheet" href="css/live-aft.css?v=20261028a">
+<link rel="stylesheet" href="css/light.css?v=20261028ring">
+<script>/* dark is the default - only the visitor's own choice switches it, and the
+   attribute is set before first paint so the page never flashes the wrong theme */
+(function(){try{var t=sessionStorage.getItem('lm-theme-v3');
+document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}
+catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+
+<link rel="stylesheet" href="css/case-study.css?v=20261028l">
+<style id="lm-loozy-fonts">
+/* Loozy case fonts: headings Syncopate, text Sora. Live demos keep their own fonts. */
+.cs{--font:Sora,'Noto Sans Hebrew',system-ui,sans-serif;--font-ui:Sora,system-ui,sans-serif}
+.cs .case-live{--font:'Instrument Sans',system-ui,sans-serif;--font-ui:'DM Sans',system-ui,sans-serif}
+.cs :is(h1,h2,h3,.cs-h2,.cs-h3,.eyebrow,.cs-mp-compare-col .label):not(.case-live *){font-family:Syncopate,Sora,sans-serif}
+.cs .cr-num-fig{font-family:Sora,sans-serif}
+@media (max-width:600px){.cs :is(h2,.cs-h2,.eyebrow):not(.case-live *){font-size:min(34px,6.6vw);line-height:1.15}}
+</style>
+<style id="lm-loozy-look">
+/* Loozy look: titles like Loozy's, every colored section its own rounded panel, a gap only between two colored panels */
+.cs :is(h1,h2,.cs-h2,.eyebrow):not(.case-live *){text-transform:uppercase;letter-spacing:.01em}
+.cs :is(h2.cs-h2,.eyebrow):not(.case-live *){font-size:clamp(28px,3.6vw,52px);line-height:1.08}
+@media (max-width:600px){.cs :is(h2.cs-h2,.eyebrow):not(.case-live *){font-size:min(28px,6.7vw)}}
+.cs .cs-demo-btn{border-radius:999px}
+.lm-band{border-radius:clamp(22px,2.6vw,40px);overflow:clip}
+.lm-gap{margin-top:clamp(10px,1.4vw,20px)!important}
+.lm-pt0{padding-top:0!important}.lm-pb0{padding-bottom:0!important}
+.lm-pt{padding-top:clamp(48px,6vw,80px)!important}.lm-pb{padding-bottom:clamp(48px,6vw,80px)!important}
+.lm-white{background:none!important}
+</style>
+<style id="lm-syncops-r5">@media (min-width:901px){.cs .lm-fit{white-space:nowrap;max-width:none}}</style>
+<script id="lm-fit">
+/* lines that must stay whole: shrink the font only as much as needed to fit.
+   Hero title: three lines in the band between the tags and the board screenshot, just above the board. */
+(function(){function fit(){var hs=document.querySelectorAll('.cs .lm-fit');for(var i=0;i<hs.length;i++){var h=hs[i];h.style.fontSize='';h.style.marginTop='';}
+if(innerWidth<901)return;
+for(var i=0;i<hs.length;i++){var h=hs[i],r=h.getBoundingClientRect(),avail;
+ if(h.classList.contains('lm-h1')){var map=document.querySelector('.sy-cover .sy-map');avail=(map?map.getBoundingClientRect().left:innerWidth)-r.left-36}
+ else avail=h.parentElement.getBoundingClientRect().right-r.left;
+ var w=h.scrollWidth;if(w>avail){h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*avail/w).toFixed(2)+'px'}}
+var h1=document.querySelector('.cs .lm-h1'),tags=document.querySelector('.sy-cover .cs-tags'),jobs=document.querySelector('.sy-cover .sy-jobs');
+if(h1&&tags&&jobs){var ty=0;try{ty=new DOMMatrix(getComputedStyle(jobs).transform).f}catch(e){}
+ var hr=h1.getBoundingClientRect(),top=tags.getBoundingClientRect().bottom,goal=jobs.getBoundingClientRect().top-ty-24-hr.height;
+ var m=parseFloat(getComputedStyle(h1).marginTop)||0,dy=Math.round(goal-hr.top);if(dy>0)h1.style.marginTop=(m+dy)+'px'}}
+document.addEventListener('DOMContentLoaded',fit);addEventListener('load',function(){fit();setTimeout(fit,500);setTimeout(fit,1500)});addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit)})();
+</script>
+<style id="lm-syncops-r3">
+/* "Users asked for an agent -" on one line where there is room (it shrinks a little to fit) */
+@media (min-width:901px){.cs .sy-cover{padding-bottom:60px}.cs .lm-ask{max-width:none}.cs .lm-ask .lm-one{white-space:nowrap;font-size:min(1em,3.3vw)}}
+</style>
+<script id="lm-sig-align">
+/* Six signals: the Dispatch Agent (with its arrows and the output) moves so the arrow into it starts at the end of the first input pill */
+(function(){
+  function fit(){
+    var mid=document.querySelector('.sy-sig-mid'),out=document.querySelector('.sy-sig-out'),arr=document.querySelector('.sy-sig-arrow.to-agent'),pill=document.querySelector('.sy-chips li');
+    if(!mid||!arr||!pill)return;
+    mid.style.translate='';if(out)out.style.translate='';
+    if(getComputedStyle(arr).display==='none')return;
+    var a=arr.getBoundingClientRect(),p=pill.getBoundingClientRect();
+    var dx=Math.max(0,(p.right-p.height)-(a.left+a.width*.02)),dy=Math.max(0,(p.top-6)-a.bottom);
+    mid.style.translate=dx+'px '+dy+'px';if(out)out.style.translate=dx+'px '+dy+'px';
+  }
+  function go(){fit();setTimeout(fit,400)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  addEventListener('load',fit);addEventListener('resize',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+</script>
+<script id="lm-loozy-bands">
+(function(){
+  function rgb(e){var s=getComputedStyle(e),m=s.backgroundColor.match(/[\d.]+/g)||[0,0,0,0];return {img:s.backgroundImage!=='none'&&!/url\(/.test(s.backgroundImage),a:m[3]===undefined?1:+m[3],w:+m[0]>250&&+m[1]>250&&+m[2]>250}}
+  function colored(e){var c=rgb(e);return c.img||(c.a>0&&!c.w)}
+  function white(e){var c=rgb(e);return !c.img&&c.a>0&&c.w}
+  function full(c,p){var a=c.getBoundingClientRect(),b=p.getBoundingClientRect();return a.height>40&&Math.abs(a.width-b.width)<2}
+  function run(){
+    var cs=document.querySelector('.cs');if(!cs||cs.getAttribute('data-lm-bands'))return;cs.setAttribute('data-lm-bands','1');
+    var pieces=[];
+    [].slice.call(cs.children).forEach(function(el){
+      if(/^(SCRIPT|STYLE|LINK)$/.test(el.tagName))return;
+      var col=colored(el),kids=[].slice.call(el.children);
+      var brk=function(k){return full(k,el)&&(col?white(k):colored(k))};
+      if(!kids.some(brk)){pieces.push({el:el,band:col?el:null});return}
+      var runs=[],cur=null;
+      kids.forEach(function(k){var b=brk(k);if(b||!cur||cur.b){cur={b:b,k:[]};runs.push(cur)}cur.k.push(k)});
+      var at=el;
+      runs.forEach(function(r,i){
+        var p=i===0?el:el.cloneNode(false);if(i>0){p.removeAttribute('id');at.after(p);at=p}
+        r.k.forEach(function(k){p.appendChild(k)});
+        var first=i===0,last=i===runs.length-1;
+        if(r.b){p.classList.add('lm-pt0','lm-pb0');if(col)p.classList.add('lm-white');pieces.push({el:p,band:col?null:r.k[0]});return}
+        if(col){p.classList.add(first?'x':'lm-pt',last?'x':'lm-pb')}else{if(!first)p.classList.add('lm-pt0');if(!last)p.classList.add('lm-pb0')}
+        if(!col&&!first&&!last)p.classList.add('lm-pt0','lm-pb0');
+        pieces.push({el:p,band:col?p:null});
+      });
+    });
+    pieces.forEach(function(p,i){if(p.band)p.band.classList.add('lm-band');if(i&&p.band&&pieces[i-1].band)p.el.classList.add('lm-gap')});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+</script>
+<script>
+addEventListener('pageshow', () => {
+  let fromSite = false;
+  try { fromSite = document.referrer && new URL(document.referrer).origin === location.origin; } catch(e) {}
+  if (!fromSite) return;
+  document.body.classList.add('reanim-lock');
+  void document.body.offsetWidth;
+  document.body.classList.remove('reanim-lock');
+});
+</script>
+<style id="as-is-no-frame">
+/* AS-IS copy: only the site frame is hidden (top header + menu, case section menu,
+   breadcrumb, Next Cases, footer, frame borders). The case itself is unchanged. */
+html,body{background:#fff!important}
+.bg-fx{display:none!important}
+.page{max-width:none!important;padding:0!important}
+.page>header,.nav-overlay,.case-head,.case-head-sentinel,.case-breadcrumb,.page>.next-case,#next-case,.page>footer,body>footer{display:none!important}
+.case-shell{border:0!important;padding:0!important;margin:0!important}
+.case-shell .cs{margin:0!important;border-radius:0!important;box-shadow:none!important}
+</style>
+<style>/* fonts: local copies */
+/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/dm-sans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/dm-sans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/dm-sans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/dm-sans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/dm-sans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/dm-sans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/dm-sans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/dm-sans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/dm-sans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/dm-sans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Luxurious Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/luxurious-script-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Luxurious Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/luxurious-script-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/nunito-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/nunito-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/nunito-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/nunito-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/nunito-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/nunito-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(fonts/sora-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(fonts/sora-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/sora-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/sora-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/sora-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/sora-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/sora-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/sora-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/sora-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/sora-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/sora-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/sora-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Syncopate';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/syncopate-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Syncopate';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/syncopate-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Syncopate';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/syncopate-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Syncopate';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/syncopate-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<link rel="stylesheet" href="../_shared/case-nav.css"><style>:root{--lm-c:#4a6fd8}</style><style>/* AFT / SyncOps as-is pages inside loramaly.art: the old site frame is gone; the case keeps its own look.
+   Same outer spacing as our cases (gap 10-20px around), and its own panel gets our rounded corners. */
+html,body{background:#fff!important}
+.bg-fx{display:none!important}
+.page{max-width:none!important;padding:0!important}
+.case-shell{border:0!important;padding:0!important;margin:0!important}
+.case-shell .cs{margin:clamp(10px,1.4vw,20px) clamp(10px,1.4vw,20px) 0!important;border-radius:0!important;overflow:clip;box-shadow:none!important}
+</style>
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+</head>
+<body>
+<a class="lmB" href="../../" aria-label="Back to loramaly.art"><svg class="ar" viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H1.5M7 1.5 1.5 7 7 12.5"/></svg><span class="lmw"><svg class="lm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20.7846 65.3494" fill="none">
+<g>
+<path d="M8.21348 0.64549C9.53854 -0.215162 11.2461 -0.215162 12.5711 0.64549L18.9634 4.79741C20.0992 5.53515 20.7846 6.79754 20.7846 8.15192V16.3087C20.7846 17.6631 20.0992 18.9255 18.9634 19.6632L12.5711 23.8151C11.2461 24.6758 9.53854 24.6758 8.21348 23.8151L1.82118 19.6632C0.685358 18.9255 0 17.6631 0 16.3087V8.15192C0 6.79754 0.685358 5.53515 1.82118 4.79741L8.21348 0.64549Z"/>
+<path d="M2.14479 63.9082C1.05201 63.1699 0.392303 61.9065 0.392303 60.5512L0.392304 53.3887C0.392304 52.0334 1.05201 50.77 2.14479 50.0317L8.29589 45.8762C9.57084 45.015 11.2138 45.015 12.4887 45.8762L18.6398 50.0317C19.7326 50.77 20.3923 52.0334 20.3923 53.3887V60.5512C20.3923 61.9065 19.7326 63.1699 18.6398 63.9082L16.7633 65.1762C16.0992 65.625 15.2034 65.1492 15.2034 64.3477V55.8877C15.2034 55.2203 14.8832 54.5969 14.3502 54.2253L11.4635 52.2121C10.8154 51.7605 9.96917 51.7605 9.32108 52.2121L6.4344 54.2253C5.90136 54.5969 5.58118 55.2203 5.58118 55.8877L5.58118 64.3477C5.58118 65.1492 4.68541 65.625 4.02129 65.1762L2.14479 63.9082Z"/>
+<path d="M20.1452 23.2303C20.3048 23.6654 20.3923 24.1299 20.3923 24.6063V33.8543C20.3923 35.1836 19.7313 36.4261 18.6296 37.1698L12.6306 41.2196C11.2783 42.1324 9.50635 42.1324 8.15402 41.2196L2.155 37.1698C1.05326 36.4261 0.392304 35.1836 0.392304 33.8543V24.6063C0.392304 24.13 0.478904 23.6654 0.638398 23.2303C0.924018 24.0094 1.44804 24.6925 2.155 25.1698L8.15402 29.2196C9.50635 30.1324 11.2783 30.1324 12.6306 29.2196L18.6296 25.1698C19.3365 24.6926 19.8596 24.0093 20.1452 23.2303Z"/>
+</g>
+</svg></span><span>loramaly.art</span></a>
+<div class="bg-fx"><canvas class="slats-fx" data-preset="tech" aria-hidden="true"></canvas></div>
+<div class="page">
+
+  
+  
+
+  <div class="case-shell">
+    
+    
+
+    <div class="case-breadcrumb">
+      <a href="/">Home</a>
+      <svg class="bc-sep" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      <a href="/#works">Portfolio</a>
+      <svg class="bc-sep" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      <span class="current">SyncOps - Agentic Dispatch</span>
+    </div>
+
+    <div class="cs theme-syncops">
+
+      <!-- ============ 01 · COVER - flat brand field, text left / product shot right ============ -->
+      <section class="cs-hero sy-cover" id="about">
+        <div class="wrap cs-hero-wrap">
+          <div class="cs-hero-text">
+            <div class="cs-tags cs-reveal">
+              <span class="cs-tag">Enterprise B2B</span>
+              <span class="cs-tag">Agentic AI</span>
+              <span class="cs-tag">UX Strategy</span>
+              <span class="cs-tag">UI Design</span>
+            </div>
+            <h1 class="cs-reveal lm-h1 lm-fit"><span class="light lm-one">When every minute counts -</span><br>An agent proposes.<br>The admin decides.</h1>
+            <p class="lead cs-reveal">How I redesigned network operations from monitoring to decision-making - the assignment loop: from ~8 minutes with tables to ~4 today, and the agent aims to halve it again.</p>
+            <a class="cs-demo-btn cs-reveal" href="syncops-agent-demo.html" target="_blank" rel="noopener">
+              <span class="live-dot" aria-hidden="true"></span>Try the live demo
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+          <div class="cs-hero-media" aria-hidden="true">
+            <div class="case-live cl-syncops cl-code" data-play="syncops" style="aspect-ratio:1256/944" role="img" aria-label="SyncOps - incident board and live map"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 · THE SHIPPED FOUNDATION - copy left / system diagram right ============ -->
+      <section class="cs-section" id="about-project">
+        <div class="wrap">
+          <div class="cs-kicker"><span class="bar"></span><span>Foundation</span></div>
+          <div class="sy-split">
+            <div class="cs-reveal">
+              <div class="sy-block">
+                <h3 class="sy-h">About SyncOps</h3>
+                <p class="cs-body">Real-time SaaS for fiber-network operations at a large telecom - shipped and in daily use. The agentic layer shown here is designed ahead of its build.</p>
+              </div>
+              <div class="sy-block">
+                <h3 class="sy-h">My Role</h3>
+                <ul class="cs-bullets">
+                  <li>Research</li>
+                  <li>User Interviews</li>
+                  <li>Personas and Journeys</li>
+                  <li>UX Strategy</li>
+                  <li>AI Agentic Design</li>
+                  <li>Wireframes &amp; Prototypes</li>
+                  <li>Usability testing</li>
+                </ul>
+                <p class="cs-body">Outcome - the assignment loop dropped from ~8 to ~4 minutes, estimated with ops.</p>
+              </div>
+              <div class="sy-block">
+                <h3 class="sy-h">Scope</h3>
+                <p class="cs-body">My scope: the admin dashboard - research to UI. It syncs in real time with the technicians&rsquo; mobile app - a separate product.</p>
+                <p class="sy-note">Under NDA - every name, screen and data point here was recreated from scratch. Nothing is client material.</p>
+              </div>
+            </div>
+            <img class="cs-zoomable sy-split-media cs-reveal" src="assets/system.png" alt="How SyncOps connects the administrator, the platform and the technician mobile app">
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 · THE PROBLEM THAT REMAINED - tinted field, stickies top-right, two quotes ============ -->
+      <section class="cs-section sy-tint" id="problem">
+        <div class="wrap">
+          <div class="cs-kicker"><span class="bar"></span><span>Problem</span></div>
+          <h2 class="cs-h2 grad-text cs-reveal lm-two lm-fit"><span class="light">The Issue Wasn&rsquo;t Visibility.</span><br><span class="strong">It Was Time-to-Decision.</span></h2>
+          <div class="sy-split sy-split-wide">
+            <div class="cs-reveal">
+              <p class="cs-lead">Every assignment still fused location, skills, workload, traffic and weather - in the admin&rsquo;s head, under SLA pressure.</p>
+            </div>
+            <img class="cs-zoomable sy-stickies cs-reveal" src="assets/yellowpPages.png" alt="Voices from the interviews - admins and a field technician">
+          </div>
+
+          <div class="sy-quotes cs-reveal-group">
+            <blockquote class="sy-quote">
+              <img class="sy-qmark" src="assets/sitate.svg" alt="">
+              <p>I&rsquo;m wasting too much time finding an available technician! Why isn&rsquo;t there a tool that does this for me?</p>
+              <cite>- Administrator, user interviews</cite>
+            </blockquote>
+            <blockquote class="sy-quote">
+              <img class="sy-qmark" src="assets/sitate.svg" alt="">
+              <p>Issues remain open for hours because no one notices they haven&rsquo;t been assigned.</p>
+              <cite>- Administrator, user interviews</cite>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 · RESEARCH - five stats, then two persona cards ============ -->
+      <section class="cs-section" id="research">
+        <div class="wrap">
+          <div class="cs-kicker"><span class="bar"></span><span>Research</span></div>
+          <h2 class="cs-h2 grad-text cs-reveal"><span class="light">Grounded in the</span><br>Original Study.</h2>
+
+          <div class="sy-stats cs-reveal-group">
+            <div class="sy-stat"><div class="n">70<span>%</span></div><p>Prefer Map-Based, Real-Time Operations</p></div>
+            <div class="sy-stat"><div class="n">All</div><p>Admins Asked For A Faster Way To Respond</p></div>
+            <div class="sy-stat"><div class="n">8<span> min</span></div><p>The Assignment Loop In The Old Table System</p></div>
+            <div class="sy-stat"><div class="n">65<span>%</span></div><p>Point To Admin - Tech Communication Gaps</p></div>
+            <div class="sy-stat accent"><div class="n">50<span>%</span></div><p>Ask For Predictive Maintenance Alerts</p></div>
+          </div>
+
+          <p class="sy-note cs-reveal">The original SyncOps study - interviews with 8 admins and 4 field technicians, field observations, and conversations with their managers. It also benchmarked Praxedo, ServiceNow and Nagios, plus a literature review.</p>
+
+          <div class="sy-personas cs-reveal-group">
+            <div class="sy-persona">
+              <h5><strong>Tamar Prinsy</strong> Administrator</h5>
+              <p>Coordinates a central-region team in real time.</p>
+              <p class="sy-persona-quote">&ldquo;I&rsquo;m wasting too much time finding an available technician.&rdquo;</p>
+            </div>
+            <div class="sy-persona">
+              <h5><strong>Avi Oren</strong> Field Technician</h5>
+              <p>Ten years in fiber optics. Slowed by unclear briefs; stuck in traffic between sites.</p>
+              <p class="sy-persona-quote">&ldquo;I have multiple open jobs, but no clear priority.&rdquo;</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 05 · THE INSIGHT - said -> arrow -> designed ============ -->
+      <section class="cs-section sy-tint" id="insight">
+        <div class="wrap">
+          <div class="cs-kicker"><span class="bar"></span><span>Insight</span></div>
+          <h2 class="cs-h2 grad-text cs-reveal lm-ask"><span class="light lm-one">Users Asked For An Agent -</span><br><span class="strong">Before The Word Existed.</span></h2>
+
+          <div class="sy-said-head cs-reveal">
+            <span>What they said</span>
+            <span></span>
+            <span>What I designed</span>
+          </div>
+
+          <div class="sy-said cs-reveal-group">
+            <div class="sy-said-pair">
+              <span class="sy-said-label">What they said</span>
+              <div class="sy-said-quote">
+                <img class="sy-qmark sy-qmark-sm" src="assets/sitate.svg" alt="">
+                <p>Why isn&rsquo;t there a tool that does this for me?</p>
+                <cite>- Administrator</cite>
+              </div>
+              <svg class="sy-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <span class="sy-said-label">What I designed</span>
+              <div class="sy-said-answer">Assignment Agent</div>
+            </div>
+
+            <div class="sy-said-pair">
+              <span class="sy-said-label">What they said</span>
+              <div class="sy-said-quote">
+                <img class="sy-qmark sy-qmark-sm" src="assets/sitate.svg" alt="">
+                <p>No one notices they haven&rsquo;t been assigned.</p>
+                <cite>- Administrator</cite>
+              </div>
+              <svg class="sy-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <span class="sy-said-label">What I designed</span>
+              <div class="sy-said-answer">SLA Watchdog</div>
+            </div>
+
+            <div class="sy-said-pair">
+              <span class="sy-said-label">What they said</span>
+              <div class="sy-said-quote">
+                <img class="sy-qmark sy-qmark-sm" src="assets/sitate.svg" alt="">
+                <p>I&rsquo;d rather do preventive work than take a big fault - it&rsquo;s also less load on my people.</p>
+                <cite>- Area manager</cite>
+              </div>
+              <svg class="sy-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <span class="sy-said-label">What I designed</span>
+              <div class="sy-said-answer">Proactive Agent Suggestions</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 06 · DIRECTIONS CONSIDERED - two struck out, one circled ============ -->
+      <section class="cs-section" id="directions">
+        <div class="wrap">
+          <div class="cs-kicker"><span class="bar"></span><span>Directions Considered</span></div>
+          <h2 class="cs-h2 grad-text cs-reveal"><span class="light">Three Ways</span><br>to Add Intelligence.</h2>
+          <div class="sy-dirs cs-reveal-group">
+            <div class="sy-dir is-out">
+              <img class="sy-mark-x" src="assets/red_x_A.svg" alt="">
+              <h5>Full Automation</h5>
+              <p class="claim">Agent assigns silently.</p>
+              <p class="why">Rejected - trust dies on the first hidden mistake.</p>
+            </div>
+            <div class="sy-dir is-out">
+              <img class="sy-mark-x" src="assets/red_x_b.svg" alt="">
+              <h5>Smarter Alerts</h5>
+              <p class="claim">More alerts, better sorted.</p>
+              <p class="why">Rejected - the alert informs, but the decision stays manual.</p>
+            </div>
+            <div class="sy-dir is-chosen">
+              <img class="sy-mark-circle" src="assets/approveCircle.svg" alt="">
+              <h5>Graduated Autonomy</h5>
+              <p class="claim">The agent acts where safe, proposes where high-stakes, and always explains its reasoning.</p>
+              <p class="sy-chosen"><span class="sy-tick" aria-hidden="true"></span>Chosen</p>
+              <p class="why">Solves the actual problem - Time-to-Decision - without giving up human control. Reduces load on the operator while building system trust over time.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 07 · SIX SIGNALS, ONE DECISION - input / agent / output ============ -->
+      <section class="cs-section" id="signals">
+        <div class="wrap">
+          <div class="cs-kicker"><span class="bar"></span><span>Agent Design &middot; Data &amp; Security</span></div>
+          <div class="sy-signals cs-reveal-group">
+            <div class="sy-sig-in">
+              <h2 class="cs-h2 grad-text lm-two lm-fit"><span class="light">6 Signals,</span><br>One Decision.</h2>
+              <p class="cs-body">The agent continuously fuses operational data into one actionable proposal.</p>
+              <h3 class="sy-h sy-h-sm">INPUT</h3>
+              <ul class="sy-chips">
+                <li>Live GPS &amp; workload</li>
+                <li>Skills &amp; shift hours</li>
+                <li>SLA clocks &amp; issue history</li>
+                <li>Admin rules &amp; zone constraints</li>
+                <li>Traffic &amp; ETA <em>Public APIs &middot; external, non-sensitive</em></li>
+                <li>Weather <em>Public APIs &middot; external, non-sensitive</em></li>
+              </ul>
+            </div>
+            <svg class="sy-sig-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div class="sy-sig-mid">
+              <img class="sy-sig-arrow to-agent" src="assets/arrowCircleRight.svg" alt="">
+              <div class="sy-agent-shape">
+                <img class="sy-agent-ic" src="assets/magic.svg" alt="">
+                <div class="sy-agent-name"><span class="light">Dispatch</span><br>Agent</div>
+              </div>
+              <img class="sy-sig-arrow from-agent" src="assets/arrowCircleDown.svg" alt="">
+            </div>
+            <svg class="sy-sig-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div class="sy-sig-out">
+              <h3 class="sy-h sy-h-sm">OUTPUT</h3>
+              <ul class="sy-pills">
+                <li>One ranked proposal</li>
+                <li>Confidence when unsure</li>
+                <li>Plain-language reasoning</li>
+              </ul>
+            </div>
+          </div>
+          <div class="sy-security cs-reveal">
+            <img src="assets/lock.png" alt="">
+            <p>The agent fuses internal operational data with public traffic and weather APIs - no new data exposure, no proprietary data leaves the platform.</p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============ 08 · MARKET POSITION - where this sits in 2026 ============ -->
+      <section class="cs-section sy-tint" id="market">
+        <div class="wrap">
+          <div class="cs-kicker"><span class="bar"></span><span>Market</span></div>
+          <h2 class="cs-h2 grad-text cs-reveal"><span class="light">Where This</span><br>Sits in 2026.</h2>
+          <div class="sy-market cs-reveal-group">
+            <div class="sy-market-col">
+              <div class="sy-market-row">
+                <strong>Standard</strong>
+                <p>Agent proposes, human approves - <a href="https://www.salesforce.com/news/stories/agentforce-for-field-service-announcement/" target="_blank" rel="noopener">Salesforce</a>, GA May 2025. Traffic-aware ETAs - <a href="https://www.salesforce.com/news/stories/agentforce-for-field-service-announcement/" target="_blank" rel="noopener">Salesforce</a>, <a href="https://docs.oracle.com/en/cloud/saas/field-service/faadu/c-about-travel-stats.html" target="_blank" rel="noopener">Oracle</a>, <a href="https://learn.microsoft.com/en-us/dynamics365/field-service/schedule-with-travel-time" target="_blank" rel="noopener">Microsoft</a>.</p>
+              </div>
+              <div class="sy-market-row">
+                <strong>Designed here</strong>
+                <p><strong>Visible confidence with a threshold</strong> - the agent says how sure it is. Below the bar it doesn&rsquo;t propose - it stops and hands the decision back.<br>
+                <strong>One-click comparison</strong> - every proposal shows who came second and why the winner won - and you can swap.<br>
+                <strong>Coverage alerts</strong> - the agent looks ahead at the shifts and flags an area about to be left short - with a fix attached.<br>
+                <strong>Daily digest</strong> - one tidy morning brief: what happened, what the agent did alone, what needs a decision - instead of 60 cards.<br>
+                <strong>Traffic and weather re-planning</strong> - a jam or a storm isn&rsquo;t just a new ETA - it&rsquo;s a reason for the agent to propose a different assignment.</p>
+              </div>
+              <div class="sy-market-row">
+                <strong>Sources</strong>
+                <p>Vendor release notes and product docs, 2025 - verified Aug 2026.</p>
+              </div>
+            </div>
+            <div class="sy-market-zero cs-reveal">
+              <div class="n">No One.</div>
+              <p><a href="https://www.salesforce.com/news/stories/agentforce-for-field-service-announcement/" target="_blank" rel="noopener">Salesforce</a>, <a href="https://docs.oracle.com/en/cloud/saas/field-service/faadu/c-about-travel-stats.html" target="_blank" rel="noopener">Oracle</a> and <a href="https://learn.microsoft.com/en-us/dynamics365/field-service/schedule-with-travel-time" target="_blank" rel="noopener">Microsoft</a> ship pieces of this list. The whole of it - nowhere yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 09 · HOW THE AGENT REACHES A PROPOSAL - five columns on brand ============ -->
+      <section class="cs-section sy-brand" id="reasoning">
+        <div class="wrap">
+          <div class="cs-kicker on-purple"><span class="bar"></span><span>Agent Design &middot; Reasoning</span></div>
+          <h2 class="cs-h2 cs-reveal"><span class="light">How the Agent</span><br>Reaches a Proposal</h2>
+          <div class="sy-steps cs-reveal-group">
+            <div class="sy-step"><div class="n">01 <span>&rarr;</span></div><h5>Collect</h5><p>All six signals, continuously</p></div>
+            <div class="sy-step"><div class="n">02 <span>&rarr;</span></div><h5>Filter</h5><p>Hard constraints: skill, area, shift hours, safety</p></div>
+            <div class="sy-step"><div class="n">03 <span>&rarr;</span></div><h5>Rank</h5><p>Travel time, workload balance, SLA risk</p></div>
+            <div class="sy-step"><div class="n">04 <span>&rarr;</span></div><h5>Score</h5><p>Confidence based on data freshness and margin</p></div>
+            <div class="sy-step"><div class="n">05</div><h5>Decide</h5><p>Above the threshold it proposes. Below it, the agent holds and asks.</p></div>
+          </div>
+          <p class="sy-banner cs-reveal">The threshold is a design decision, not a model setting. Below it, the agent never acts - it asks.</p>
+        </div>
+      </section>
+
+      <!-- ============ 10 · BEFORE / AFTER ============ -->
+      <section class="cs-section sy-tint" id="before-after">
+        <div class="wrap">
+          <div class="cs-kicker"><span class="bar"></span><span>Agent Design &middot; Before / After</span></div>
+          <h2 class="cs-h2 grad-text cs-reveal"><span class="light">From Five Manual Steps</span><br>to One Decision.</h2>
+          <div class="sy-ba cs-reveal-group">
+            <div class="sy-ba-col">
+              <h5><span class="light">Before -</span> The manual loop</h5>
+              <ul class="sy-steps-list">
+                <li>Spot the issue</li>
+                <li>Scan the technician table</li>
+                <li>Check availability</li>
+                <li>Weigh skills &amp; distance</li>
+                <li>Assign &amp; notify</li>
+              </ul>
+            </div>
+            <img class="sy-ba-arrow" src="assets/arrowLeft.svg" alt="">
+            <svg class="sy-ba-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div class="sy-ba-col">
+              <h5><span class="light">After -</span> With the dispatch agent</h5>
+              <ul class="sy-steps-list">
+                <li>Review the proposal and its reasoning</li>
+                <li class="is-primary">Approve. One click.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="sy-auto cs-reveal">
+            <h5>What the Agent Does<br>Automatically &rarr;</h5>
+            <div><strong>Proposes</strong><span>best technician + reasoning</span></div>
+            <div><strong>Warns</strong><span>before the SLA breaks</span></div>
+            <div><strong>Re-plans</strong><span>when traffic or weather shifts</span></div>
+            <div><strong>Hands off</strong><span>briefed task to the field app</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 11 · THE MAP IS THE AGENT'S CANVAS ============ -->
+      <section class="cs-section sy-tint" id="map">
+        <div class="wrap">
+          <div class="cs-kicker"><span class="bar"></span><span>Map</span></div>
+          <h2 class="cs-h2 grad-text cs-reveal"><span class="light">The Map Is</span><br>The Agent&rsquo;s Canvas.</h2>
+          <div class="sy-map-grid">
+            <div class="cs-reveal">
+              <img class="cs-zoomable sy-map-shot" src="assets/map.png" alt="The live map with the agent's proposals, risk flags and clusters shown in place">
+              <p class="sy-note">Why the map leads: spatial decisions are the fastest to make visually - the queue and roster answer what the map can&rsquo;t.</p>
+            </div>
+            <div class="sy-callouts cs-reveal-group">
+              <p class="sy-map-intro">What the admin used to hold in her head, the agent now shows on the map - proposals, risks, and clusters, in place.</p>
+              <div class="sy-callout-row"><div class="cs-num-badge">1</div><div class="sy-callout"><h5>Assignment Proposal</h5><p>&ldquo;11m away, skills on hand&rdquo; - the agent&rsquo;s pick, one click to approve.</p></div></div>
+              <div class="sy-callout-row"><div class="cs-num-badge">2</div><div class="sy-callout"><h5>SLA Watchdog</h5><p>&ldquo;Expires in 45m&rdquo; - flagged before the clock runs out, not after.</p></div></div>
+              <div class="sy-callout-row"><div class="cs-num-badge">3</div><div class="sy-callout"><h5>Cluster Detection</h5><p>&ldquo;2 open incidents, 1.7 km apart&rdquo; - the agent spots a pattern a human would miss.</p></div></div>
+              <div class="sy-callout-row"><div class="cs-num-badge">4</div><div class="sy-callout"><h5>Coverage Alert</h5><p>&ldquo;Ramat Gan drops to 1 tech at 16:00&rdquo; - a gap surfaced before it becomes a problem.</p></div></div>
+              <div class="sy-callout-row"><div class="cs-num-badge">5</div><div class="sy-callout"><h5>Preventive Check</h5><p>&ldquo;3 connector faults in 30 days&rdquo; - the inspection is booked before the fourth.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 12 · ANATOMY OF A DECISION ============ -->
+      <section class="cs-section sy-tint" id="anatomy">
+        <div class="wrap">
+          <div class="cs-kicker"><span class="bar"></span><span>Core Pattern</span></div>
+          <h2 class="cs-h2 grad-text cs-reveal"><span class="light">Anatomy of</span><br>a Decision.</h2>
+          <div class="sy-anatomy">
+            <img class="cs-zoomable sy-anatomy-shot cs-reveal" src="assets/job.png" alt="A single decision row: urgency, context, reasoning and one primary action">
+            <div class="sy-callouts cs-reveal-group">
+              <div class="sy-callout-row"><div class="cs-num-badge">1</div><div class="sy-callout"><h5>Urgency</h5><p>Severity + SLA clock set the row&rsquo;s priority and colour</p></div></div>
+              <div class="sy-callout-row"><div class="cs-num-badge">2</div><div class="sy-callout"><h5>Context</h5><p>Nearest technician, workload, distance - fused automatically</p></div></div>
+              <div class="sy-callout-row"><div class="cs-num-badge">3</div><div class="sy-callout"><h5>Certainty</h5><p>No score on confident calls - a number appears only when the agent is unsure</p></div></div>
+              <div class="sy-callout-row"><div class="cs-num-badge">4</div><div class="sy-callout"><h5>Reasoning</h5><p>One Why on the person - skills, ranking, and the runner-up</p></div></div>
+              <div class="sy-callout-row"><div class="cs-num-badge">5</div><div class="sy-callout"><h5>Next Action</h5><p>One primary button: Assign. Everything else is secondary</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 13 · AUTONOMY, BY DESIGN - three colour-coded cards ============ -->
+      <section class="cs-section" id="autonomy">
+        <div class="wrap">
+          <div class="cs-kicker"><span class="bar"></span><span>Core Artifact</span></div>
+          <h2 class="cs-h2 grad-text cs-reveal">Autonomy,<br><span class="light">By Design.</span></h2>
+          <p class="cs-lead cs-reveal">Risk and reversibility set the level. Nothing acts silently.</p>
+          <div class="sy-autonomy cs-reveal-group">
+            <div class="sy-auto-card is-green">
+              <h5>Acts Alone</h5>
+              <ul><li>Queue triage &amp; prioritization</li><li>Status sync &amp; closure</li><li>Event digests</li></ul>
+              <p>Low-risk, reversible, always logged.</p>
+            </div>
+            <div class="sy-auto-card is-amber">
+              <h5>Suggests</h5>
+              <ul><li>Technician assignment</li><li>SLA-risk reassignment</li><li>Preventive tasks</li></ul>
+              <p>One-click approve, reasoning attached.</p>
+            </div>
+            <div class="sy-auto-card is-red">
+              <h5>Never</h5>
+              <ul><li>Silent dispatching</li><li>Acting below the confidence threshold</li></ul>
+              <p>The agent steps back and asks.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <!-- ============ 14 · WHEN THE AGENT ISN'T SURE - the failure state ============ -->
+      <section class="cs-section sy-tint" id="unsure">
+        <div class="wrap">
+          <div class="cs-kicker"><span class="bar"></span><span>Trust &middot; The Failure State</span></div>
+          <h2 class="cs-h2 grad-text cs-reveal"><span class="light">When the Agent</span><br>Isn&rsquo;t Sure.</h2>
+          <div class="sy-unsure">
+            <img class="cs-zoomable sy-unsure-shot cs-reveal" src="assets/notSure.png" alt="The decision panel below the confidence threshold - the agent flags the job and waits instead of proposing">
+            <div class="sy-unsure-rows cs-reveal-group">
+              <div class="sy-unsure-row">
+                <div class="cs-num-badge">1</div>
+                <div class="sy-unsure-bubble"><h5>Held, Not Pushed</h5><p>Below the threshold the agent proposes nothing - it flags and waits</p></div>
+              </div>
+              <div class="sy-unsure-row">
+                <div class="cs-num-badge">2</div>
+                <div class="sy-unsure-bubble"><h5>Why It&rsquo;s Unsure</h5><p>Two reasons, in plain language - never a black box</p></div>
+              </div>
+              <div class="sy-unsure-row">
+                <div class="cs-num-badge">3</div>
+                <div class="sy-unsure-bubble"><h5>58% - Under The Bar</h5><p>High-stakes dispatch stays above the threshold. This one doesn&rsquo;t. The bar is tuned with ops - every override calibrates it</p></div>
+              </div>
+              <div class="sy-unsure-row">
+                <div class="cs-num-badge">4</div>
+                <div class="sy-unsure-bubble"><h5>Paths, Not A Pick</h5><p>Tamar compares options or asks the agent to dig deeper</p></div>
+              </div>
+              <div class="sy-unsure-row">
+                <div class="cs-num-badge">5</div>
+                <div class="sy-unsure-bubble"><h5>Admin&rsquo;s Call</h5><p>The decision stays human. The agent records the outcome</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 14 · HUMAN-IN-THE-LOOP - five icons in a row ============ -->
+      <section class="cs-section sy-tint" id="trust">
+        <div class="wrap">
+          <div class="cs-kicker"><span class="bar"></span><span>Trust</span></div>
+          <h2 class="cs-h2 grad-text cs-reveal">Human-in-the-Loop,<br><span class="light">By Design.</span></h2>
+          <div class="sy-trust cs-reveal-group">
+            <div class="sy-trust-item"><img src="assets/confidence.svg" alt=""><h5>Certainty</h5><p>Reasoning always, a score when unsure</p></div>
+            <div class="sy-trust-item"><img src="assets/quest.svg" alt=""><h5>Explainability</h5><p>&ldquo;Why this technician&rdquo; - one tap</p></div>
+            <div class="sy-trust-item"><img src="assets/settingsIC.svg" alt=""><h5>Control</h5><p>Approve &middot; edit &middot; override, one click</p></div>
+            <div class="sy-trust-item"><img src="assets/undo.svg" alt=""><h5>Undo</h5><p>Agent actions are reversible</p></div>
+            <div class="sy-trust-item"><img src="assets/eye.svg" alt=""><h5>Transparency</h5><p>Activity log of every agent step</p></div>
+          </div>
+          <!-- the banner and the two proof cards read as one row on wide
+               screens, exactly as on the slide; below 900px they stack -->
+          <div class="sy-trust-foot cs-reveal">
+            <p class="sy-banner">Below the confidence threshold, the agent steps back and asks.</p>
+            <div class="sy-proof">
+              <div class="sy-proof-toast">
+                <svg class="sy-proof-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>
+                <span>Ahmad Radjuan on the way &middot; ETA 6m</span>
+                <span class="sy-proof-undo">Undo</span>
+              </div>
+              <div class="sy-proof-log">
+                <h5>Activity</h5>
+                <ul>
+                  <li><span class="t">12:41</span> &middot; Tamar approved the proposal</li>
+                  <li><span class="t">12:41</span> &middot; Briefed task sent to the field app</li>
+                  <li><span class="t">12:38</span> &middot; Proposal created - Michel, 11m out</li>
+                </ul>
+                <p class="sy-log-note">Every entry names the job it touched - an audit trail the admin can stand behind.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 15 · A DAY WITH THE AGENT - vertical timeline ============ -->
+      <section class="cs-section" id="scenario">
+        <div class="wrap">
+          <div class="cs-kicker"><span class="bar"></span><span>Scenario</span></div>
+          <div class="sy-scenario">
+            <h2 class="cs-h2 grad-text cs-reveal"><span class="light">A day with the agent -</span><br>Tamar Prinsy</h2>
+            <div class="sy-tl cs-reveal-group">
+              <div class="sy-tl-row is-right">
+                <div class="sy-tl-card">
+                  <div class="t">08:00</div>
+                  <h5>A digest, not noise</h5>
+                  <p>One prioritized morning summary replaces a wall of alerts.</p>
+                </div>
+              </div>
+              <div class="sy-tl-row is-left">
+                <div class="sy-tl-card">
+                  <div class="t">12:40</div>
+                  <h5>The watchdog catches a delay</h5>
+                  <p>Traffic holds a technician; the agent proposes a reassignment before the SLA breaks - a scenario straight from the original journey map.</p>
+                </div>
+              </div>
+              <div class="sy-tl-row is-right is-tight">
+                <div class="sy-tl-card">
+                  <div class="t">12:41</div>
+                  <h5>One click. Her call.</h5>
+                  <p>Tamar approves. The system executes. Credit stays with the admin.</p>
+                </div>
+              </div>
+              <div class="sy-tl-row is-left">
+                <div class="sy-tl-card">
+                  <div class="t">15:36</div>
+                  <h5>The agent isn&rsquo;t sure</h5>
+                  <p>Signal Lost at 58% - the agent flags it and waits. Tamar decides.</p>
+                </div>
+              </div>
+            </div>
+            <div class="sy-aside cs-reveal">
+              <h5>And on Avi&rsquo;s side</h5>
+              <p>Avi once asked for break recommendations on slow days. The agent surfaces that - as a proposal on Tamar&rsquo;s board. The approved task lands in his field app, briefed and complete.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 16 · FROM REACTIVE TO PREVENTIVE ============ -->
+      <section class="cs-section sy-tint" id="prediction">
+        <div class="wrap">
+          <div class="cs-kicker"><span class="bar"></span><span>Prediction</span></div>
+          <h2 class="cs-h2 grad-text cs-reveal"><span class="light">From Reactive</span><br>to Preventive.</h2>
+          <div class="sy-predict3 cs-reveal-group">
+            <div class="sy-predict-col">
+              <div class="hd"><img src="assets/flag.svg" alt=""><strong>Flag</strong></div>
+              <p>Risk areas surface on the map - issue clusters, traffic and incoming weather.</p>
+              <div class="duo">
+                <img class="cs-zoomable" src="assets/weather.jpg" alt="Rain signal on the live map - weather the agent already weighs">
+                <img class="cs-zoomable" src="assets/traffic.jpg" alt="Geha traffic on the live map - 12 added minutes the agent priced in">
+              </div>
+            </div>
+            <div class="sy-predict-col">
+              <div class="hd"><img src="assets/propose.svg" alt=""><strong>Propose</strong></div>
+              <p>The agent drafts preventive tasks for at-risk segments - never silently scheduled.</p>
+              <img class="cs-zoomable shot" src="assets/proposeShedule.png" alt="Preventive check proposal - 3 connector faults on the segment, an inspection before the fourth">
+            </div>
+            <div class="sy-predict-col">
+              <div class="hd"><img src="assets/approve.svg" alt=""><strong>Approve</strong></div>
+              <p>Admins turn proposals into work orders. Prevention becomes routine, not luck.</p>
+              <img class="cs-zoomable shot" src="assets/appruvePrevent.png" alt="Approved - the check scheduled for tomorrow 07:30, assigned">
+            </div>
+          </div>
+          <div class="sy-predict-band cs-reveal">
+            <div class="n">50<span>%</span></div>
+            <p>of the 12 people interviewed asked for predictive alerts - in the original study.</p>
+          </div>
+        </section>
+
+      <!-- ============ 17 · DEFINED, NOT CLAIMED - five metric cards ============ -->
+      <section class="cs-section" id="measurement">
+        <div class="wrap">
+          <div class="cs-kicker"><span class="bar"></span><span>Measurement</span></div>
+          <h2 class="cs-h2 grad-text cs-reveal">Forward<br><span class="light">Estimates.</span></h2>
+          <div class="sy-metrics cs-reveal-group">
+            <div class="sy-metric"><img src="assets/timer-reset.svg" alt=""><h5>Time to assignment</h5><p>The admin&rsquo;s part - alert to dispatch. Expected to drop by about half, from ~4 minutes in today&rsquo;s dashboard.</p></div>
+            <div class="sy-metric"><img src="assets/shield-check.svg" alt=""><h5>SLA breaches prevented</h5><p>Near-breaches caught in time. Expected to climb - field-service cases move on-time from 76% to 91%.</p></div>
+            <div class="sy-metric"><img src="assets/hourglass.svg" alt=""><h5>Decisions per hour</h5><p>Throughput expected to grow 2-3x - dispatchers will run 40+ techs instead of 10-15.</p></div>
+            <div class="sy-metric"><img src="assets/scale.svg" alt=""><h5>Utilization balance</h5><p>The gap between loaded and idle expected to shrink - 6-8 jobs per tech instead of 3-5.</p></div>
+            <div class="sy-metric is-accent"><img src="assets/hand.svg" alt=""><h5>Override rate &darr;</h5><p>Overrides expected to fall toward 5-10% - the bar for mature systems.</p></div>
+          </div>
+          <p class="sy-note">The agentic layer is design work ahead of its build - it ships with its measuring stick already defined. The ~50% target rests on today&rsquo;s ~4-minute baseline - after the move from tables already cut it from ~8 (estimated with ops); the rest lean on benchmarks from adjacent field-service domains, not telecom. Halving today&rsquo;s loop returns about an hour a day at the conservative end. All of it is estimate, not claim.</p>
+          <p class="sy-note sy-sources">Sources: <a href="https://www.upperinc.com/blog/auto-dispatch-for-field-service/" target="_blank" rel="noopener">Upper - Auto Dispatch for Field Service</a> &middot; <a href="https://www.baytechconsulting.com/blog/agentic-ai-dispatch-transforming-field-service-operations" target="_blank" rel="noopener">Baytech - Agentic AI Dispatch</a>, 2025.</p>
+        </div>
+      </section>
+
+      <!-- ============ 18 + 19 · REFLECTION AND CLOSING - one brand field ============ -->
+      <div class="sy-closing-bleed">
+        <section class="cs-section sy-reflection" id="reflection">
+          <div class="wrap">
+            <div class="cs-kicker on-purple"><span class="bar"></span><span>Reflection</span></div>
+            <h2 class="cs-h2 cs-reveal">What Designing An<br>Agent Taught Me</h2>
+            <ul class="sy-lessons cs-reveal-group">
+              <li>Making the agent right was half the work. Making Tamar trust it was the rest.</li>
+              <li>If I started again, I&rsquo;d design the failure states first.</li>
+              <li>The hardest calls were about information - what to show, and what to keep one tap away.</li>
+              <li>Suggest first - autonomy expands as trust grows.</li>
+              <li><strong>The most valuable thing my agent says is: I&rsquo;m not sure.</strong></li>
+            </ul>
+          </div>
+        </section>
+        <section class="cs-section sy-closing">
+          <div class="wrap">
+            <div class="sy-thanks cs-reveal">
+              <img src="assets/heart.svg" alt="">
+              <span>Thank<br>You</span>
+            </div>
+            <a class="cs-demo-btn cs-close-demo cs-reveal" href="syncops-agent-demo.html" target="_blank" rel="noopener">
+              <span class="live-dot" aria-hidden="true"></span>Try the live demo
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </section>
+      </div>
+
+
+    </div><!-- /.cs -->
+  </div><!-- /.case-shell -->
+
+  <section class="next-case" id="next-case">
+    <div class="next-case-head">
+      <h2>Next Cases</h2>
+    </div>
+    <div class="cards">
+      <div class="case-card has-demo tint-violet">
+        <a class="case-card-link" href="../case-aft/" aria-label="Open the AFT Timeline case study"></a>
+        <div class="case-media">
+          <div class="case-live cl-aft cl-code" data-play="aft" style="aspect-ratio:1256/840" role="img" aria-label="Amazon Global Syndicated Loan - AI decision-support timeline"></div>
+        </div>
+        <div class="case-body">
+          <div class="case-tags">
+            <span class="case-tag">Agentic AI</span>
+            <span class="case-tag">Enterprise B2B</span>
+            <span class="case-tag">UX Research &amp; Design</span>
+          </div>
+          <h3>Deals don&rsquo;t fail. <strong>Visibility does!</strong></h3>
+          <p>An AI-driven decision-support timeline for syndicated-loan fintech.</p>
+          <div class="case-stats">
+            <div class="stat-pill"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Up to <strong>50%</strong> fewer approval-related delays</span></div>
+            <div class="stat-pill"><svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg><span><strong>~35%</strong> less coordination time</span></div>
+          </div>
+          <a class="case-demo-link" href="../case-aft/aft-agent-demo.html" target="_blank" rel="noopener">
+            <span class="live-dot" aria-hidden="true"></span>Try the live demo<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+        <div class="case-cta"><span class="case-explore">EXPLORE <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+
+      <!-- Critera: the cover's isometric animation (the case's own file) stands in for the screenshot; the case itself is in Hebrew -->
+      <div class="case-card has-demo tint-blue tint-critera">
+        <a class="case-card-link" href="../case-critera/" aria-label="Open the Critera case study"></a>
+        <div class="case-media case-media-anim"><iframe src="../case-critera/assets/critera-isometry.html?en&amp;card&amp;deco=a&amp;v=20261029o" title="Critera - the website on desktop and mobile" loading="eager" tabindex="-1" aria-hidden="true" onload="this.classList.add('is-live')"></iframe></div>
+        <div class="case-body">
+          <div class="case-tags five">
+            <span class="case-tag">UX Strategy</span>
+            <span class="case-tag">Web Design</span>
+            <span class="case-tag">Animation</span>
+            <span class="case-tag">Branding</span>
+            <span class="case-tag">Video Ads</span>
+          </div>
+          <h3>Business Credit <strong>Connects to AI</strong></h3>
+          <p>A marketplace where one financing request meets offers from banks, funds and institutional lenders. I shaped the story and the brand, designed the site and its motion, and built the front-end.</p>
+          <div class="case-stats">
+            <div class="stat-pill"><svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg><span><strong>+70%</strong> less time across the deal process</span></div>
+          </div>
+          <a class="case-demo-link" href="../case-critera/critera-demo-en/index.html" target="_blank" rel="noopener">
+            <span class="live-dot" aria-hidden="true"></span>Try the live demo<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg><span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+        <div class="case-cta"><span class="case-explore">EXPLORE <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <div class="cs-lightbox" id="csLightbox" aria-hidden="true">
+    <button class="cs-lightbox-close" id="csLightboxClose" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <img id="csLightboxImg" alt="">
+  </div>
+
+  
+
+<button id="backToTop" class="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+</div><!-- /.page -->
+
+<script src="js/back-to-top.js?v=20260807"></script>
+<script src="js/case-study.js?v=20261127"></script>
+<script src="js/vendor/lenis.min.js?v=1.3.25"></script>
+<script src="js/case-curve.js?v=20261018n"></script>
+<script src="js/theme.js?v=20261009"></script>
+<script src="js/nav-back.js?v=20260812"></script>
+<script src="js/live-aft.js?v=20261018g"></script>
+<script src="js/live-syncops.js?v=20261018d"></script>
+<script src="js/case-live.js?v=20261018g"></script>
+<script src="js/hero-slats.js?v=20261009"></script>
+<section class="nx20" aria-label="Next cases"><h2>Next cases</h2><div class="nxF"><div class="nxS"><iframe src="../_next/index.html?not=sy" title="Next cases" scrolling="no" loading="lazy" tabindex="-1"></iframe></div></div></section>
+<a class="lmB bt" href="../../" aria-label="Back to loramaly.art"><svg class="ar" viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H1.5M7 1.5 1.5 7 7 12.5"/></svg><span class="lmw"><svg class="lm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20.7846 65.3494" fill="none">
+<g>
+<path d="M8.21348 0.64549C9.53854 -0.215162 11.2461 -0.215162 12.5711 0.64549L18.9634 4.79741C20.0992 5.53515 20.7846 6.79754 20.7846 8.15192V16.3087C20.7846 17.6631 20.0992 18.9255 18.9634 19.6632L12.5711 23.8151C11.2461 24.6758 9.53854 24.6758 8.21348 23.8151L1.82118 19.6632C0.685358 18.9255 0 17.6631 0 16.3087V8.15192C0 6.79754 0.685358 5.53515 1.82118 4.79741L8.21348 0.64549Z"/>
+<path d="M2.14479 63.9082C1.05201 63.1699 0.392303 61.9065 0.392303 60.5512L0.392304 53.3887C0.392304 52.0334 1.05201 50.77 2.14479 50.0317L8.29589 45.8762C9.57084 45.015 11.2138 45.015 12.4887 45.8762L18.6398 50.0317C19.7326 50.77 20.3923 52.0334 20.3923 53.3887V60.5512C20.3923 61.9065 19.7326 63.1699 18.6398 63.9082L16.7633 65.1762C16.0992 65.625 15.2034 65.1492 15.2034 64.3477V55.8877C15.2034 55.2203 14.8832 54.5969 14.3502 54.2253L11.4635 52.2121C10.8154 51.7605 9.96917 51.7605 9.32108 52.2121L6.4344 54.2253C5.90136 54.5969 5.58118 55.2203 5.58118 55.8877L5.58118 64.3477C5.58118 65.1492 4.68541 65.625 4.02129 65.1762L2.14479 63.9082Z"/>
+<path d="M20.1452 23.2303C20.3048 23.6654 20.3923 24.1299 20.3923 24.6063V33.8543C20.3923 35.1836 19.7313 36.4261 18.6296 37.1698L12.6306 41.2196C11.2783 42.1324 9.50635 42.1324 8.15402 41.2196L2.155 37.1698C1.05326 36.4261 0.392304 35.1836 0.392304 33.8543V24.6063C0.392304 24.13 0.478904 23.6654 0.638398 23.2303C0.924018 24.0094 1.44804 24.6925 2.155 25.1698L8.15402 29.2196C9.50635 30.1324 11.2783 30.1324 12.6306 29.2196L18.6296 25.1698C19.3365 24.6926 19.8596 24.0093 20.1452 23.2303Z"/>
+</g>
+</svg></span><span>loramaly.art</span></a>
+<script src="../_shared/case-nav.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+/* Lavia Molt - character teaser case. Self-contained: own fonts, own images, own clips.
+   Two rooms: the studio (paper white, where she is drawn) and the bar (night, where she talks). */
+@font-face{font-family:Sora;font-weight:100 800;font-display:swap;src:url(../fonts/sora-latin.woff2) format('woff2')}
+@font-face{font-family:'M PLUS U';font-weight:300 800;font-display:swap;src:url(../fonts/m-plus-u-latin.woff2) format('woff2')}
+@font-face{font-family:Borel;font-weight:400;font-display:swap;src:url(../fonts/borel-latin.woff2) format('woff2')}
+@font-face{font-family:Plaster;font-weight:400;font-display:swap;src:url(../fonts/plaster-latin.woff2) format('woff2')}
+@font-face{font-family:Syncopate;font-weight:400;font-display:swap;src:url(../fonts/syncopate-latin.woff2) format('woff2')}
+@font-face{font-family:Syncopate;font-weight:700;font-display:swap;src:url(../fonts/syncopate-700-latin.woff2) format('woff2')}
+
+:root{
+  --paper:#fdfbff; --ink:#15101a; --night:#0d0b12; --night-2:#17121f;
+  --pink:#ff6fb1; --mint:#5fe6c6; --fur:#efe9f1; --dim:#6d6474;
+  --gut:clamp(20px,5vw,84px); --r:22px; --R:clamp(22px,2.4vw,36px); --frame:clamp(10px,1.2vw,18px); --gap:clamp(14px,2vw,24px);
+  --ease:cubic-bezier(.22,.8,.36,1);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --hand:Borel,"Bradley Hand","Segoe Script",cursive;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.55 Sora,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-weight:700;letter-spacing:-.04em;line-height:1}
+.k{font:700 11px/1.4 Syncopate,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.wrap{padding:0 var(--gut);max-width:1500px;margin:0 auto}
+.night{background:var(--night);color:#fff}
+.pinkt{color:var(--pink)} .mintt{color:#fff}
+
+/* the strip: the coming-soon dot is pink here, not Loozy's green */
+.site-bar .sb-demo i{background:var(--pink);box-shadow:0 0 0 4px rgba(255,111,177,.25)}
+.site-bar a:focus,.site-bar a:focus-visible{outline:none}
+
+/* ---------- hero: her face, big ---------- */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  align-items:end;padding:calc(52px + clamp(12px,2vw,28px)) var(--frame) 0;overflow:hidden}
+.hero-txt{padding-left:calc(var(--gut) - var(--frame))}
+/* no black strip on this page: the back link sits straight on the paper */
+.site-bar{position:absolute;left:0;right:0;top:0;background:transparent;color:var(--ink)}
+.site-bar a{color:var(--ink)}
+.hero-txt{align-self:start;padding-bottom:clamp(36px,6vw,90px);position:relative;z-index:0}
+.hero-face{position:relative;z-index:1}
+/* one unit sizes the name AND the portrait, so their balance holds at every window size: the last letters stay readable beside her */
+.hero{--u:min(1vw,1.45svh)}
+.hero h1{color:var(--pink);margin:70px 0 0;line-height:0;position:relative}
+.hero h1 svg{display:block;width:min(61.5vw,calc((100svh - 380px) / .6));min-width:230px;height:auto;overflow:visible}
+.hero h1 .w-molt{fill:#0d0b10}
+/* Molt: the same breath as the name - a thick, see-through word right under it. Both words run behind her. */
+.hero h1 small{display:block;text-transform:none;font:800 max(58px,calc(var(--u) * 20.5))/1 "M PLUS U",Sora,sans-serif;letter-spacing:-.04em;color:transparent;background:linear-gradient(100deg,#bdebd9 0%,#c9def2 45%,#d6c6f3 100%);-webkit-background-clip:text;background-clip:text;width:max-content;padding:0 .06em .1em 0;margin:-.07em 0 -.12em .02em;pointer-events:none}
+.hero h1 em{font-style:normal;display:block;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero .lede{font:400 clamp(19px,1.7vw,26px)/1.4 Sora,sans-serif;margin-top:clamp(32px,6svh,110px);max-width:none}
+.soon{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--ink);border-radius:999px;padding:11px 16px 8px 12px}
+.soon i{width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 0 rgba(255,111,177,.6);animation:pulse 2s var(--ease) infinite}
+@keyframes pulse{70%,100%{box-shadow:0 0 0 12px rgba(255,111,177,0)}}
+.hero-face{align-self:end;justify-self:end;width:calc(var(--u) * 66);max-width:none;margin-right:calc(var(--u) * -7);transform-origin:50% 100%;transition:transform .6s var(--ease)}
+.hero-face:hover{transform:scale(1.06)}
+.hero-face{cursor:pointer}
+.hero-face img.blink{position:absolute;left:35.62%;top:40.96%;width:15.686%;opacity:0;transition:opacity .09s ease;pointer-events:none}
+.hero-face.blinking img.blink{opacity:1;transition-duration:.05s}
+.hero-face .hf{position:relative;transform-origin:50% 100%;animation:breathe 9s ease-in-out infinite;overflow:hidden;border-bottom-right-radius:var(--R)}
+.hero-face img{display:block;width:100%;height:auto}
+@keyframes breathe{50%{transform:scale(1.018)}}
+.info{grid-column:1/-1;display:flex;flex-wrap:nowrap;white-space:nowrap;gap:18px clamp(20px,3vw,48px);font-size:14px;padding:24px calc(var(--gut) - var(--frame)) 26px;margin-bottom:var(--frame);position:relative;z-index:2;background:var(--fur);border-radius:var(--R)}
+.info b{display:block;font:700 10px Syncopate,sans-serif;letter-spacing:.16em;opacity:.6;margin-bottom:5px;text-transform:uppercase}
+
+/* ---------- clips ---------- */
+.clip{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:9/16;isolation:isolate}
+.clip video{width:100%;height:100%;object-fit:cover}
+/* play/pause + sound: one glass capsule, two halves (logic and icons from the Loozy case) */
+.vc{position:absolute;z-index:3;right:12px;top:12px;display:flex;border-radius:999px;overflow:hidden;
+  background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.34),inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px rgba(0,0,0,.3);
+  transition:transform .3s var(--ease)}
+.vc:hover{transform:translateY(-2px)}
+.vc button{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;color:#fff}
+.vc button + button{box-shadow:inset 1px 0 0 rgba(255,255,255,.3)}
+.vc button:active{background:rgba(255,255,255,.18)}
+.vc button.on{background:var(--pink);color:var(--night)}
+.vc button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:999px}
+.vc svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.clip figcaption{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:70px 20px 20px;color:#fff;
+  background:linear-gradient(180deg,transparent,rgba(13,11,18,.86))}
+.clip figcaption b{display:block;font:700 10px Syncopate,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:8px}
+.clip figcaption span{display:block;font:400 clamp(18px,1.5vw,24px)/1.15 var(--hand);padding-top:.5em;margin-bottom:-.3em}
+
+/* opening: one clip + the line */
+.open{padding:clamp(56px,8vw,130px) 0}
+.open .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,min(380px,calc((100svh - 150px) * 9 / 16)));gap:clamp(28px,6vw,110px);align-items:center}
+.open h2{font-size:clamp(44px,7vw,120px);line-height:.92}
+.open h2 span{display:block;font:400 .42em/1.1 var(--hand);letter-spacing:0;color:var(--pink);margin-bottom:.02em}
+.open p{margin-top:28px;max-width:30em;color:#cfc8d6}
+.neon{position:absolute;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.38}
+.open{position:relative;overflow:hidden}
+.open .neon.a{width:44vw;height:44vw;background:var(--pink);left:-18vw;top:-20vw}
+.open .neon.b{width:34vw;height:34vw;background:var(--mint);right:-12vw;bottom:-18vw;opacity:.22}
+.open .wrap{position:relative}
+
+/* ---------- who she is ---------- */
+.sec{padding:clamp(64px,9vw,150px) 0}
+.sec h2{font-size:clamp(36px,5vw,84px)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:clamp(32px,4vw,64px)}
+.card{border-radius:var(--R);padding:clamp(24px,2.6vw,42px);background:var(--fur)}
+.card h3{font:700 clamp(13px,1.05vw,16px) Syncopate,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-bottom:22px}
+.card .big{font:700 clamp(26px,2.5vw,42px)/1.04 Sora,sans-serif;letter-spacing:-.04em;margin-bottom:18px}
+.card p + p{margin-top:12px}
+/* all three cards share the one warm grey */
+.card ul{list-style:none;padding:0;display:grid;gap:13px}
+.card li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;line-height:1.35}
+.card li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--ink);transform:translateY(-3px)}
+
+.card.pink li::before{background:var(--ink)}
+.say{font:400 1.05em/1 var(--hand)}
+
+/* ---------- the sheet: front, back, details ---------- */
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);gap:var(--gap);margin-top:clamp(32px,4vw,64px);align-items:stretch}
+/* tiles: a soft lilac wash instead of a white box with an outline */
+.fig{position:relative;border-radius:var(--R);background:linear-gradient(165deg,#fbf8ff 0%,#f1e8fa 100%);overflow:hidden;display:grid;align-items:end}
+.fig img{width:100%;mix-blend-mode:multiply}
+.sheet>.fig img{transform-origin:50% 100%;transform:translate(-7%,-4.5%) scale(.9);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+.sheet>.fig+.fig img{transform:translate(7%,-4.5%) scale(.9)}
+.fig .tag{position:absolute;z-index:2;left:18px;top:18px;font:700 10px Syncopate,sans-serif;letter-spacing:.16em;text-transform:uppercase;
+  background:var(--ink);color:#fff;border-radius:999px;padding:8px 12px}
+.det{display:grid;gap:var(--gap);grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr}
+.det .fig.tall{grid-row:1/4}
+.det .fig{align-items:stretch;min-height:0}
+.det .fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.det .fig.tall img{object-fit:contain;mix-blend-mode:multiply}
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}
+.notes div{padding-top:6px;font-size:15px;line-height:1.4}
+.notes b{display:block;font:700 10px Syncopate,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+
+/* ---------- moments ---------- */
+.moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:clamp(32px,4vw,64px)}
+.moments .clip:nth-child(even){margin-top:clamp(0px,4vw,64px)}
+.sec.night .lead{color:#cfc8d6;max-width:34em;margin-top:22px}
+
+/* ---------- her lines ---------- */
+.lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.line{border-radius:var(--R);padding:clamp(26px,3.4vw,56px);min-height:clamp(180px,20vw,300px);display:grid;align-content:end;
+  font:400 clamp(28px,3.6vw,62px)/1.12 var(--hand);letter-spacing:0;background:var(--fur);padding-top:clamp(40px,4.6vw,76px);padding-bottom:clamp(10px,1.6vw,26px);min-height:0;align-content:center}
+.line.p{background:var(--pink)} .line.m{background:var(--mint)} .line.n{background:var(--night);color:#fff}
+.line small{display:block;font:700 10px Syncopate,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:auto;opacity:.7;padding-bottom:28px}
+
+/* ---------- coming soon ---------- */
+.end{position:relative;overflow:hidden;text-align:center;padding:clamp(80px,12vw,200px) var(--gut)}
+/* same face as the name on top, solid, both words alike */
+.end h2{padding-bottom:.2em;font:800 clamp(56px,13vw,230px)/.85 "M PLUS U",Sora,sans-serif;letter-spacing:-.04em;color:var(--pink);text-transform:lowercase;position:relative}
+.end h2 em{font-style:normal}
+.end p{position:relative;margin:28px auto 0;max-width:30em;color:#fff;font-size:clamp(22px,2.2vw,34px);line-height:1.3}
+.end .back{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:38px;color:var(--night);background:#fff;text-decoration:none;
+  font-weight:600;border-radius:999px;padding:15px 24px;transition:transform .3s var(--ease)}
+.end .back:hover{transform:translateY(-3px)}
+.end .back:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+.end .back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.end .neon.a{width:50vw;height:50vw;background:var(--pink);left:50%;top:100%;transform:translate(-50%,-40%);opacity:.4}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1100px){
+  .who{grid-template-columns:1fr 1fr} .who .card:first-child{grid-column:1/-1}
+  .sheet{grid-template-columns:1fr 1fr} .det{grid-column:1/-1;grid-template-rows:none;grid-template-columns:repeat(4,1fr)}
+  .det .fig{aspect-ratio:3/4} .det .fig.tall{grid-row:auto}
+  .notes{grid-template-columns:1fr 1fr}
+  .moments{grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;min-height:0;--u:1.4vw}
+  .soon{white-space:nowrap;font-size:9px;letter-spacing:.14em}
+  .hero-txt{padding-bottom:8px}
+  .hero-face{justify-self:center;width:min(100%,520px);margin-right:0}
+  .open .wrap{grid-template-columns:1fr}
+  .open .clip{max-width:420px;width:100%;justify-self:center}
+  .lines{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .who,.notes{grid-template-columns:1fr}
+  .moments{gap:10px} .moments .clip:nth-child(even){margin-top:28px}
+  .clip figcaption{padding:50px 12px 12px} .vc{right:8px;top:8px} .vc button{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none} .hero-face .hf,.soon i{animation:none} html{scroll-behavior:auto}
+}
+
+@media(max-width:560px){.det{grid-template-columns:1fr 1fr}}
+
+@media(max-width:1100px){.info{flex-wrap:wrap}}
+
+/* frames: every dark section is a rounded panel with air around it (corner and spacing as in the Loozy case) */
+.open.night,.sec.night,.end.night{margin:var(--frame);border-radius:var(--R);overflow:hidden}
+
+.hero .lede{margin-left:calc(var(--u) * 3.6)}
+@media(max-width:820px){.hero .lede{margin-left:calc(var(--u) * 3.6)}}
+
+/* dark panels: smoky mauve, chosen 2026-12-07 */
+.night{background:radial-gradient(120% 90% at 50% 0%,#4a3350 0%,#2a2130 55%,#1c1722 100%)}
+.neon{display:none}
+
+/* Who she is: the mint-to-lilac wash that used to be on "Molt" */
+@media(max-width:820px){.hero h1{margin-top:28px}}
+
+/* headings in her font, straight corners (no paw rounding) */
+.open h2,.sec h2{font-family:"M PLUS U",Sora,sans-serif;font-weight:800}
+.open h2 .apo{font-style:normal;display:inline-block;font-size:.66em;transform:translate(-.03em,-.3em);margin:0 -.05em 0 -.07em}
+.who .card{padding-top:clamp(32px,3.4vw,56px);padding-bottom:clamp(30px,3.2vw,52px)}
+.det .fig.tall img{transform:scale(1.3);transform-origin:22% 4%}
+.open h2 .q{font-style:normal;display:inline-block;font-size:.72em;opacity:.7;transform:translateY(-.2em)}
+.open h2 .q:first-child{margin:0 .04em 0 -.42em}
+.open h2 .q:last-child{margin-left:.04em}
+/* 2026-12-07: info row runs edge to edge, Status ends at the right */
+.info{justify-content:space-between}
+/* Rough day sits 40% closer to Don't ask, the eyebrow stays put */
+.open h2 span{position:relative;top:.2em}
+/* 2026-12-07: name and portrait are one block. --W is the name's width: it fills the row together with
+   the portrait (portrait = .85 of the name, overlapping its last letter), and shrinks when the window is
+   low so everything down to the last line of the lede is seen without scrolling. The portrait ends at
+   the frame, its bottom-right corner rounded like the bar under it - never cut by the window edge. */
+@media(min-width:821px){
+  .hero{--avail:calc(100vw - var(--gut) - var(--frame));--W:min(calc(var(--avail) / 1.685),calc((100svh - 380px) / .6))}
+  .hero h1 svg{width:var(--W)}
+  .hero-face{width:min(calc(var(--avail) - var(--W) * .835),100svh);margin-right:0;justify-self:end}
+}
+/* top bar: logo + name on the left, a bigger back arrow alone at the right, no ring around it */
+
+.site-bar svg{width:22px;height:22px}
+/* the portrait covers the end of her name a little: it starts at .69 of the name's width */
+@media(min-width:821px){
+  .hero{grid-template-columns:auto minmax(0,1fr)}
+  .hero-face{width:min(calc(var(--avail) - var(--W) * .69),100svh);justify-self:start;margin-left:calc(var(--W) * -.31)}
+}
+/* 2026-12-07 (16" pass): the name 10% bigger, name + lede nudged toward her, portrait bigger and
+   further over the name, so the last letters hide a little behind her and more when she grows on hover */
+@media(min-width:821px){
+  .hero{--W:min(calc(var(--avail) / 1.53),calc((100svh - 340px) / .6))}
+  .hero h1{margin-top:50px}
+  .hero .lede{margin-top:clamp(24px,4svh,90px)}
+  .hero h1,.hero .lede{transform:translateX(calc(var(--W) * .09))}
+  .hero-face{width:min(calc(var(--avail) - var(--W) * .6),130svh);margin-left:0;justify-self:end}
+}
+/* portrait: chest in view on a 16" screen; on hover she grows up and her ears may leave the frame */
+@media(min-width:821px){
+  .hero-face{width:min(calc(var(--avail) - var(--W) * .6),calc(100svh - 70px))}
+}
+.site-bar .sb-back{display:none}
+/* when the window is low the portrait is capped by height; the space that frees up is split in two,
+   so name and portrait move toward each other instead of leaving a hole between them (wide windows: L = 0) */
+@media(min-width:821px){
+  .hero{--F:min(calc(var(--avail) - var(--W) * .6),calc(100svh - 22px));
+        --L:max(0px,calc(var(--avail) - var(--W) * .83 - var(--F) * .88))}
+  .hero-face{width:var(--F);margin-right:calc(var(--L) / 2)}
+  .hero h1,.hero .lede{transform:translateX(calc(var(--W) * .09 + var(--L) / 2))}
+}
+/* portrait raised: the tips of her ears sit just under the Larisa Maly logo; the bar under her comes up with her */
+@media(min-width:821px){
+  .hero{min-height:0}
+  .hero-txt{padding-bottom:20px}
+  .hero-face{align-self:start;margin-top:calc(16px - 52px - clamp(12px,2vw,28px))}
+}
+/* portrait 10% bigger again: it grows to the left and down, the bottom slides under the info bar; hover grows more */
+@media(min-width:821px){
+  .hero-face{width:calc(var(--F) * 1.1);margin-bottom:calc(var(--F) * -.1)}
+  .hero-face:hover{transform:scale(1.1)}
+}
+@media(min-width:821px){
+  .hero h1,.hero .lede{transform:translateX(calc(var(--W) * .09 + var(--L) / 2 - var(--F) * .08 - 50px))}
+}
+/* portrait 40px higher; the bottom margin gives the 40px back so the bar under her stays where it was */
+@media(min-width:821px){
+  .hero-face{margin-top:calc(16px - 92px - clamp(12px,2vw,28px));margin-bottom:calc(var(--F) * -.1 + 40px)}
+}
+/* AI character pill: starts right over the top of the l, moves with the name; the dot sits in the middle */
+@media(min-width:821px){
+  .hero .soon{transform:translateX(calc(var(--W) * .09 + var(--L) / 2 - var(--F) * .08 - 50px))}
+}
+.soon i{transform:translateY(-1.5px)}
+/* Scene one higher, Rough day lower */
+.open .k{position:relative;top:-30px}
+.open h2 span{top:calc(.2em + 10px)}
+/* end: the name as a small logo above "coming soon." - pink lavia, light Molt on the dark panel */
+.end-logo{display:block;width:clamp(150px,13vw,210px);height:auto;margin:0 auto;overflow:visible;color:var(--pink)}
+.end-logo .w-molt{fill:#f4eef7}
+.sec.night .lead{max-width:none}
+.hero .lede .hand{font:400 1.12em/1 var(--hand);letter-spacing:0;color:inherit}
+.hero .lede .hand{-webkit-text-stroke:.045em currentColor;paint-order:stroke fill}
+/* name and portrait both 7% smaller; tops stay where they were, the room is given back at the bottom */
+@media(min-width:821px){
+  .hero h1 svg{width:calc(var(--W) * .93)}
+  .hero-face{width:calc(var(--F) * 1.1 * .93);margin-bottom:calc(var(--F) * -.1 + 40px + var(--F) * 1.1 * .07)}
+}
+/* portrait back to its size; the smaller name moves toward her so her hair covers the edge of the a and part of the t again */
+@media(min-width:821px){
+  .hero-face{width:calc(var(--F) * 1.1);margin-bottom:calc(var(--F) * -.1 + 40px)}
+  .hero h1,.hero .lede,.hero .soon{transform:translateX(calc(var(--W) * .09 + var(--L) / 2 - var(--F) * .08 - 50px + var(--W) * .065))}
+}
+
+/* coming soon: text on the left, the stealing clip on the right (placeholder until the film is ready) */
+.end-grid{position:relative;display:grid;gap:clamp(36px,5vw,90px);align-items:center;max-width:1500px;margin:0 auto}
+.end-clip{aspect-ratio:16/9;width:100%;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+@media(min-width:821px){
+  .end{text-align:left;padding-top:clamp(60px,7vw,120px);padding-bottom:clamp(60px,7vw,120px)}
+  .end-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .end-logo{margin:0}
+  .end h2{font-size:clamp(56px,8vw,150px)}
+  .end p{margin-left:0}
+}
+
+/* coming soon: one picture - the clip fills the whole block, the text sits on its clean left side */
+@media(min-width:821px){
+  .end{padding:0;aspect-ratio:16/9}
+  .end .neon.a{display:none}
+  .end-grid{position:absolute;inset:0;display:block;max-width:none;margin:0}
+  .end-clip{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+  .end-txt{position:absolute;z-index:3;left:6%;top:50%;transform:translateY(-50%);max-width:36%}
+  .end-logo{width:clamp(100px,8vw,150px)}
+  .end h2{font-size:clamp(44px,5.6vw,104px);margin-top:10px!important}
+  .end p{font-size:clamp(16px,1.35vw,23px);margin-top:18px}
+  .end .back{margin-top:26px}
+}
+/* the block fits one screen: no taller than the window, the clip crops a little top and bottom when it must */
+@media(min-width:821px){
+  .end{aspect-ratio:auto;height:min(calc((100vw - 36px) * 9 / 16),calc(100svh - 36px))}
+}
+
+/* next cases at the very end - the same block as in the Loozy case, shown in a frame */
+.lv-more{background:#f6f4fb}
+.lv-next{display:block;width:100%;height:900px;border:0}
