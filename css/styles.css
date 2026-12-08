@@ -2674,3 +2674,5 @@ html.cur-off .cursor{opacity:0!important}
 .contact-ball span{translate:0 .2em}
 /* 12-08 20:50 Lora: lower once more, by the same amount */
 .contact-ball span{translate:0 .4em}
+/* 12-08 21:20 Lora: "Let's talk" in white */
+.contact-ball span,.contact-ball em{color:#fff}
