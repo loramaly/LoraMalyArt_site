@@ -248,3 +248,5 @@ html[dir=rtl] .rc q::before{-webkit-mask-position:right center;mask-position:rig
 .a-letter img{border-radius:5px!important}
 .fzoom img{border-radius:10px}
 .chip.fb svg{fill:#1877F2}
+/* roles: title line, company line below, a touch bolder (Lora 12-08) */
+.who span{font-weight:600!important;color:var(--ink)!important;opacity:.78}

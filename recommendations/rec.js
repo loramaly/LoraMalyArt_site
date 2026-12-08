@@ -12,7 +12,7 @@
       fromHe: 'Translated from the Hebrew letter.', showHe: 'Show the original Hebrew', showEn: 'Show the English translation',
       orig: 'Original, from my old studio site.', theLetter: 'The original letter', zoom: 'Click to enlarge', unzoom: 'Click to make smaller',
       shotAlt: 'LinkedIn screenshot of the recommendation by', shotCap: 'As it appears on LinkedIn', pileLabel: 'The original letters, click to read',
-      letterOf: function (r) { return r.name.en + ' · ' + r.role.en; }
+      letterOf: function (r) { return r.name.en + ' · ' + r.role.en.replace(/\n/g, ', '); }
     },
     he: {
       eyebrow: '', h1a: 'המלצות', h1b: 'ומכתבי תודה',
@@ -24,7 +24,7 @@
       fromHe: '', showHe: '', showEn: '',
       orig: 'תורגם מאנגלית.', theLetter: 'המכתב המקורי', zoom: 'לחיצה להגדלה', unzoom: 'לחיצה להקטנה',
       shotAlt: 'צילום מסך מלינקדאין של ההמלצה של', shotCap: 'כפי שזה מופיע בלינקדאין', pileLabel: 'המכתבים המקוריים',
-      letterOf: function (r) { return r.name.he + ' · ' + r.role.he; }
+      letterOf: function (r) { return r.name.he + ' · ' + r.role.he.replace(/\n/g, ', '); }
     }
   };
   var IC = {
@@ -41,7 +41,7 @@
   var LETTERS = R.filter(function (r) { return r.letter; });
 
   function logo(r) {
-    if (r.logo) return '<span class="rc-logo" role="img" aria-label="' + esc(r.role.en.split(' · ').pop()) + '" style="--lg:url(../assets/img/' + r.logo.f + ');--h:' + r.logo.h + 'px;--r:' + r.logo.r + '"></span>';
+    if (r.logo) return '<span class="rc-logo" role="img" aria-label="' + esc(r.role.en.split('\n').pop()) + '" style="--lg:url(../assets/img/' + r.logo.f + ');--h:' + r.logo.h + 'px;--r:' + r.logo.r + '"></span>';
     if (r.word) return '<span class="rc-word" aria-hidden="true">' + esc(r.word) + '</span>';
     return '<span class="rc-mono" aria-hidden="true">' + esc(r.mono || '') + '</span>';
   }

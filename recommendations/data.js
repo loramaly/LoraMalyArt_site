@@ -5,7 +5,7 @@
 window.RECS = [
 {
   id: 'ronen', src: 'linkedin', shot: 'ronen', name: { en: 'Ronen Chen', he: 'רונן חן' },
-  role: { en: 'CEO · ElephantStock', he: 'מנכ"ל · ElephantStock' },
+  role: { en: 'CEO\nElephantStock', he: 'מנכ"ל\nElephantStock' },
   logo: { f: 'elephantstock.svg', r: 227 / 40, h: 24 }, tone: 'mint', date: { en: 'managed Larisa directly', he: 'ניהל את לריסה ישירות' },
   linkedin: 'https://www.linkedin.com/in/darbiz/details/recommendations/',
   q: {
@@ -25,7 +25,7 @@ window.RECS = [
 },
 {
   id: 'niloosoft', src: 'letter', letter: 'niloosoft', name: { en: 'Nimrod Ronen', he: 'נימרוד רונן' },
-  role: { en: 'CEO · Niloosoft', he: 'מנכ"ל · נילוסופט' },
+  role: { en: 'CEO\nNiloosoft', he: 'מנכ"ל\nנילוסופט' },
   logo: { f: 'niloosoft2.webp', r: 94 / 44, h: 40 }, tone: 'white',
   q: {
     he: ["זכרנו לטובה את השירות והתוצרים המקצועיים שלריסה נתנה לנו, שלא השתוו לתוצרים שקיבלנו במהלך השנים ממעצבים אחרים בשוק, ולכן פנינו אליה.",
@@ -51,7 +51,7 @@ window.RECS = [
 },
 {
   id: 'stas', src: 'linkedin', shot: 'stas', name: { en: 'Stas Birman', he: 'סטס בירמן' },
-  role: { en: 'IT Integration Development Team Leader · Partner', he: 'ראש צוות פיתוח אינטגרציה IT · פרטנר' },
+  role: { en: 'IT Integration Development Team Leader\nPartner', he: 'ראש צוות פיתוח אינטגרציה IT\nפרטנר' },
   logo: { f: 'partner-2.png', r: 127 / 31, h: 22 }, tone: 'white', date: { en: 'worked with Larisa on different teams', he: 'עבד עם לריסה בצוותים שונים' },
   linkedin: 'https://www.linkedin.com/in/darbiz/details/recommendations/',
   q: {
@@ -66,7 +66,7 @@ window.RECS = [
 },
 {
   id: 'michael', src: 'linkedin', shot: 'michael', name: { en: 'Michael Chachashvili', he: 'מיכאל צ\'צ\'שווילי' },
-  role: { en: 'Founder, Shopping Ads Solutions\nCustomer acquisition specialist', he: 'מייסד Shopping Ads Solutions\nמומחה לגיוס לקוחות' },
+  role: { en: 'Founder\nCustomer acquisition specialist\nShopping Ads Solutions', he: 'מייסד\nמומחה לגיוס לקוחות\nShopping Ads Solutions' },
   logo: { f: 'sas.svg', r: 377 / 76, h: 32 }, tone: 'lilac', date: { en: 'managed Larisa directly', he: 'ניהל את לריסה ישירות' },
   linkedin: 'https://www.linkedin.com/in/darbiz/details/recommendations/',
   q: {
@@ -84,7 +84,7 @@ window.RECS = [
 },
 {
   id: 'shamir', src: 'note', via: 'fb', avatar: 'facebook/hanan.webp', name: { en: 'Dr. Hanan Tomer', he: 'ד"ר חנן תומר' },
-  role: { en: 'Head of Marketing Communications · Assaf Harofeh Medical Center', he: 'ראש תקשורת שיווקית · המרכז הרפואי אסף הרופא' },
+  role: { en: 'Head of Marketing Communications\nAssaf Harofeh Medical Center', he: 'ראש תקשורת שיווקית\nהמרכז הרפואי אסף הרופא' },
   logo: { f: 'shamir.webp', r: 213 / 67, h: 30 }, tone: 'mint',
   q: {
     en: ["The meeting with Larisa and her team was professional, during which we received comments and ideas for designing our Facebook page.",
@@ -98,7 +98,7 @@ window.RECS = [
 },
 {
   id: 'yamit', src: 'letter', letter: 'yamit', name: { en: 'Robbie Kisos', he: 'רובי קיסוס' },
-  role: { en: 'Marketing Director · Yamit 2000 water park', he: 'מנהל השיווק · ימית ספארק המים' },
+  role: { en: 'Marketing Director\nYamit 2000 water park', he: 'מנהל השיווק\nימית ספארק המים' },
   logo: { f: 'yamit.webp', r: 110 / 25, h: 22 }, tone: 'mint',
   q: {
     he: ["אנו עובדים עמך מעל 3 שנים, ולשמחתנו נוכחנו להכירך כאשת מקצוע ברמה הגבוהה ביותר, מוכשרת, אחראית, יוזמת ויצירתית.",
@@ -117,7 +117,7 @@ window.RECS = [
 },
 {
   id: 'kgi', src: 'letter', letter: 'kgi', fb: 'kgi', name: { en: 'Miri Menachem', he: 'מירי מנחם' },
-  role: { en: 'Head of Business Development · KGI Law Offices', he: 'מנהלת פיתוח עסקי · כץ, גבע, איצקוביץ, משרד עורכי דין' },
+  role: { en: 'Head of Business Development\nKGI Law Offices', he: 'מנהלת פיתוח עסקי\nכץ, גבע, איצקוביץ, משרד עורכי דין' },
   logo: { f: 'kgi3.webp', r: 64 / 41, h: 42 }, tone: 'warm',
   q: {
     en: ["Larisa has developed 2 websites for our office, including site maintenance for more than a decade.",
@@ -145,7 +145,7 @@ window.RECS = [
 },
 {
   id: 'okinawa', src: 'letter', letter: 'okinawa', name: { en: 'Erez Weiser', he: 'ארז וייסר' },
-  role: { en: 'CEO & Owner · Okinawa sushi & sake diner', he: 'מנכ"ל ובעלים · אוקינאווה' },
+  role: { en: 'CEO & Owner\nOkinawa sushi & sake diner', he: 'מנכ"ל ובעלים\nאוקינאווה' },
   logo: { f: 'okinawa-logo.webp', r: 279 / 300, h: 64 }, tone: 'white',
   q: {
     he: ["במהלך פגישתנו עם לריסה, גילינו זווית ראייה שונה ביחס לויזואליות של המותג, והבנו שכדאי להכניס בו מעט שינויים כדי לייעלו.",
@@ -170,7 +170,7 @@ window.RECS = [
 },
 {
   id: 'dancestyle', src: 'letter', letter: 'dancestyle', name: { en: 'Ben Roden', he: 'בן רודן' },
-  role: { en: 'CEO & Owner · Dance Style', he: 'מנכ"ל ובעלים · דאנס סטייל' },
+  role: { en: 'CEO & Owner\nDance Style', he: 'מנכ"ל ובעלים\nדאנס סטייל' },
   logo: { f: 'dancestyle.webp', r: 165 / 132, h: 56 }, tone: 'lilac',
   q: {
     he: ["היינו מאוד מופתעים כאשר לריסה וצוות Design Area הגישו לנו את הקטלוג שעיצבו.",
@@ -193,7 +193,7 @@ window.RECS = [
 },
 {
   id: 'asa', src: 'letter', letter: 'asa', name: { en: 'Valery Matzki', he: 'ולרי מטצקי' },
-  role: { en: 'National Marketing Manager · A.S.A Brorman', he: 'מנהל שיווק ארצי · א.ס.א ברורמן' },
+  role: { en: 'National Marketing Manager\nA.S.A Brorman', he: 'מנהל שיווק ארצי\nא.ס.א ברורמן' },
   word: 'A.S.A', tone: 'warm', stat: { en: '+30% sales', he: '‎+30% במכירות' },
   q: {
     he: ["בפנייתנו ל Design Area הצבנו בפניהם אתגר - לעזור לנו להעלות את המכירות בצורה משמעותית.",
@@ -214,7 +214,7 @@ window.RECS = [
 },
 {
   id: 'cyberspace', src: 'letter', letter: 'cyberspace', name: { en: 'Kobi Mizrahi', he: 'קובי מזרחי' },
-  role: { en: 'CTO · Cyberspace Gaming', he: 'CTO · סייברספייס גיימינג' },
+  role: { en: 'CTO\nCyberspace Gaming', he: 'CTO\nסייברספייס גיימינג' },
   logo: { f: 'cyberspace.webp', r: 168 / 72, h: 42 }, tone: 'white',
   q: {
     he: ["ההכרות הראשונה שלנו עם Design Area החלה עם פרוייקט עיצוב דף אוהדים למשחק \"צוללות על פרסים\" שפיתחנו בפייסבוק.",
@@ -235,7 +235,7 @@ window.RECS = [
 },
 {
   id: 'ditta', src: 'letter', letter: 'ditta', name: { en: 'Zion Perjon', he: 'ציון פרג\'ון' },
-  role: { en: 'CEO & Owner · Ditta restaurant, Tel Aviv', he: 'מנכ"ל ובעלים · דיטה' },
+  role: { en: 'CEO & Owner\nDitta restaurant, Tel Aviv', he: 'מנכ"ל ובעלים\nדיטה' },
   logo: { f: 'rec-ditta.webp', r: 112 / 60, h: 56 }, tone: 'warm',
   q: {
     he: ["במהלך כל התקופה ניתנו לנו פתרונות מהירים המתבססים על הקו העיצובי ושומרים על אופי המותג, וקיבלנו מענה זריז ותוצאות מעולות לכל בקשה שהעברנו.",
@@ -261,7 +261,7 @@ window.RECS = [
 },
 {
   id: 'changevip', src: 'letter', letter: 'changevip', name: { en: 'Orit Petel', he: 'אורית פטל' },
-  role: { en: 'Operations Manager · Change VIP Members Club', he: 'מנהלת תפעול · CHANGE VIP' },
+  role: { en: 'Operations Manager\nChange VIP Members Club', he: 'מנהלת תפעול\nCHANGE VIP' },
   logo: { f: 'rec-changevip.webp', r: 158 / 57, h: 40 }, tone: 'warm',
   q: {
     he: ["לריסה, המקצועיות שלך, האדרנלין שלך, התגובה המהירה והיצירתית עושים את ההבדל!!!",
@@ -289,7 +289,7 @@ window.RECS = [
 },
 {
   id: 'salsa', src: 'letter', letter: 'salsa', name: { en: 'Nurit Pasternak', he: 'נורית פסטרנק' },
-  role: { en: 'Director of Public Relations · Israeli Salsa Congress', he: 'מנהלת יח"צ · קונגרס הסלסה הישראלי' },
+  role: { en: 'Director of Public Relations\nIsraeli Salsa Congress', he: 'מנהלת יח"צ\nקונגרס הסלסה הישראלי' },
   logo: { f: 'israeli-salsa-congress-logo.webp', r: 175 / 88, h: 46 }, tone: 'lilac',
   q: {
     he: ["ברצוני להודות לך בשם כל צוות ההפקה וניהול קונגרס הסלסה הישראלי על העבודה המדהימה שביצעת עבור ארועי הקונגרס.",
