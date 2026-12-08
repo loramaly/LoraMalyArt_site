@@ -179,3 +179,33 @@ html[lang=he] .h .serif{font:inherit;margin:0}
 .facts b{font:700 clamp(34px,3.2vw,50px)/.9 'Syncopate',sans-serif;color:var(--ink);letter-spacing:-.02em}
 .facts li:first-child b{color:var(--aqua-d)}
 html[lang=he] .facts li{font-size:15px;letter-spacing:0}
+/* 12-08 Lora round 3 */
+/* top bar: switch centred in the bar, 40px in from the edge, above the panel's corner */
+.lm-bar{padding:10px calc(var(--g) + 40px) 10px 0}
+html[dir=rtl] .lm-bar{padding:10px 0 10px calc(var(--g) + 40px)}
+.lang,.lang{margin:0}
+html[dir=rtl] .lmB .ar{transform:scaleX(-1)}
+html[dir=rtl] .lmB:hover .ar{transform:scaleX(-1) translateX(-5px)}
+/* facts: green numbers, bold labels under them */
+.facts b{color:var(--aqua-d)!important}
+.facts li{font:700 14px/1.2 var(--f);letter-spacing:.02em;color:var(--ink)}
+html[lang=he] .facts li{font-size:16px;font-weight:700}
+/* one link per card */
+.a-letter span{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:3px;color:var(--ink);font-weight:500;transition:background-size .35s}
+.a-letter:hover span{background-size:0 1px}
+html[dir=rtl] .a-letter span{background-position:100% 100%}
+.a-letter{cursor:pointer}
+.a-letter.li img{width:54px;height:38px;object-fit:cover;object-position:left top;transform:rotate(-3deg)}
+/* one pop-up: picture first, text under it; the picture grows inside the same pop-up */
+.full{transition:width .4s cubic-bezier(.22,1,.36,1)}
+.full.zoomed{width:min(1180px,calc(100vw - 2*var(--g)))}
+.fmedia{margin:clamp(20px,2.4vw,30px) 0 0;padding:clamp(14px,1.6vw,22px);border-radius:20px;background:var(--panel);text-align:center}
+.fzoom{display:block;margin:0 auto;padding:0;border:0;background:none;cursor:zoom-in;transition:width .4s cubic-bezier(.22,1,.36,1)}
+.fmedia.tall .fzoom{width:min(380px,100%)}
+.fmedia.wide .fzoom{width:100%}
+.full.zoomed .fzoom{width:100%;cursor:zoom-out}
+.fzoom img{display:block;width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 14px 30px -16px rgba(36,26,21,.4)}
+.fmedia figcaption{margin-top:12px;font:400 12px/1.4 var(--f);color:var(--mut)}
+.fmedia figcaption a{color:var(--ink2)}
+html[dir=rtl] .fmedia.wide img{direction:ltr}
+.full .ftext{margin-top:clamp(22px,2.6vw,32px)}
