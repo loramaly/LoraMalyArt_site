@@ -1,0 +1,82 @@
+/* Added for the portfolio site (not part of the case export): the strip back to the site
+   and the playable phone. The case keeps its own look and opens outside the site frame. */
+.site-bar{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  height:72px;padding:0 clamp(14px,3vw,28px);background:#fff;color:#0d0b12;font:600 15px/1 Sora,system-ui,sans-serif}  /* plain white strip, black text, no border */
+.site-bar a{color:#0d0b12;text-decoration:none;display:inline-flex;align-items:center;gap:10px;padding:8px 2px;
+  transition:transform .3s cubic-bezier(.22,.8,.36,1)}
+.site-bar a:hover{transform:translateY(-1px)}  /* hover lifts, the label never changes colour */
+.site-bar a:focus{outline:none}
+.site-bar a:focus-visible{outline:none;text-decoration:none}  /* no frame and no underline - she does not want either */
+.site-bar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.site-bar img{width:22px;height:22px}
+.site-bar .sb-demo{font-weight:500;opacity:.85}
+.site-bar .sb-demo i{width:8px;height:8px;border-radius:50%;background:#3fe0cf;box-shadow:0 0 0 4px rgba(63,224,207,.25)}
+
+/* the playable phone - the real app at 390 x 845, scaled to --w (unitless px) */
+.play{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,72px);align-items:center}
+.play .k{margin-bottom:20px;font-size:13px;opacity:.75}
+.play h2{font-size:clamp(40px,6.4vw,104px);line-height:.98;margin:0}  /* as big as the other section titles */
+.play p{max-width:520px;margin-top:clamp(20px,2vw,30px);font-size:clamp(17px,1.35vw,21px);line-height:1.55}
+.lzp{--w:360;position:relative;width:calc(var(--w) * 1px);aspect-ratio:390/845;border-radius:44px;overflow:hidden;background:#f6f4fb;
+  box-shadow:0 40px 80px -20px rgba(8,55,62,.45)}  /* no bezel: only the screen and its big corners */
+.lzp iframe{display:block;width:390px;height:845px;border:0;zoom:calc(var(--w) / 390)}  /* zoom, not transform: the app stays sharp */
+/* Start over: a clear white pill with a restart icon, set a little lower under the phone */
+.lzp-reset{margin-top:28px;display:flex;align-items:center;gap:10px;margin-inline:auto;font:600 16px/1 Sora,system-ui,sans-serif;color:#0d0b12;
+  background:#fff;border:0;border-radius:999px;padding:15px 26px;cursor:pointer;box-shadow:0 10px 24px rgba(8,55,62,.18);
+  transition:transform .3s cubic-bezier(.22,.8,.36,1),box-shadow .3s cubic-bezier(.22,.8,.36,1)}
+.lzp-reset svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lzp-reset:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(8,55,62,.24)}  /* hover lifts, the label never changes colour */
+.lzp-reset:focus-visible{outline:2px solid #0d0b12;outline-offset:3px}
+@media(max-width:900px){.play{grid-template-columns:1fr;justify-items:center;text-align:left}.lzp{--w:320}}
+@media(max-width:380px){.lzp{--w:280}}
+
+/* "Try the live app" under the hero title - scrolls to the playable phone (#try) */
+.try-btn{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(24px,2.8vw,40px);padding:clamp(16px,1.3vw,20px) clamp(24px,2vw,32px);border-radius:999px;
+  background:#0d0b12;color:#fff;text-decoration:none;font:600 clamp(16px,1.25vw,20px)/1 Sora,system-ui,sans-serif;
+  box-shadow:0 10px 24px rgba(8,55,62,.28);transition:transform .3s cubic-bezier(.22,.8,.36,1),box-shadow .3s cubic-bezier(.22,.8,.36,1)}
+.try-btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(8,55,62,.34)}  /* hover lifts, the label never changes colour */
+.try-btn:focus-visible{outline:2px solid #0d0b12;outline-offset:3px}
+.try-btn i{width:8px;height:8px;border-radius:50%;background:#3fe0cf;box-shadow:0 0 0 4px rgba(63,224,207,.25)}
+.try-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html{scroll-behavior:smooth}
+#try{scroll-margin-top:72px}  /* lands under the sticky strip */
+/* green above the phone and under Start over */
+.chap+#try,#try{padding-block:calc((max(0px,(100% - 2*var(--cg) - var(--max))/2) + var(--gut))*.3)}  /* only 30% of the side space, top and bottom */
+/* the photo row after the demo: the same gap above it as between the tiles and below it */
+#try~.sec:has(.ppl.edge){padding-top:0}  /* a script sits between them, so not #try+.sec */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* end of the case: two panels - the logo with the live app button, then the next cases
+   (the site's own cards in the light theme, in a frame of their own) */
+.lz-end{background:#f6f4fb}
+.lz-end-try{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(64px,8vw,120px) 24px}
+.lz-end .wm{font-size:clamp(40px,5vw,80px);color:#0d0b12}
+.lz-end .lgo .lz{--lzw:clamp(60px,6.4vw,100px)}
+.lz-more{background:#f6f4fb}
+.lz-next{display:block;width:100%;height:900px;border:0}
+
+/* the very end: a plain white strip under the closed next-cases panel - "Larisa Maly" back to the portfolio, like the top strip */
+.lz-back{display:flex;justify-content:center;background:#fff;padding:clamp(28px,3vw,44px) 24px clamp(40px,4vw,64px)}
+.lz-back a{display:inline-flex;align-items:center;gap:10px;padding:8px 2px;color:#0d0b12;text-decoration:none;
+  font:600 15px/1 Sora,system-ui,sans-serif;transition:transform .3s cubic-bezier(.22,.8,.36,1)}
+.lz-back a:hover{transform:translateY(-1px)}  /* hover lifts, the label never changes colour */
+.lz-back a:focus{outline:none}
+.lz-back a:focus-visible{outline:2px solid #0d0b12;outline-offset:3px;border-radius:4px}
+.lz-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lz-back img{width:22px;height:22px}
+
+/* big screens (past ~21 inch): the content stays together in the middle at the 1920 layout, only the green stretches */
+@media(min-width:1921px){
+  .hero{padding-inline:calc((100vw - 1920px) / 2 + 72px)}
+  .mvg{padding-inline:calc((100vw - 1920px) / 2 + 84px)}
+  .fh{padding-left:calc((100vw - 1920px) / 2 + 72px);padding-right:calc((100vw - 1920px) / 2)}
+  .site-bar{padding-inline:calc((100vw - 1920px) / 2 + 28px)}
+}
+
+/* Try Loozy steps: the same list as "How loozy works" (round gradient icons, dashed joins), in dark ink on the green */
+.play .hw-ink{margin-top:clamp(24px,2.4vw,36px)}
+.hw-ink li+li::before{border-left:0;width:2px;background:repeating-linear-gradient(to bottom,#fff 0 4px,transparent 4px 8px)}  /* white, slightly finer dashes */
+.hw-ink li i,.hw-ink li+li i{background:linear-gradient(160deg,#8676f2,#5b49d6);box-shadow:0 10px 26px -10px rgba(134,118,242,.7)}  /* all lilac */
+.hw-ink li:first-child svg{width:30px;height:30px}  /* the hand reads small at 24 */
+.hw-ink b{color:#0d0b12;font-size:clamp(16px,1.1vw,18px)}  /* the steps in small text, the title stays big */
+.hw-ink span{color:rgba(13,11,18,.62);font-size:clamp(13px,.9vw,15px)}
