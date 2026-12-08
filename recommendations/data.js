@@ -23,28 +23,6 @@ window.RECS = [
          "לריסה היא חבילה שלמה: היא מצטיינת בהכול, מ-UX ומיתוג ועד קריאייטיב דיירקשן ברמה הגבוהה ביותר. מה שתמיד הרשים אותי יותר מכול הוא הקצב שלה: היא מהירה במיוחד, ואיכשהו תמיד מספקת עבודה ברמה הכי גבוהה, גם בדדליינים מטורפים. כל צוות יהיה בר מזל שהיא תהיה בו. הייתי קופץ על ההזדמנות לעבוד איתה שוב!"]
   }
 },
-
-{
-  id: 'asa', src: 'letter', letter: 'asa', name: { en: 'Valery Matzki', he: 'ולרי מטצקי' },
-  role: { en: 'National Marketing Manager · A.S.A Brorman', he: 'מנהל שיווק ארצי · א.ס.א ברורמן' },
-  word: 'A.S.A', tone: 'warm', stat: { en: '+30% sales', he: '‎+30% במכירות' },
-  q: {
-    he: ["בפנייתנו ל Design Area הצבנו בפניהם אתגר - לעזור לנו להעלות את המכירות בצורה משמעותית.",
-         "חשוב לציין שכל המיתוג נעשה במסגרת התקציב המוגבל שעמד לרשותנו.",
-         "לשביעות רצוננו, קיבלנו תוצר מקצועי, מרהיב ומושך את העין, והכי חשוב - מוכר - העלנו את המכירות ב-30% בזכות המיתוג החדש."],
-    en: ["When we came to Design Area, we set them a challenge: help us raise our sales significantly.",
-         "It is worth noting that the entire branding was done within the limited budget we had.",
-         "To our satisfaction, we received a professional, stunning, eye-catching product and, most important, one that sells: we raised sales by 30% thanks to the new branding."]
-  },
-  full: {
-    he: ["בפנייתנו ל Design Area הצבנו בפניהם אתגר - לעזור לנו להעלות את המכירות בצורה משמעותית. התחלנו עם מיתוג מחדש של מדבקת אריזות פירות יער קפואים. המדבקות עוצבו כך שישרתו 2 מטרות: עלייה במכירות מבחינת הנראות שלהן, ומניעת החזרת מוצרים פתוחים ופגומים בעזרת עיצוב חכם של המדבקות שמנע את פתיחת האריזות והריסתן. חשוב לציין שכל המיתוג נעשה במסגרת התקציב המוגבל שעמד לרשותנו.",
-         "לשביעות רצוננו, קיבלנו תוצר מקצועי, מרהיב ומושך את העין, והכי חשוב - מוכר - העלנו את המכירות ב-30% בזכות המיתוג החדש.",
-         "אנו ממליצים בחום לכל בעל עסק חדש או מתפתח, לעבוד עם Design Area ולהנות מתוצרים איכותיים, מליווי חם ומקצועי ומעסק מצליח."],
-    en: ["When we came to Design Area, we set them a challenge: help us raise our sales significantly. We started with a rebrand of the label on our frozen berries packaging. The labels were designed to serve 2 goals: more sales through the way they look, and fewer returns of opened and damaged products, thanks to a smart label design that kept the packages from being opened and torn. It is worth noting that the entire branding was done within the limited budget we had.",
-         "To our satisfaction, we received a professional, stunning, eye-catching product and, most important, one that sells: we raised sales by 30% thanks to the new branding.",
-         "We warmly recommend to every new or growing business owner to work with Design Area and enjoy quality work, warm and professional guidance, and a successful business."]
-  }
-},
 {
   id: 'michael', src: 'linkedin', shot: 'michael', name: { en: 'Michael Chachashvili', he: 'מיכאל צ\'צ\'שווילי' },
   role: { en: 'Founder · Shopping Ads Solutions & Customer acquisition specialist', he: 'מייסד · Shopping Ads Solutions ומומחה לגיוס לקוחות' },
@@ -63,7 +41,6 @@ window.RECS = [
          "לריסה יצרה את הבראנד בוק שלנו, והניחה לחברה בסיס ויזואלי ברור ואחיד. היא גם עזרה לנו לפתח אסטרטגיות קריאייטיב לחומרי פרסום של כמה מותגים, והתאימה בתשומת לב כל גישה לזהות של המותג, לקהל שלו ול…"]
   }
 },
-
 {
   id: 'niloosoft', src: 'letter', letter: 'niloosoft', name: { en: 'Nimrod Ronen', he: 'נימרוד רונן' },
   role: { en: 'CEO · Niloosoft', he: 'מנכ"ל · נילוסופט' },
@@ -105,7 +82,6 @@ window.RECS = [
   },
   full: null
 },
-
 {
   id: 'dancestyle', src: 'letter', letter: 'dancestyle', name: { en: 'Ben Roden', he: 'בן רודן' },
   role: { en: 'CEO & Owner · Dance Style', he: 'מנכ"ל ובעלים · דאנס סטייל' },
@@ -128,6 +104,20 @@ window.RECS = [
          "Design Area has been with us on a regular basis for the last 4 years, during which we rebranded Dance Inn and turned it into a boutique for dancers, Dance Style. They advise us on every marketing and branding move, deliver on time and look after our progress every day. They don't let go of our hand for a moment!",
          "We wish for many more years of working together, and warmly recommend them to business owners."]
   }
+},
+{
+  id: 'shamir', src: 'note', name: { en: 'Hanan Tomer', he: 'חנן תומר' },
+  role: { en: 'Head of Marketing Communications · Assaf Harofeh Medical Center', he: 'ראש תקשורת שיווקית · המרכז הרפואי אסף הרופא' },
+  logo: { f: 'shamir.webp', r: 213 / 67, h: 30 }, tone: 'mint',
+  q: {
+    en: ["The meeting with Larisa and her team was professional, during which we received comments and ideas for designing our Facebook page.",
+         "The work itself was done to our satisfaction and within a relatively short period of time.",
+         "Our comments and corrections have also been answered quickly."],
+    he: ["הפגישה עם לריסה והצוות שלה הייתה מקצועית, ובמהלכה קיבלנו הערות ורעיונות לעיצוב דף הפייסבוק שלנו.",
+         "העבודה עצמה נעשתה לשביעות רצוננו ובפרק זמן קצר יחסית.",
+         "גם להערות ולתיקונים שלנו ניתן מענה מהיר."]
+  },
+  full: null
 },
 {
   id: 'yamit', src: 'letter', letter: 'yamit', name: { en: 'Robbie Kisos', he: 'רובי קיסוס' },
@@ -171,6 +161,27 @@ window.RECS = [
          "With their professionalism, the Design Area team brought charm to the brand, so that it became more marketable. They also delivered quality work on the agreed date.",
          "Design Area hosts and regularly updates the restaurant's website, which they designed, designs inner pages for our Facebook fan page, and stays close to us all the way, on every subject.",
          "We get an immediate response to every request! Warmly recommended to every business owner in the field!"]
+  }
+},
+{
+  id: 'asa', src: 'letter', letter: 'asa', name: { en: 'Valery Matzki', he: 'ולרי מטצקי' },
+  role: { en: 'National Marketing Manager · A.S.A Brorman', he: 'מנהל שיווק ארצי · א.ס.א ברורמן' },
+  word: 'A.S.A', tone: 'warm', stat: { en: '+30% sales', he: '‎+30% במכירות' },
+  q: {
+    he: ["בפנייתנו ל Design Area הצבנו בפניהם אתגר - לעזור לנו להעלות את המכירות בצורה משמעותית.",
+         "חשוב לציין שכל המיתוג נעשה במסגרת התקציב המוגבל שעמד לרשותנו.",
+         "לשביעות רצוננו, קיבלנו תוצר מקצועי, מרהיב ומושך את העין, והכי חשוב - מוכר - העלנו את המכירות ב-30% בזכות המיתוג החדש."],
+    en: ["When we came to Design Area, we set them a challenge: help us raise our sales significantly.",
+         "It is worth noting that the entire branding was done within the limited budget we had.",
+         "To our satisfaction, we received a professional, stunning, eye-catching product and, most important, one that sells: we raised sales by 30% thanks to the new branding."]
+  },
+  full: {
+    he: ["בפנייתנו ל Design Area הצבנו בפניהם אתגר - לעזור לנו להעלות את המכירות בצורה משמעותית. התחלנו עם מיתוג מחדש של מדבקת אריזות פירות יער קפואים. המדבקות עוצבו כך שישרתו 2 מטרות: עלייה במכירות מבחינת הנראות שלהן, ומניעת החזרת מוצרים פתוחים ופגומים בעזרת עיצוב חכם של המדבקות שמנע את פתיחת האריזות והריסתן. חשוב לציין שכל המיתוג נעשה במסגרת התקציב המוגבל שעמד לרשותנו.",
+         "לשביעות רצוננו, קיבלנו תוצר מקצועי, מרהיב ומושך את העין, והכי חשוב - מוכר - העלנו את המכירות ב-30% בזכות המיתוג החדש.",
+         "אנו ממליצים בחום לכל בעל עסק חדש או מתפתח, לעבוד עם Design Area ולהנות מתוצרים איכותיים, מליווי חם ומקצועי ומעסק מצליח."],
+    en: ["When we came to Design Area, we set them a challenge: help us raise our sales significantly. We started with a rebrand of the label on our frozen berries packaging. The labels were designed to serve 2 goals: more sales through the way they look, and fewer returns of opened and damaged products, thanks to a smart label design that kept the packages from being opened and torn. It is worth noting that the entire branding was done within the limited budget we had.",
+         "To our satisfaction, we received a professional, stunning, eye-catching product and, most important, one that sells: we raised sales by 30% thanks to the new branding.",
+         "We warmly recommend to every new or growing business owner to work with Design Area and enjoy quality work, warm and professional guidance, and a successful business."]
   }
 },
 {
@@ -303,19 +314,5 @@ window.RECS = [
          "We are all eagerly waiting to see how you will surprise us at the next event..."]
   },
   sign: { en: 'Nurit Pasternak, Director of Public Relations · Israeli Salsa Congress', he: 'נורית פסטרנק, מנהלת יח"צ · קונגרס הסלסה הישראלי' }
-},
-{
-  id: 'shamir', src: 'note', name: { en: 'Hanan Tomer', he: 'חנן תומר' },
-  role: { en: 'Head of Marketing Communications · Assaf Harofeh Medical Center', he: 'ראש תקשורת שיווקית · המרכז הרפואי אסף הרופא' },
-  logo: { f: 'shamir.webp', r: 213 / 67, h: 30 }, tone: 'mint',
-  q: {
-    en: ["The meeting with Larisa and her team was professional, during which we received comments and ideas for designing our Facebook page.",
-         "The work itself was done to our satisfaction and within a relatively short period of time.",
-         "Our comments and corrections have also been answered quickly."],
-    he: ["הפגישה עם לריסה והצוות שלה הייתה מקצועית, ובמהלכה קיבלנו הערות ורעיונות לעיצוב דף הפייסבוק שלנו.",
-         "העבודה עצמה נעשתה לשביעות רצוננו ובפרק זמן קצר יחסית.",
-         "גם להערות ולתיקונים שלנו ניתן מענה מהיר."]
-  },
-  full: null
 }
 ];
