@@ -24,22 +24,19 @@ window.RECS = [
   }
 },
 {
-  id: 'michael', src: 'linkedin', shot: 'michael', name: { en: 'Michael Chachashvili', he: 'מיכאל צ\'צ\'שווילי' },
-  role: { en: 'Founder · Shopping Ads Solutions & Customer acquisition specialist', he: 'מייסד · Shopping Ads Solutions ומומחה לגיוס לקוחות' },
-  logo: { f: 'sas.svg', r: 377 / 76, h: 32 }, tone: 'lilac', date: { en: 'managed Larisa directly', he: 'ניהל את לריסה ישירות' },
+  id: 'stas', src: 'linkedin', shot: 'stas', name: { en: 'Stas Birman', he: 'סטס בירמן' },
+  role: { en: 'IT Integration Development Team Leader · Partner', he: 'ראש צוות פיתוח אינטגרציה IT · פרטנר' },
+  logo: { f: 'partner-2.png', r: 127 / 31, h: 22 }, tone: 'white', date: { en: 'worked with Larisa on different teams', he: 'עבד עם לריסה בצוותים שונים' },
   linkedin: 'https://www.linkedin.com/in/darbiz/details/recommendations/',
   q: {
-    en: ["I had the pleasure of working with Larisa on several important initiatives for Shopping Ads Solutions, and I was consistently impressed by her ability to combine strategic thinking with strong design execution.",
-         "Larisa created our brand book, establishing a clear and cohesive visual foundation for our company."],
-    he: ["היה לי העונג לעבוד עם לריסה על כמה יוזמות חשובות עבור Shopping Ads Solutions, ושוב ושוב הרשימה אותי היכולת שלה לשלב חשיבה אסטרטגית עם ביצוע עיצובי חזק.",
-         "לריסה יצרה את הבראנד בוק שלנו, והניחה לחברה בסיס ויזואלי ברור ואחיד."]
+    en: ["Larisa is an amazing UI/UX designer.",
+         "I used her internal services in my team for her professional eye and design and the products came out amazing!",
+         "Everyone who will work with Larisa will gain a new level in the UI/UX area, no matter where it needs to implemented."],
+    he: ["לריסה היא מעצבת UI/UX מדהימה.",
+         "השתמשתי בשירותים הפנימיים שלה בצוות שלי בזכות העין המקצועית והעיצוב שלה, והמוצרים יצאו מדהימים!",
+         "כל מי שיעבוד עם לריסה יעלה רמה בתחום ה-UI/UX, לא משנה איפה צריך ליישם את זה."]
   },
-  full: {
-    en: ["I had the pleasure of working with Larisa on several important initiatives for Shopping Ads Solutions, and I was consistently impressed by her ability to combine strategic thinking with strong design execution.",
-         "Larisa created our brand book, establishing a clear and cohesive visual foundation for our company. She also helped us develop creative strategies for advertising materials across multiple brands, thoughtfully adapting each approach to the brand's identity, audience, and…"],
-    he: ["היה לי העונג לעבוד עם לריסה על כמה יוזמות חשובות עבור Shopping Ads Solutions, ושוב ושוב הרשימה אותי היכולת שלה לשלב חשיבה אסטרטגית עם ביצוע עיצובי חזק.",
-         "לריסה יצרה את הבראנד בוק שלנו, והניחה לחברה בסיס ויזואלי ברור ואחיד. היא גם עזרה לנו לפתח אסטרטגיות קריאייטיב לחומרי פרסום של כמה מותגים, והתאימה בתשומת לב כל גישה לזהות של המותג, לקהל שלו ול…"]
-  }
+  full: null
 },
 {
   id: 'niloosoft', src: 'letter', letter: 'niloosoft', name: { en: 'Nimrod Ronen', he: 'נימרוד רונן' },
@@ -68,19 +65,22 @@ window.RECS = [
   sign: { en: 'Nimrod Ronen, CEO · Lior Ben Dror, Marketing Manager', he: 'נימרוד רונן, מנכ"ל · ליאור בן דרור, מנהל שיווק' }
 },
 {
-  id: 'stas', src: 'linkedin', shot: 'stas', name: { en: 'Stas Birman', he: 'סטס בירמן' },
-  role: { en: 'IT Integration Development Team Leader · Partner', he: 'ראש צוות פיתוח אינטגרציה IT · פרטנר' },
-  logo: { f: 'partner-2.png', r: 127 / 31, h: 22 }, tone: 'white', date: { en: 'worked with Larisa on different teams', he: 'עבד עם לריסה בצוותים שונים' },
+  id: 'michael', src: 'linkedin', shot: 'michael', name: { en: 'Michael Chachashvili', he: 'מיכאל צ\'צ\'שווילי' },
+  role: { en: 'Founder, Shopping Ads Solutions\nCustomer acquisition specialist', he: 'מייסד Shopping Ads Solutions\nמומחה לגיוס לקוחות' },
+  logo: { f: 'sas.svg', r: 377 / 76, h: 32 }, tone: 'lilac', date: { en: 'managed Larisa directly', he: 'ניהל את לריסה ישירות' },
   linkedin: 'https://www.linkedin.com/in/darbiz/details/recommendations/',
   q: {
-    en: ["Larisa is an amazing UI/UX designer.",
-         "I used her internal services in my team for her professional eye and design and the products came out amazing!",
-         "Everyone who will work with Larisa will gain a new level in the UI/UX area, no matter where it needs to implemented."],
-    he: ["לריסה היא מעצבת UI/UX מדהימה.",
-         "השתמשתי בשירותים הפנימיים שלה בצוות שלי בזכות העין המקצועית והעיצוב שלה, והמוצרים יצאו מדהימים!",
-         "כל מי שיעבוד עם לריסה יעלה רמה בתחום ה-UI/UX, לא משנה איפה צריך ליישם את זה."]
+    en: ["I had the pleasure of working with Larisa on several important initiatives for Shopping Ads Solutions, and I was consistently impressed by her ability to combine strategic thinking with strong design execution.",
+         "Larisa created our brand book, establishing a clear and cohesive visual foundation for our company."],
+    he: ["היה לי העונג לעבוד עם לריסה על כמה יוזמות חשובות עבור Shopping Ads Solutions, ושוב ושוב הרשימה אותי היכולת שלה לשלב חשיבה אסטרטגית עם ביצוע עיצובי חזק.",
+         "לריסה יצרה את הבראנד בוק שלנו, והניחה לחברה בסיס ויזואלי ברור ואחיד."]
   },
-  full: null
+  full: {
+    en: ["I had the pleasure of working with Larisa on several important initiatives for Shopping Ads Solutions, and I was consistently impressed by her ability to combine strategic thinking with strong design execution.",
+         "Larisa created our brand book, establishing a clear and cohesive visual foundation for our company. She also helped us develop creative strategies for advertising materials across multiple brands, thoughtfully adapting each approach to the brand's identity, audience, and…"],
+    he: ["היה לי העונג לעבוד עם לריסה על כמה יוזמות חשובות עבור Shopping Ads Solutions, ושוב ושוב הרשימה אותי היכולת שלה לשלב חשיבה אסטרטגית עם ביצוע עיצובי חזק.",
+         "לריסה יצרה את הבראנד בוק שלנו, והניחה לחברה בסיס ויזואלי ברור ואחיד. היא גם עזרה לנו לפתח אסטרטגיות קריאייטיב לחומרי פרסום של כמה מותגים, והתאימה בתשומת לב כל גישה לזהות של המותג, לקהל שלו ול…"]
+  }
 },
 {
   id: 'dancestyle', src: 'letter', letter: 'dancestyle', name: { en: 'Ben Roden', he: 'בן רודן' },
@@ -260,36 +260,6 @@ window.RECS = [
          "We thank you for your great contribution, and we are sure our work together will go on for many years."]
   },
   sign: { en: 'Orit Petel, Operations Manager · CHANGE VIP', he: 'אורית פטל, מנהלת תפעול · CHANGE VIP' }
-},
-{
-  id: 'daf', src: 'letter', letter: 'daf', name: { en: 'Shlomi Shemeshian', he: 'שלומי שמשיאן' },
-  role: { en: 'CEO & Founder · Daf HaMumchim, marketing and branding', he: 'מנכ"ל ומייסד · דף המומחים' },
-  logo: { f: 'rec-daf.webp', r: 240 / 86, h: 60 }, tone: 'mint',
-  q: {
-    he: ["עוד יומיים לא עברו מאז השיחה ופתאום קיבלתי סקיצה של דוגמא ליד ובאי נגיד שאת ה-לא יאמן את עשית.!",
-         "אני רוצה להודות לך על כך, שבאמת לא הרגשתי לרגע שאת היועצת מיתוג שלי או עוד מעצבת גרפית, אני מרגיש שאת שותפה שלי לעסק...",
-         "מה שנותר לומר זאת רק תודה רבה לריסה... אין הרבה כמוך"],
-    en: ["Not even two days had passed since our conversation, and suddenly I had a sample sketch in my hands. Let’s just say you did the unbelievable!",
-         "I want to thank you because I truly never felt for a moment that you were just my branding consultant or another graphic designer. I feel you are my partner in the business...",
-         "All that is left to say is simply thank you so much, Larisa... There aren’t many like you."]
-  },
-  full: {
-    he: ["מכתב הערכה. בנוסח מיוחד.!",
-         "אנחנו בדף המומחים תמיד לא יודעים איך מתחילים לכתוב את השורה הראשונה של המכתב אז תמיד אנחנו כותבים את השורה הזאת (או שפונים אליך לייעוץ ומיתוג.)",
-         "לריסה היקרה. רציתי להודות לך על כמה דברים קטנים שלי הם שינו חלק עיקרי בחיי... עוד מגיל צעיר היה לי את החלום לפתוח חברת שיווק והפצה מצליחה אבל אף פעם לא ידעתי איך זה יראה, איך לפתח אותו איך להתפתח איתו, איך לפרסם את עצמי בתור בעל חברת פרסום לקהל הנדרש לי...",
-         "ופתאום... אפשר לקרוא לזה מן קסם?, או חלום שהתגשם.. הכרתי אותך במקרה, סיפרתי לך בדיוק מה אני רוצה התחלתי לשפוך לך את כל מה שחשבתי שזה הבלתי אפשרי... עוד יומיים לא עברו מאז השיחה ופתאום קיבלתי סקיצה של דוגמא ליד ובאי נגיד שאת ה-לא יאמן את עשית.!",
-         "לריסה תודה רבה לך על.. על שידעת תמיד להבדיל אותי מכל המתחרים שלי בשוק · על שעמדת בסטנדרטים הגבוהים ביותר גם בשעות לחץ שלנו · על הלוחות זמנים המדויקים · על כל הלקוחות שעוברים איתי מאזור לאזור בזכות העיצוב המרהיב של הדף · על כל הלקוחות המרוצים שלי · על כל הייעוצים המדויקים שנתת לי איך להרים את העסק בצורה הטובה ביותר · על האכפתיות שלך מהעסק שלי · את כל הלב שנתת בעבודה שלך",
-         "לריסה לסיום.. אני רוצה להודות לך על כך, שבאמת לא הרגשתי לרגע שאת היועצת מיתוג שלי או עוד מעצבת גרפית, אני מרגיש שאת שותפה שלי לעסק, כולל אם זה להרים טלפון בשעות המאוחרות ולשאול לשלום העסק או להזמין אותי למשרד שלך להסביר לי את הדברים לעומק הדבר ולהגדיש מזמנך יותר מהרגיל...",
-         "מה שנותר לומר זאת רק תודה רבה לריסה... אין הרבה כמוך תשמרי לי על עצמך בבקשה!"],
-    en: ["A letter of appreciation. In a special style!",
-         "At Daf HaMumchim we never know how to begin the first line of a letter, so we always write this line (or come to you for consulting and branding.)",
-         "Dear Larisa, I wanted to thank you for a few small things that, for me, changed a major part of my life... Ever since I was young I dreamed of opening a successful marketing and distribution company, but I never knew what it would look like, how to develop it and grow with it, how to present myself as the owner of an advertising company to the audience I needed...",
-         "And suddenly... call it a kind of magic, or a dream come true.. I met you by chance, told you exactly what I wanted and started pouring out everything I thought was impossible... Not even two days had passed since our conversation, and suddenly I had a sample sketch in my hands. Let’s just say you did the unbelievable!",
-         "Larisa, thank you so much for.. always knowing how to set me apart from all my competitors · meeting the highest standards even in our high-pressure hours · the precise timelines · all the clients who move with me from area to area thanks to the stunning design of the page · all my happy clients · all the precise advice you gave me on how to lift the business in the best way · caring about my business · all the heart you put into your work",
-         "Larisa, to finish.. I want to thank you because I truly never felt for a moment that you were just my branding consultant or another graphic designer. I feel you are my partner in the business, even picking up the phone late at night to ask how the business is doing, or inviting me to your office to explain things in depth and giving me more of your time than usual...",
-         "All that is left to say is simply thank you so much, Larisa... There aren’t many like you. Please take care of yourself for me!"]
-  },
-  sign: { en: 'Shlomi Shemeshian, CEO & Founder · Daf HaMumchim', he: 'שלומי שמשיאן, מנכ"ל ומייסד · חברת "דף המומחים"' }
 },
 {
   id: 'salsa', src: 'letter', letter: 'salsa', name: { en: 'Nurit Pasternak', he: 'נורית פסטרנק' },

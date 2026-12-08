@@ -5,10 +5,10 @@
     en: {
       eyebrow: '', h1a: 'kind', h1b: 'words',
       lead: 'Signed letters and LinkedIn recommendations from people I worked with.',
-      fPeople: 'clients', fLetters: 'signed letters', fLinkedin: 'on LinkedIn',
+      fPeople: 'clients', fLetters: 'letters', fLinkedin: 'LinkedIn',
       all: 'All', letter: 'Signed letters', linkedin: 'LinkedIn', note: 'Client notes',
       chipLetter: 'Signed letter', chipLinkedin: 'LinkedIn', chipNote: 'Client note',
-      readFull: 'Read the full recommendation', seeLetter: 'See the letter', seeLi: 'See the LinkedIn recommendation', onLinkedin: 'Open on LinkedIn',
+      readFull: 'Read the full recommendation', seeLetter: 'See the letter', seeLi: 'See the LinkedIn recommendation', onLinkedin: 'Open the recommendation on LinkedIn',
       fromHe: 'Translated from the Hebrew letter.', showHe: 'Show the original Hebrew', showEn: 'Show the English translation',
       orig: 'Original, from my old studio site.', theLetter: 'The original letter', zoom: 'Click to enlarge', unzoom: 'Click to make smaller',
       shotAlt: 'LinkedIn screenshot of the recommendation by', shotCap: 'As it appears on LinkedIn', pileLabel: 'The original letters, click to read',
@@ -17,10 +17,10 @@
     he: {
       eyebrow: '', h1a: 'המלצות', h1b: 'ומכתבי תודה',
       lead: 'מכתבים והמלצות מלינקדאין מאנשים שעבדתי איתם.',
-      fPeople: 'לקוחות', fLetters: 'מכתבים', fLinkedin: 'המלצות בלינקדאין',
+      fPeople: 'לקוחות', fLetters: 'מכתבים', fLinkedin: 'לינקדאין',
       all: 'הכול', letter: 'מכתבים', linkedin: 'לינקדאין', note: 'ציטוטים מלקוחות',
       chipLetter: 'מכתב', chipLinkedin: 'לינקדאין', chipNote: 'ציטוט מלקוח',
-      readFull: 'להמלצה המלאה', seeLetter: 'למכתב המקורי', seeLi: 'להמלצה בלינקדאין', onLinkedin: 'לפתוח בלינקדאין',
+      readFull: 'להמלצה המלאה', seeLetter: 'למכתב המקורי', seeLi: 'להמלצה בלינקדאין', onLinkedin: 'לפתוח את ההמלצה בלינקדאין',
       fromHe: '', showHe: '', showEn: '',
       orig: 'תורגם מאנגלית.', theLetter: 'המכתב המקורי', zoom: 'לחיצה להגדלה', unzoom: 'לחיצה להקטנה',
       shotAlt: 'צילום מסך מלינקדאין של ההמלצה של', shotCap: 'כפי שזה מופיע בלינקדאין', pileLabel: 'המכתבים המקוריים',
@@ -46,7 +46,7 @@
   }
   function chip(r, t) {
     if (r.src === 'linkedin') return '<span class="chip li">' + IC.li + t.chipLinkedin + '</span>';
-    if (r.src === 'letter') return '<span class="chip le">' + IC.le + t.chipLetter + '</span>';
+    if (r.src === 'letter') return '';
     return '<span class="chip no">' + IC.no + t.chipNote + '</span>';
   }
   function card(r, tone) {
@@ -124,16 +124,16 @@
   function openFull(id, orig) {
     var r = R.filter(function (x) { return x.id === id; })[0]; if (!r) return; cur = r; showOrig = !!orig;
     var t = T[L], tl = (r.src === 'letter' && L === 'en' && showOrig) ? 'he' : L;
-    var body = r.full ? r.full[tl] : r.q[tl], h = '<div class="fh">' + logo(r) + chip(r, t) + '</div>' +
+    var body = r.full ? r.full[tl] : r.q[tl], h = '<div class="fh">' + logo(r) + (r.src === 'note' ? chip(r, t) : '') + '</div>' +
       '<div class="who" style="border:0;margin-top:18px;padding:0"><b id="fullName">' + esc(r.name[L]) + '</b><span>' + esc(r.role[L]) + '</span></div>';
-    var src = r.letter ? 'letters/' + r.letter + '.webp' : r.shot ? 'linkedin/' + r.shot + '.webp' : '';
-    if (src) h += '<figure class="fmedia ' + (r.letter ? 'tall' : 'wide') + '"><button type="button" class="fzoom" data-zoom aria-label="' + t.zoom + '"><img src="' + src + '" alt="' + esc(r.letter ? t.letterOf(r) : t.shotAlt + ' ' + r.name.en) + '"></button>' +
-      '<figcaption><span data-zl>' + t.zoom + '</span>' + (r.shot && r.linkedin ? ' · <a href="' + r.linkedin + '" target="_blank" rel="noopener">' + t.onLinkedin + '</a>' : '') + '</figcaption></figure>';
-    h += '<div class="ftext"' + (tl === 'he' ? ' dir="rtl" lang="he"' : '') + '>' + (r.full ? body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') : '<p>' + esc(body.join(' ')) + '</p>') + '</div>';
-    if (r.note) h += '<p class="fnote">' + esc(r.note[L]) + '</p>';
-    if (r.sign) h += '<p class="fsign">' + esc(r.sign[L]) + '</p>';
-    if (r.src === 'letter' && L === 'en') h += '<div class="fmeta"><button class="tr-tog" type="button" data-orig>' + (showOrig ? t.showEn : t.showHe) + '</button><span class="tr-note">' + (showOrig ? '' : t.fromHe) + '</span></div>';
-    if (r.src !== 'letter' && L === 'he') h += '<div class="fmeta"><span class="tr-note">' + t.orig + '</span></div>';
+    var txt = '<div class="ftext"' + (tl === 'he' ? ' dir="rtl" lang="he"' : '') + '>' + (r.full ? body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') : '<p>' + esc(body.join(' ')) + '</p>') + '</div>' +
+      (r.note ? '<p class="fnote">' + esc(r.note[L]) + '</p>' : '') + (r.sign ? '<p class="fsign">' + esc(r.sign[L]) + '</p>' : '') +
+      (r.src !== 'letter' && L === 'he' ? '<div class="fmeta"><span class="tr-note">' + t.orig + '</span></div>' : '');
+    if (r.letter) h += '<div class="fletgrid"><div>' + txt + '</div><button type="button" class="fzoom fl" data-zoom aria-label="' + esc(t.letterOf(r)) + '"><img src="letters/' + r.letter + '.webp" alt="' + esc(t.letterOf(r)) + '"></button></div>';
+    else {
+      if (r.shot) h += '<figure class="fmedia wide"><figcaption>' + (r.linkedin ? '<a href="' + r.linkedin + '" target="_blank" rel="noopener">' + IC.li + '<span>' + t.onLinkedin + '</span></a>' : IC.li) + '</figcaption><img src="linkedin/' + r.shot + '.webp" alt="' + esc(t.shotAlt + ' ' + r.name.en) + '"></figure>';
+      h += txt;
+    }
     fullD.classList.remove('zoomed');
     $('#fullBody').innerHTML = h;
     if (!fullD.open) fullD.showModal();
@@ -154,7 +154,7 @@
     var b = e.target.closest('[data-l]'); if (b) return setLang(b.getAttribute('data-l'));
     b = e.target.closest('[data-f]'); if (b) { F = b.getAttribute('data-f'); filters(); layout(); return; }
     b = e.target.closest('[data-full]'); if (b) return openFull(b.getAttribute('data-full'));
-    b = e.target.closest('[data-zoom]'); if (b) { var z = fullD.classList.toggle('zoomed'); var zl = fullD.querySelector('[data-zl]'); if (zl) zl.textContent = z ? T[L].unzoom : T[L].zoom; return; }
+    b = e.target.closest('[data-zoom]'); if (b) { fullD.classList.toggle('zoomed'); return; }
     b = e.target.closest('[data-orig]'); if (b) return openFull(cur.id, !showOrig);
     b = e.target.closest('[data-d]'); if (b) { li = (li + +b.getAttribute('data-d') + LETTERS.length) % LETTERS.length; return showLetter(); }
     if (e.target.closest('[data-close]') || e.target === fullD || e.target === lbD) { (e.target.closest('dialog') || e.target).close(); }
