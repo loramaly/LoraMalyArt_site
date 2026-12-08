@@ -234,6 +234,32 @@ window.RECS = [
   }
 },
 {
+  id: 'ditta', src: 'letter', letter: 'ditta', name: { en: 'Zion Perjon', he: 'ציון פרג\'ון' },
+  role: { en: 'CEO & Owner · Ditta restaurant, Tel Aviv', he: 'מנכ"ל ובעלים · דיטה' },
+  logo: { f: 'rec-ditta.webp', r: 112 / 60, h: 56 }, tone: 'warm',
+  q: {
+    he: ["במהלך כל התקופה ניתנו לנו פתרונות מהירים המתבססים על הקו העיצובי ושומרים על אופי המותג, וקיבלנו מענה זריז ותוצאות מעולות לכל בקשה שהעברנו.",
+         "לאור שביעות רצוננו, נעזרנו ב- Design Area למיתוג מסעדה נוספת שפתחנו - מסעדת \"ברדיטה\" שפתחנו בשוק הפשפשים ביפו.",
+         "אנו רוצים להביע את הערכתנו לצוות Design Area ומצפים להמשך עבודה יצירתית ופורה."],
+    en: ["Throughout this time we were given fast solutions that build on the design line and keep the character of the brand, and we got a quick response and excellent results for every request we sent.",
+         "Since we were so pleased, we turned to Design Area to brand another restaurant we opened, “BarDitta”, in the Jaffa flea market.",
+         "We want to express our appreciation to the Design Area team and look forward to more creative, fruitful work together."]
+  },
+  full: {
+    he: ["הנדון: הבעת תודה",
+         "לריסה וצוות Design Area מלווים אותנו משנת 2008, החל מפיתוח הקונספט ל\"דיטה\" ועד עיצוב תפריטים מהודרים והפקתם, עיצוב האתר, בנייתו, אחסונו וטיפול באתר באופן שוטף.",
+         "במהלך כל התקופה ניתנו לנו פתרונות מהירים המתבססים על הקו העיצובי ושומרים על אופי המותג, וקיבלנו מענה זריז ותוצאות מעולות לכל בקשה שהעברנו.",
+         "לאור שביעות רצוננו, נעזרנו ב- Design Area למיתוג מסעדה נוספת שפתחנו - מסעדת \"ברדיטה\" שפתחנו בשוק הפשפשים ביפו.",
+         "אנו רוצים להביע את הערכתנו לצוות Design Area ומצפים להמשך עבודה יצירתית ופורה."],
+    en: ["Re: A thank-you note",
+         "Larisa and the Design Area team have been with us since 2008, from developing the concept for “Ditta” to designing and producing elegant menus, and designing, building, hosting and maintaining our website.",
+         "Throughout this time we were given fast solutions that build on the design line and keep the character of the brand, and we got a quick response and excellent results for every request we sent.",
+         "Since we were so pleased, we turned to Design Area to brand another restaurant we opened, “BarDitta”, in the Jaffa flea market.",
+         "We want to express our appreciation to the Design Area team and look forward to more creative, fruitful work together."]
+  },
+  sign: { en: 'With heartfelt thanks, Zion Perjon, CEO & Owner · Ditta', he: 'תודה מכל הלב, ציון פרג\'ון, מנכ"ל ובעלים · דיטה' }
+},
+{
   id: 'changevip', src: 'letter', letter: 'changevip', name: { en: 'Orit Petel', he: 'אורית פטל' },
   role: { en: 'Operations Manager · Change VIP Members Club', he: 'מנהלת תפעול · CHANGE VIP' },
   logo: { f: 'rec-changevip.webp', r: 158 / 57, h: 40 }, tone: 'warm',
