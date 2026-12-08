@@ -83,7 +83,7 @@ window.RECS = [
   }
 },
 {
-  id: 'shamir', src: 'note', avatar: 'facebook/hanan.webp', name: { en: 'Dr. Hanan Tomer', he: 'ד"ר חנן תומר' },
+  id: 'shamir', src: 'note', via: 'fb', avatar: 'facebook/hanan.webp', name: { en: 'Dr. Hanan Tomer', he: 'ד"ר חנן תומר' },
   role: { en: 'Head of Marketing Communications · Assaf Harofeh Medical Center', he: 'ראש תקשורת שיווקית · המרכז הרפואי אסף הרופא' },
   logo: { f: 'shamir.webp', r: 213 / 67, h: 30 }, tone: 'mint',
   q: {

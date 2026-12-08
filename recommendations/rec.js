@@ -8,7 +8,7 @@
       fPeople: 'clients', fLetters: 'letters', fLinkedin: 'LinkedIn',
       all: 'All', letter: 'Signed letters', linkedin: 'LinkedIn', note: 'Client notes',
       chipLetter: 'Signed letter', chipLinkedin: 'LinkedIn', chipNote: 'Client note',
-      readFull: 'Read the full recommendation', seeLetter: 'See the letter', seeLi: 'See the LinkedIn recommendation', onFb: 'She also recommended me on Facebook', fbAlt: 'Facebook recommendation by', onLinkedin: 'Open the recommendation on LinkedIn',
+      readFull: 'Read the full recommendation', seeLetter: 'See the letter', seeLi: 'See the LinkedIn recommendation', onFb: 'She also recommended me on Facebook', fbAlt: 'Facebook recommendation by', onLinkedin: 'Open on LinkedIn', chipFb: 'Facebook note',
       fromHe: 'Translated from the Hebrew letter.', showHe: 'Show the original Hebrew', showEn: 'Show the English translation',
       orig: 'Original, from my old studio site.', theLetter: 'The original letter', zoom: 'Click to enlarge', unzoom: 'Click to make smaller',
       shotAlt: 'LinkedIn screenshot of the recommendation by', shotCap: 'As it appears on LinkedIn', pileLabel: 'The original letters, click to read',
@@ -20,7 +20,7 @@
       fPeople: 'לקוחות', fLetters: 'מכתבים', fLinkedin: 'לינקדאין',
       all: 'הכול', letter: 'מכתבים', linkedin: 'לינקדאין', note: 'ציטוטים מלקוחות',
       chipLetter: 'מכתב', chipLinkedin: 'לינקדאין', chipNote: 'ציטוט מלקוח',
-      readFull: 'להמלצה המלאה', seeLetter: 'למכתב המקורי', seeLi: 'להמלצה בלינקדאין', onFb: 'היא המליצה עליי גם בפייסבוק', fbAlt: 'המלצה בפייסבוק של', onLinkedin: 'לפתוח את ההמלצה בלינקדאין',
+      readFull: 'להמלצה המלאה', seeLetter: 'למכתב המקורי', seeLi: 'להמלצה בלינקדאין', onFb: 'היא המליצה עליי גם בפייסבוק', fbAlt: 'המלצה בפייסבוק של', onLinkedin: 'לפתוח בלינקדאין', chipFb: 'מפייסבוק',
       fromHe: '', showHe: '', showEn: '',
       orig: 'תורגם מאנגלית.', theLetter: 'המכתב המקורי', zoom: 'לחיצה להגדלה', unzoom: 'לחיצה להקטנה',
       shotAlt: 'צילום מסך מלינקדאין של ההמלצה של', shotCap: 'כפי שזה מופיע בלינקדאין', pileLabel: 'המכתבים המקוריים',
@@ -30,6 +30,7 @@
   var IC = {
     li: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.11 20.45H3.56V9h3.55v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
     le: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 15.5h7M9 19c1.2-1.4 2-1.4 3 0s1.8 1.4 3 0"/></svg>',
+    fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>',
     no: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
     ar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
     out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.11 20.45H3.56V9h3.55v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>'
@@ -47,6 +48,7 @@
   function chip(r, t) {
     if (r.src === 'linkedin') return '<span class="chip li">' + IC.li + t.chipLinkedin + '</span>';
     if (r.src === 'letter') return '';
+    if (r.via === 'fb') return '<span class="chip fb">' + IC.fb + t.chipFb + '</span>';
     return '<span class="chip no">' + IC.no + t.chipNote + '</span>';
   }
   function card(r, tone) {
