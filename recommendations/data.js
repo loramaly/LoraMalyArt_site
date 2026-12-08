@@ -144,29 +144,6 @@ window.RECS = [
   }
 },
 {
-  id: 'dancestyle', src: 'letter', letter: 'dancestyle', name: { en: 'Ben Roden', he: 'בן רודן' },
-  role: { en: 'CEO & Owner · Dance Style', he: 'מנכ"ל ובעלים · דאנס סטייל' },
-  logo: { f: 'dancestyle.webp', r: 165 / 132, h: 56 }, tone: 'lilac',
-  q: {
-    he: ["היינו מאוד מופתעים כאשר לריסה וצוות Design Area הגישו לנו את הקטלוג שעיצבו.",
-         "ניתן היה לראות בו את ההקפדה על הפרטים הקטנים ושמירה על אופי המותג, ההתייחסות לנוחות הלקוח שמקבל את הקטלוג והעברת מסר שיווקי וברור.",
-         "הם מייעצים לנו בכל מהלך שיווקי ומיתוגי, מגישים תוצרים בזמן ודואגים להתקדמותנו על בסיס יומי - לא עוזבים לנו את היד לרגע!"],
-    en: ["We were very surprised when Larisa and the Design Area team presented the catalog they had designed.",
-         "You could see in it the care for the small details and for the brand's character, the thought for the comfort of the customer receiving the catalog, and a clear marketing message.",
-         "They advise us on every marketing and branding move, deliver on time and look after our progress every day. They don't let go of our hand for a moment!"]
-  },
-  full: {
-    he: ["התחלנו את עבודתינו עם לריסה בעקבות המלצה חמה של אחד מאנשי השיווק שגייסנו לקידום המותג Roden. באותה תקופה כבר היה לנו קטלוג מעוצב כמעט במלואו ומוכן להפקה, אך לאחר התלבטויות רבות עם לריסה, הוחלט שרמת העיצוב וההגשה שלו היו נמוכות ויש להשקיע עבודה נוספת בכדי להביאו לשלמות.",
-         "היינו מאוד מופתעים כאשר לריסה וצוות Design Area הגישו לנו את הקטלוג שעיצבו. ניתן היה לראות בו את ההקפדה על הפרטים הקטנים ושמירה על אופי המותג, ההתייחסות לנוחות הלקוח שמקבל את הקטלוג והעברת מסר שיווקי וברור.",
-         "Design Area מלווים אותנו על בסיס קבוע במהלך 4 השנים האחרונות, במהלכן מיתגנו מחדש את המותג Dance Inn והפכנו אותו לבוטיק לרקדנים - Dance Style. הם מייעצים לנו בכל מהלך שיווקי ומיתוגי, מגישים תוצרים בזמן ודואגים להתקדמותנו על בסיס יומי - לא עוזבים לנו את היד לרגע!",
-         "מאחלים עוד שנים רבות של שיתוף פעולה וממליצים בחום לבעלי עסקים."],
-    en: ["We started working with Larisa following a warm recommendation from one of the marketing people we had brought on to promote the Roden brand. At that time we already had a catalog that was almost fully designed and ready for production, but after much deliberation with Larisa, we decided that its design and presentation were not good enough, and that more work was needed to bring it to perfection.",
-         "We were very surprised when Larisa and the Design Area team presented the catalog they had designed. You could see in it the care for the small details and for the brand's character, the thought for the comfort of the customer receiving the catalog, and a clear marketing message.",
-         "Design Area has been with us on a regular basis for the last 4 years, during which we rebranded Dance Inn and turned it into a boutique for dancers, Dance Style. They advise us on every marketing and branding move, deliver on time and look after our progress every day. They don't let go of our hand for a moment!",
-         "We wish for many more years of working together, and warmly recommend them to business owners."]
-  }
-},
-{
   id: 'okinawa', src: 'letter', letter: 'okinawa', name: { en: 'Erez Weiser', he: 'ארז וייסר' },
   role: { en: 'CEO & Owner · Okinawa sushi & sake diner', he: 'מנכ"ל ובעלים · אוקינאווה' },
   logo: { f: 'okinawa-logo.webp', r: 279 / 300, h: 64 }, tone: 'white',
@@ -189,6 +166,29 @@ window.RECS = [
          "With their professionalism, the Design Area team brought charm to the brand, so that it became more marketable. They also delivered quality work on the agreed date.",
          "Design Area hosts and regularly updates the restaurant's website, which they designed, designs inner pages for our Facebook fan page, and stays close to us all the way, on every subject.",
          "We get an immediate response to every request! Warmly recommended to every business owner in the field!"]
+  }
+},
+{
+  id: 'dancestyle', src: 'letter', letter: 'dancestyle', name: { en: 'Ben Roden', he: 'בן רודן' },
+  role: { en: 'CEO & Owner · Dance Style', he: 'מנכ"ל ובעלים · דאנס סטייל' },
+  logo: { f: 'dancestyle.webp', r: 165 / 132, h: 56 }, tone: 'lilac',
+  q: {
+    he: ["היינו מאוד מופתעים כאשר לריסה וצוות Design Area הגישו לנו את הקטלוג שעיצבו.",
+         "ניתן היה לראות בו את ההקפדה על הפרטים הקטנים ושמירה על אופי המותג, ההתייחסות לנוחות הלקוח שמקבל את הקטלוג והעברת מסר שיווקי וברור.",
+         "הם מייעצים לנו בכל מהלך שיווקי ומיתוגי, מגישים תוצרים בזמן ודואגים להתקדמותנו על בסיס יומי - לא עוזבים לנו את היד לרגע!"],
+    en: ["We were very surprised when Larisa and the Design Area team presented the catalog they had designed.",
+         "You could see in it the care for the small details and for the brand's character, the thought for the comfort of the customer receiving the catalog, and a clear marketing message.",
+         "They advise us on every marketing and branding move, deliver on time and look after our progress every day. They don't let go of our hand for a moment!"]
+  },
+  full: {
+    he: ["התחלנו את עבודתינו עם לריסה בעקבות המלצה חמה של אחד מאנשי השיווק שגייסנו לקידום המותג Roden. באותה תקופה כבר היה לנו קטלוג מעוצב כמעט במלואו ומוכן להפקה, אך לאחר התלבטויות רבות עם לריסה, הוחלט שרמת העיצוב וההגשה שלו היו נמוכות ויש להשקיע עבודה נוספת בכדי להביאו לשלמות.",
+         "היינו מאוד מופתעים כאשר לריסה וצוות Design Area הגישו לנו את הקטלוג שעיצבו. ניתן היה לראות בו את ההקפדה על הפרטים הקטנים ושמירה על אופי המותג, ההתייחסות לנוחות הלקוח שמקבל את הקטלוג והעברת מסר שיווקי וברור.",
+         "Design Area מלווים אותנו על בסיס קבוע במהלך 4 השנים האחרונות, במהלכן מיתגנו מחדש את המותג Dance Inn והפכנו אותו לבוטיק לרקדנים - Dance Style. הם מייעצים לנו בכל מהלך שיווקי ומיתוגי, מגישים תוצרים בזמן ודואגים להתקדמותנו על בסיס יומי - לא עוזבים לנו את היד לרגע!",
+         "מאחלים עוד שנים רבות של שיתוף פעולה וממליצים בחום לבעלי עסקים."],
+    en: ["We started working with Larisa following a warm recommendation from one of the marketing people we had brought on to promote the Roden brand. At that time we already had a catalog that was almost fully designed and ready for production, but after much deliberation with Larisa, we decided that its design and presentation were not good enough, and that more work was needed to bring it to perfection.",
+         "We were very surprised when Larisa and the Design Area team presented the catalog they had designed. You could see in it the care for the small details and for the brand's character, the thought for the comfort of the customer receiving the catalog, and a clear marketing message.",
+         "Design Area has been with us on a regular basis for the last 4 years, during which we rebranded Dance Inn and turned it into a boutique for dancers, Dance Style. They advise us on every marketing and branding move, deliver on time and look after our progress every day. They don't let go of our hand for a moment!",
+         "We wish for many more years of working together, and warmly recommend them to business owners."]
   }
 },
 {
