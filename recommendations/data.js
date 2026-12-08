@@ -106,7 +106,7 @@ window.RECS = [
   }
 },
 {
-  id: 'shamir', src: 'note', name: { en: 'Hanan Tomer', he: 'חנן תומר' },
+  id: 'shamir', src: 'note', avatar: 'facebook/hanan.webp', name: { en: 'Dr. Hanan Tomer', he: 'ד"ר חנן תומר' },
   role: { en: 'Head of Marketing Communications · Assaf Harofeh Medical Center', he: 'ראש תקשורת שיווקית · המרכז הרפואי אסף הרופא' },
   logo: { f: 'shamir.webp', r: 213 / 67, h: 30 }, tone: 'mint',
   q: {
@@ -185,7 +185,7 @@ window.RECS = [
   }
 },
 {
-  id: 'kgi', src: 'letter', letter: 'kgi', name: { en: 'Miri Menachem', he: 'מירי מנחם' },
+  id: 'kgi', src: 'letter', letter: 'kgi', fb: 'kgi', name: { en: 'Miri Menachem', he: 'מירי מנחם' },
   role: { en: 'Head of Business Development · KGI Law Offices', he: 'מנהלת פיתוח עסקי · כץ, גבע, איצקוביץ, משרד עורכי דין' },
   logo: { f: 'kgi3.webp', r: 64 / 41, h: 42 }, tone: 'warm',
   q: {

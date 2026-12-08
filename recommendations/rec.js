@@ -8,7 +8,7 @@
       fPeople: 'clients', fLetters: 'letters', fLinkedin: 'LinkedIn',
       all: 'All', letter: 'Signed letters', linkedin: 'LinkedIn', note: 'Client notes',
       chipLetter: 'Signed letter', chipLinkedin: 'LinkedIn', chipNote: 'Client note',
-      readFull: 'Read the full recommendation', seeLetter: 'See the letter', seeLi: 'See the LinkedIn recommendation', onLinkedin: 'Open the recommendation on LinkedIn',
+      readFull: 'Read the full recommendation', seeLetter: 'See the letter', seeLi: 'See the LinkedIn recommendation', onFb: 'She also recommended me on Facebook', fbAlt: 'Facebook recommendation by', onLinkedin: 'Open the recommendation on LinkedIn',
       fromHe: 'Translated from the Hebrew letter.', showHe: 'Show the original Hebrew', showEn: 'Show the English translation',
       orig: 'Original, from my old studio site.', theLetter: 'The original letter', zoom: 'Click to enlarge', unzoom: 'Click to make smaller',
       shotAlt: 'LinkedIn screenshot of the recommendation by', shotCap: 'As it appears on LinkedIn', pileLabel: 'The original letters, click to read',
@@ -20,7 +20,7 @@
       fPeople: 'לקוחות', fLetters: 'מכתבים', fLinkedin: 'לינקדאין',
       all: 'הכול', letter: 'מכתבים', linkedin: 'לינקדאין', note: 'ציטוטים מלקוחות',
       chipLetter: 'מכתב', chipLinkedin: 'לינקדאין', chipNote: 'ציטוט מלקוח',
-      readFull: 'להמלצה המלאה', seeLetter: 'למכתב המקורי', seeLi: 'להמלצה בלינקדאין', onLinkedin: 'לפתוח את ההמלצה בלינקדאין',
+      readFull: 'להמלצה המלאה', seeLetter: 'למכתב המקורי', seeLi: 'להמלצה בלינקדאין', onFb: 'היא המליצה עליי גם בפייסבוק', fbAlt: 'המלצה בפייסבוק של', onLinkedin: 'לפתוח את ההמלצה בלינקדאין',
       fromHe: '', showHe: '', showEn: '',
       orig: 'תורגם מאנגלית.', theLetter: 'המכתב המקורי', zoom: 'לחיצה להגדלה', unzoom: 'לחיצה להקטנה',
       shotAlt: 'צילום מסך מלינקדאין של ההמלצה של', shotCap: 'כפי שזה מופיע בלינקדאין', pileLabel: 'המכתבים המקוריים',
@@ -54,7 +54,7 @@
       '<div class="rc-top">' + logo(r) + chip(r, t) + '</div>' +
       '<q><span class="q1">' + esc(q[0]) + '</span><span class="q2">' + esc(q.slice(1).join(' ')) + '</span></q>' +
       (r.stat ? '<span class="stat">' + esc(r.stat[L]) + '</span>' : '') +
-      '<div class="who"><b>' + esc(r.name[L]) + '</b><span>' + esc(r.role[L]) + '</span></div>' +
+      '<div class="who' + (r.avatar ? ' av' : '') + '">' + (r.avatar ? '<img src="' + r.avatar + '" alt="" width="44" height="44">' : '') + '<div><b>' + esc(r.name[L]) + '</b><span>' + esc(r.role[L]) + '</span></div></div>' +
       '<div class="acts">';
     if (r.letter) a += '<button class="a-letter" type="button" data-full="' + r.id + '"><img src="letters/' + r.letter + '-s.webp" alt="" loading="lazy" width="38" height="54"><span>' + t.seeLetter + '</span></button>';
     else if (r.shot) a += '<button class="a-letter li" type="button" data-full="' + r.id + '"><img src="linkedin/' + r.shot + '.webp" alt="" loading="lazy" width="54" height="38"><span>' + t.seeLi + '</span></button>';
@@ -125,10 +125,11 @@
     var r = R.filter(function (x) { return x.id === id; })[0]; if (!r) return; cur = r; showOrig = !!orig;
     var t = T[L], tl = (r.src === 'letter' && L === 'en' && showOrig) ? 'he' : L;
     var body = r.full ? r.full[tl] : r.q[tl], h = '<div class="fh">' + logo(r) + (r.src === 'note' ? chip(r, t) : '') + '</div>' +
-      '<div class="who" style="border:0;margin-top:18px;padding:0"><b id="fullName">' + esc(r.name[L]) + '</b><span>' + esc(r.role[L]) + '</span></div>';
+      '<div class="who' + (r.avatar ? ' av' : '') + '" style="border:0;margin-top:18px;padding:0">' + (r.avatar ? '<img src="' + r.avatar + '" alt="" width="44" height="44">' : '') + '<div><b id="fullName">' + esc(r.name[L]) + '</b><span>' + esc(r.role[L]) + '</span></div></div>';
     var txt = '<div class="ftext"' + (tl === 'he' ? ' dir="rtl" lang="he"' : '') + '>' + (r.full ? body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') : '<p>' + esc(body.join(' ')) + '</p>') + '</div>' +
       (r.note ? '<p class="fnote">' + esc(r.note[L]) + '</p>' : '') + (r.sign ? '<p class="fsign">' + esc(r.sign[L]) + '</p>' : '') +
-      (r.src !== 'letter' && L === 'he' ? '<div class="fmeta"><span class="tr-note">' + t.orig + '</span></div>' : '');
+      (r.src !== 'letter' && L === 'he' ? '<div class="fmeta"><span class="tr-note">' + t.orig + '</span></div>' : '') +
+      (r.fb ? '<figure class="fbshot"><figcaption>' + t.onFb + '</figcaption><img src="facebook/' + r.fb + '.webp" alt="' + esc(t.fbAlt + ' ' + r.name.en) + '" loading="lazy"></figure>' : '');
     if (r.letter) h += '<div class="fletgrid"><div>' + txt + '</div><button type="button" class="fzoom fl" data-zoom aria-label="' + esc(t.letterOf(r)) + '"><img src="letters/' + r.letter + '.webp" alt="' + esc(t.letterOf(r)) + '"></button></div>';
     else {
       if (r.shot) h += '<figure class="fmedia wide"><figcaption>' + (r.linkedin ? '<a href="' + r.linkedin + '" target="_blank" rel="noopener">' + IC.li + '<span>' + t.onLinkedin + '</span></a>' : IC.li) + '</figcaption><img src="linkedin/' + r.shot + '.webp" alt="' + esc(t.shotAlt + ' ' + r.name.en) + '"></figure>';
