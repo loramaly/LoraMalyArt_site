@@ -7,14 +7,12 @@
 <style>
 /* Loozy live demo, its own page: loramaly.art line, a white rounded strip back to the case, then the green demo across the screen */
 body{margin:0;background:#fff}
-.lz-strip{display:flex;align-items:center;gap:12px;margin:var(--lm-g,clamp(10px,1.4vw,20px)) var(--lm-g,clamp(10px,1.4vw,20px)) 0;padding:18px clamp(20px,4vw,72px);
-  background:#fff;border:1px solid #e9e6f2;border-radius:clamp(22px,2.6vw,40px);color:#0d0b12;text-decoration:none;font:600 15px/1 Sora,system-ui,sans-serif}
-.lz-strip svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
-.lz-strip:hover svg{transform:translateX(-4px)}
-.lz-strip:focus,.lz-strip:focus-visible{outline:none}
+.lz-bar{margin:4px clamp(10px,1.4vw,20px) 0}.lz-bar .lmB{margin:0!important}.lz-bar .lm-case{margin-right:clamp(16px,2vw,26px)}
+#try{margin-top:6px!important}
 #try{margin:clamp(10px,1.4vw,20px) var(--lm-g,clamp(10px,1.4vw,20px)) 0;border-radius:clamp(22px,2.6vw,40px);
-  min-height:calc(100vh - 120px);box-sizing:border-box;display:flex;align-items:center;padding-block:clamp(28px,3vw,48px)!important}
-@media (min-width:901px){#try .play{grid-template-columns:1fr auto 1fr}#try .play>div:first-child{justify-self:end;max-width:560px}}
+  min-height:calc(100vh - 60px);box-sizing:border-box;display:flex;align-items:center;padding-block:clamp(28px,3vw,48px)!important}
+@media (min-width:901px){#try .play{grid-template-columns:auto auto;justify-content:center;column-gap:clamp(48px,7vw,140px)}#try .play>div:first-child{max-width:560px}}
+#try .lzp-reset{margin-top:44px}
 #try .wrap{width:100%;max-width:none;box-sizing:border-box;padding-inline:clamp(24px,5vw,80px)!important}
 </style>
 <link rel="stylesheet" href="../_shared/case-nav.css"><link rel="stylesheet" href="css/demo-play.css"><style>:root{--lm-c:#5b49d6}</style>
@@ -24,20 +22,18 @@ body{margin:0;background:#fff}
 <link rel="manifest" href="../../site.webmanifest">
 </head>
 <body>
-<a class="lmB" href="../../" aria-label="Back to loramaly.art"><svg class="ar" viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H1.5M7 1.5 1.5 7 7 12.5"/></svg><span class="lmw"><svg class="lm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20.7846 65.3494" fill="none">
+<div class="lm-bar lz-bar"><a class="lmB" href="../../" aria-label="Back to loramaly.art"><svg class="ar" viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H1.5M7 1.5 1.5 7 7 12.5"/></svg><span class="lmw"><svg class="lm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20.7846 65.3494" fill="none">
 <g>
 <path d="M8.21348 0.64549C9.53854 -0.215162 11.2461 -0.215162 12.5711 0.64549L18.9634 4.79741C20.0992 5.53515 20.7846 6.79754 20.7846 8.15192V16.3087C20.7846 17.6631 20.0992 18.9255 18.9634 19.6632L12.5711 23.8151C11.2461 24.6758 9.53854 24.6758 8.21348 23.8151L1.82118 19.6632C0.685358 18.9255 0 17.6631 0 16.3087V8.15192C0 6.79754 0.685358 5.53515 1.82118 4.79741L8.21348 0.64549Z"/>
 <path d="M2.14479 63.9082C1.05201 63.1699 0.392303 61.9065 0.392303 60.5512L0.392304 53.3887C0.392304 52.0334 1.05201 50.77 2.14479 50.0317L8.29589 45.8762C9.57084 45.015 11.2138 45.015 12.4887 45.8762L18.6398 50.0317C19.7326 50.77 20.3923 52.0334 20.3923 53.3887V60.5512C20.3923 61.9065 19.7326 63.1699 18.6398 63.9082L16.7633 65.1762C16.0992 65.625 15.2034 65.1492 15.2034 64.3477V55.8877C15.2034 55.2203 14.8832 54.5969 14.3502 54.2253L11.4635 52.2121C10.8154 51.7605 9.96917 51.7605 9.32108 52.2121L6.4344 54.2253C5.90136 54.5969 5.58118 55.2203 5.58118 55.8877L5.58118 64.3477C5.58118 65.1492 4.68541 65.625 4.02129 65.1762L2.14479 63.9082Z"/>
 <path d="M20.1452 23.2303C20.3048 23.6654 20.3923 24.1299 20.3923 24.6063V33.8543C20.3923 35.1836 19.7313 36.4261 18.6296 37.1698L12.6306 41.2196C11.2783 42.1324 9.50635 42.1324 8.15402 41.2196L2.155 37.1698C1.05326 36.4261 0.392304 35.1836 0.392304 33.8543V24.6063C0.392304 24.13 0.478904 23.6654 0.638398 23.2303C0.924018 24.0094 1.44804 24.6925 2.155 25.1698L8.15402 29.2196C9.50635 30.1324 11.2783 30.1324 12.6306 29.2196L18.6296 25.1698C19.3365 24.6926 19.8596 24.0093 20.1452 23.2303Z"/>
 </g>
-</svg></span><span>loramaly.art</span></a>
-<a class="lz-strip" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to the Loozy case</a>
+</svg></span><span>loramaly.art</span></a><a class="lm-case" href="./">&larr; Back to the Loozy case</a></div>
 <section class="sec bg-grn" id="try">
   <div class="wrap play">
     <div>
       <div class="k">Live demo</div>
       <h2>try<br>loozy.</h2>
-      <p>This is the real app, not a recording. It runs with a sample day, so tap around freely - nothing is saved.</p>
       <ol class="hw hw-ink">
         <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.7a5 5 0 0 1-3.9-1.9L4.6 15.6a1.5 1.5 0 0 1 2.3-1.9L9 16"/></svg></i><div><b>Tap a meal</b><span>See what's in it, gram for gram.</span></div></li>
         <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6s-5.5 6-5.5 9.6a5.5 5.5 0 0 0 11 0C15.5 12 10 6 10 6z"/><path d="M19 2.5v5M16.5 5h5"/></svg></i><div><b>Add water or oil</b><span>A cup of water, a teaspoon of oil.</span></div></li>
@@ -52,14 +48,7 @@ body{margin:0;background:#fff}
 </section>
 <script>
   // the phone fits the screen height (never wider than 360, never under 260)
-  (function(){var p=document.getElementById('lzp');function fit(){var w=Math.floor((innerHeight-120-2*Math.min(48,Math.max(28,innerWidth*.03))-70)*390/845);w=Math.max(260,Math.min(innerWidth<=900?320:360,w,innerWidth-56));p.style.setProperty('--w',w)}fit();addEventListener('resize',fit)})();
+  (function(){var p=document.getElementById('lzp');function fit(){var w=Math.floor((innerHeight-100-2*Math.min(48,Math.max(28,innerWidth*.03))-70)*390/845);w=Math.max(260,Math.min(innerWidth<=900?320:360,w,innerWidth-56));p.style.setProperty('--w',w)}fit();addEventListener('resize',fit)})();
 </script>
-<a class="lmB bt" href="../../" aria-label="Back to loramaly.art"><svg class="ar" viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H1.5M7 1.5 1.5 7 7 12.5"/></svg><span class="lmw"><svg class="lm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20.7846 65.3494" fill="none">
-<g>
-<path d="M8.21348 0.64549C9.53854 -0.215162 11.2461 -0.215162 12.5711 0.64549L18.9634 4.79741C20.0992 5.53515 20.7846 6.79754 20.7846 8.15192V16.3087C20.7846 17.6631 20.0992 18.9255 18.9634 19.6632L12.5711 23.8151C11.2461 24.6758 9.53854 24.6758 8.21348 23.8151L1.82118 19.6632C0.685358 18.9255 0 17.6631 0 16.3087V8.15192C0 6.79754 0.685358 5.53515 1.82118 4.79741L8.21348 0.64549Z"/>
-<path d="M2.14479 63.9082C1.05201 63.1699 0.392303 61.9065 0.392303 60.5512L0.392304 53.3887C0.392304 52.0334 1.05201 50.77 2.14479 50.0317L8.29589 45.8762C9.57084 45.015 11.2138 45.015 12.4887 45.8762L18.6398 50.0317C19.7326 50.77 20.3923 52.0334 20.3923 53.3887V60.5512C20.3923 61.9065 19.7326 63.1699 18.6398 63.9082L16.7633 65.1762C16.0992 65.625 15.2034 65.1492 15.2034 64.3477V55.8877C15.2034 55.2203 14.8832 54.5969 14.3502 54.2253L11.4635 52.2121C10.8154 51.7605 9.96917 51.7605 9.32108 52.2121L6.4344 54.2253C5.90136 54.5969 5.58118 55.2203 5.58118 55.8877L5.58118 64.3477C5.58118 65.1492 4.68541 65.625 4.02129 65.1762L2.14479 63.9082Z"/>
-<path d="M20.1452 23.2303C20.3048 23.6654 20.3923 24.1299 20.3923 24.6063V33.8543C20.3923 35.1836 19.7313 36.4261 18.6296 37.1698L12.6306 41.2196C11.2783 42.1324 9.50635 42.1324 8.15402 41.2196L2.155 37.1698C1.05326 36.4261 0.392304 35.1836 0.392304 33.8543V24.6063C0.392304 24.13 0.478904 23.6654 0.638398 23.2303C0.924018 24.0094 1.44804 24.6925 2.155 25.1698L8.15402 29.2196C9.50635 30.1324 11.2783 30.1324 12.6306 29.2196L18.6296 25.1698C19.3365 24.6926 19.8596 24.0093 20.1452 23.2303Z"/>
-</g>
-</svg></span><span>loramaly.art</span></a>
 </body>
 </html>
