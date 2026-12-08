@@ -3,7 +3,7 @@
   var R = window.RECS || [], $ = function (s, r) { return (r || document).querySelector(s); };
   var T = {
     en: {
-      eyebrow: '', h1a: 'kind', h1b: 'words',
+      eyebrow: '', h1a: 'kind', h1b: 'words', back: 'Back',
       lead: 'Signed letters and LinkedIn recommendations from people I worked with.',
       fPeople: 'clients', fLetters: 'letters', fLinkedin: 'LinkedIn',
       all: 'All', letter: 'Signed letters', linkedin: 'LinkedIn', note: 'Client notes',
@@ -15,7 +15,7 @@
       letterOf: function (r) { return r.name.en + ' · ' + r.role.en.replace(/\n/g, ', '); }
     },
     he: {
-      eyebrow: '', h1a: 'המלצות', h1b: 'ומכתבי תודה',
+      eyebrow: '', h1a: 'המלצות', h1b: 'ומכתבי תודה', back: 'חזרה',
       lead: 'מכתבים והמלצות מלינקדאין מאנשים שעבדתי איתם.',
       fPeople: 'לקוחות', fLetters: 'מכתבים', fLinkedin: 'לינקדאין',
       all: 'הכול', letter: 'מכתבים', linkedin: 'לינקדאין', note: 'ציטוטים מלקוחות',
@@ -42,7 +42,7 @@
   var LETTERS = R.filter(function (r) { return r.letter; });
 
   function logo(r) {
-    if (r.logo) return '<span class="rc-logo" role="img" aria-label="' + esc(r.role.en.split('\n').pop()) + '" style="--lg:url(../assets/img/' + r.logo.f + ');--h:' + r.logo.h + 'px;--r:' + r.logo.r + '"></span>';
+    if (r.logo) return '<span class="rc-logo' + (r.logo.img ? ' img' : '') + '" role="img" aria-label="' + esc(r.role.en.split('\n').pop()) + '" style="--lg:url(../assets/img/' + r.logo.f + ');--h:' + r.logo.h + 'px;--r:' + r.logo.r + (r.logo.c ? ';--lc:' + r.logo.c : '') + '"></span>';
     if (r.word) return '<span class="rc-word" aria-hidden="true">' + esc(r.word) + '</span>';
     return '<span class="rc-mono" aria-hidden="true">' + esc(r.mono || '') + '</span>';
   }
@@ -60,7 +60,7 @@
       '<div class="who' + (r.avatar ? ' av' : '') + '">' + (r.avatar ? '<img src="' + r.avatar + '" alt="" width="44" height="44">' : '') + '<div><b>' + esc(r.name[L]) + '</b><span>' + esc(r.role[L]) + '</span></div></div>' +
       '<div class="acts">';
     if (r.letter) a += '<button class="a-letter" type="button" data-full="' + r.id + '"><img src="letters/' + r.letter + '-s.webp" alt="" loading="lazy" width="38" height="54"><span>' + t.seeLetter + '</span></button>';
-    else if (r.via === 'fb') a += '<button class="a-letter fbl" type="button" data-full="' + r.id + '"><span class="fbi">' + IC.fb + '</span><span>' + t.seeFb + '</span></button>';
+    else if (r.via === 'fb') a += '<button class="a-letter fbl" type="button" data-full="' + r.id + '"><span class="fbth"><img src="facebook/hanan-post.webp" alt="" loading="lazy" width="46" height="46"><i>' + IC.fb + '</i></span><span>' + t.seeFb + '</span></button>';
     else if (r.shot) a += '<button class="a-letter li" type="button" data-full="' + r.id + '"><img src="linkedin/' + r.shot + '.webp" alt="" loading="lazy" width="54" height="38"><span>' + t.seeLi + '</span></button>';
     else if (r.full) a += '<button class="a-full" type="button" data-full="' + r.id + '"><span>' + t.readFull + '</span>' + IC.ar + '</button>';
     return a + '</div></div>';
@@ -95,113 +95,79 @@
     });
   }
 
+  /* switching filters: the board keeps its height while it swaps, the page does not scroll, and the cards
+     simply fade over instead of dropping in again one by one */
+  var swapT = 0;
+  function setFilter(f) {
+    if (f === F) return;
+    var bd = $('#board'), y = scrollY, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    clearTimeout(swapT);
+    bd.style.minHeight = bd.offsetHeight + 'px';
+    bd.classList.add('fading');
+    swapT = setTimeout(function () {
+      F = f; filters(); bd.classList.add('still'); layout();
+      bd.querySelectorAll('.rc').forEach(function (el) { el.classList.add('in'); el.style.transitionDelay = ''; if (io) io.unobserve(el); });
+      var from = bd.style.minHeight; bd.style.minHeight = '';
+      var to = bd.offsetHeight, rest = document.documentElement.scrollHeight - to,
+          keep = Math.max(to, Math.ceil(y + innerHeight - rest)); /* never shorter than what keeps the page where it is */
+      bd.style.minHeight = from; void bd.offsetHeight; scrollTo(0, y);
+      bd.style.minHeight = keep + 'px';
+      bd.classList.remove('fading');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { bd.classList.remove('still'); }); });
+      if (keep === to) swapT = setTimeout(function () { bd.style.minHeight = ''; }, 500);
+    }, still ? 0 : 170);
+  }
   function filters() {
     var t = T[L], cnt = function (s) { return R.filter(function (r) { return s === 'all' || r.src === s; }).length; };
     $('#filters').innerHTML = ['all', 'letter', 'linkedin', 'note'].map(function (k) {
       return '<button type="button" data-f="' + k + '" aria-pressed="' + (F === k) + '">' + t[k] + '<i>(' + cnt(k) + ')</i></button>';
     }).join('');
   }
-  /* the hero: letters and LinkedIn squares drop in, settle in a neat heap, can be dragged and thrown (Lora 12-08, sketch 1) */
-  var HEAVY = ['ronen', 'stas', 'niloosoft'], SIM = null;
+  /* the hero: the real letters, the LinkedIn screenshots and Hanan's Facebook note turn slowly on a hexagon orbit,
+     the same carousel as Selected Works on loramaly.art, smaller. Decoration only: nothing to click or drag. */
+  var ORB = null;
+  var ORDER = ['okinawa','michael','ditta','kgi','shamir','salsa','yamit','ronen','cyberspace','asa','changevip','stas','dancestyle','niloosoft'];
+  var SIZE = { okinawa: 1, michael: 1.05, ditta: .86, kgi: 1.08, shamir: .92, salsa: .9, yamit: 1.04, ronen: .96, cyberspace: .88, asa: 1, changevip: .94, stas: .9, dancestyle: 1.06, niloosoft: .96 };
   function pile() {
-    var p = $('#pile'), items = R.filter(function (r) { return r.letter || r.src === 'linkedin'; });
-    /* the big companies land last, so they sit at the front, on top */
-    items.sort(function (a, b) { return (HEAVY.indexOf(a.id) > -1) - (HEAVY.indexOf(b.id) > -1); });
-    p.setAttribute('aria-label', T[L].pileLabel);
-    p.innerHTML = items.map(function (r) {
-      var heavy = HEAVY.indexOf(r.id) > -1, lab = ' aria-label="' + esc(r.name[L]) + '"';
-      if (r.letter) return '<button type="button" class="pl' + (heavy ? ' hv' : '') + '" data-full="' + r.id + '"' + lab + '><img src="letters/' + r.letter + '-s.webp" alt="" draggable="false"></button>';
-      return '<button type="button" class="pl sq' + (heavy ? ' hv' : '') + '" data-full="' + r.id + '"' + lab + '>' + logo(r) + '<span class="lib">' + IC.li + '</span></button>';
+    var p = $('#pile'), items = ORDER.map(function (id) { return R.filter(function (r) { return r.id === id; })[0]; }).filter(Boolean);
+    p.setAttribute('aria-label', T[L].pileLabel); p.setAttribute('role', 'group');
+    p.innerHTML = '<svg class="orb-line" aria-hidden="true"><path/></svg>' + items.map(function (r) {
+      var src = r.letter ? 'letters/' + r.letter + '-s.webp' : r.via === 'fb' ? 'facebook/hanan-post.webp' : 'linkedin/' + r.shot + '.webp';
+      return '<span class="pl' + (r.letter ? '' : r.via === 'fb' ? ' fb' : ' li') + '" data-id="' + r.id + '" data-full="' + r.id + '" role="button" tabindex="0" aria-label="' + esc(r.name[L] || r.name.en) + '"><img src="' + src + '" alt="" draggable="false"></span>';
     }).join('');
-    if (SIM) SIM.stop();
-    SIM = gravity(p);
+    if (ORB) ORB.stop();
+    ORB = orbit(p);
   }
-  function gravity(st) {
-    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, B = [], W, H, run = true, raf = 0;
-    var els = [].slice.call(st.children);
-    function floorY() {
-      var f = $('#facts'), sr = st.getBoundingClientRect(), fr = f.getBoundingClientRect();
-      /* side by side: land no lower than the clients line; stacked (mobile): the pile's own bottom */
-      return innerWidth > 1000 ? Math.min(fr.bottom - sr.top, sr.height) : sr.height;
-    }
-    function size() { W = st.clientWidth; H = floorY(); }
-    function init() {
-      size();
-      var n = els.length;
-      els.forEach(function (el, i) {
-        var w = el.offsetWidth, h = el.offsetHeight, hv = el.classList.contains('hv');
-        /* slots spread across the width, the heavy ones in the middle */
-        var slot = hv ? .5 + (HEAVY.length > 1 ? (i - (n - HEAVY.length) - 1) * .16 : 0) : (i + .5) / (n - HEAVY.length);
-        B.push({ el: el, w: w, h: h, r: Math.min(w, h) * .5, tx: W * (.12 + slot * .76), x: W * (.12 + slot * .76) + (Math.random() - .5) * 60,
-          y: -h - i * 90 - (hv ? 260 : 0), vx: 0, vy: 0, a: (Math.random() - .5) * 30, va: 0, rest: (i % 2 ? 1 : -1) * (2 + Math.random() * 6),
-          s: 1, hov: false, drag: false, z: hv ? (el.classList.contains('sq') ? 50 : 30) + i : 10 + i });
-        el.style.zIndex = B[i].z;
-      });
-      if (reduce) { for (var k = 0; k < 900; k++) sim(1 / 120); paint(); return; }
-      var last = performance.now();
-      (function loop(t) { if (!run) return; var dt = Math.min((t - last) / 1000, 1 / 30); last = t; sim(dt); paint(); raf = requestAnimationFrame(loop); })(last);
-    }
-    function sim(dt) {
-      var sub = 4, h = dt / sub;
-      for (var s = 0; s < sub; s++) {
-        B.forEach(function (b) {
-          if (b.drag) return;
-          b.vy += 2400 * h;
-          b.vx += (b.tx - b.x) * 3 * h;
-          b.vx *= Math.pow(.25, h); b.vy *= Math.pow(.9, h);
-          b.x += b.vx * h; b.y += b.vy * h;
-          var fl = H - b.h * .5;
-          if (b.y > fl) { b.y = fl; if (b.vy > 0) b.vy *= -.18; b.vx *= .9; }
-          if (b.x < b.w * .5) { b.x = b.w * .5; b.vx = Math.abs(b.vx) * .4; }
-          if (b.x > W - b.w * .5) { b.x = W - b.w * .5; b.vx = -Math.abs(b.vx) * .4; }
-          b.va += ((b.rest - b.a) * 22 - b.va * 8 + b.vx * .15) * h;
-          b.a += b.va * h;
-        });
-        for (var i = 0; i < B.length; i++) for (var j = i + 1; j < B.length; j++) {
-          var p = B[i], q = B[j], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || .01, m = (p.r + q.r) * .62;
-          if (d < m) {
-            var o = (m - d) / d, pw = p.drag ? 0 : q.drag ? 1 : .5, qw = q.drag ? 0 : p.drag ? 1 : .5;
-            p.x -= dx * o * pw; p.y -= dy * o * pw; q.x += dx * o * qw; q.y += dy * o * qw;
-            var rv = (q.vx - p.vx) * dx / d + (q.vy - p.vy) * dy / d;
-            if (rv < 0) { var im = rv * .6; if (!p.drag) { p.vx += im * dx / d * pw * 2; p.vy += im * dy / d * pw * 2; } if (!q.drag) { q.vx -= im * dx / d * qw * 2; q.vy -= im * dy / d * qw * 2; } }
-          }
-        }
-      }
-      B.forEach(function (b) { b.s += ((b.hov || b.drag ? 1.08 : 1) - b.s) * Math.min(1, dt * 14); });
-    }
-    function paint() {
-      B.forEach(function (b) {
-        var lift = (b.s - 1) * 120;
-        b.el.style.transform = 'translate(' + (b.x - b.w / 2) + 'px,' + (b.y - b.h / 2 - lift) + 'px) rotate(' + (b.hov ? b.a * .4 : b.a) + 'deg) scale(' + b.s + ')';
+  function orbit(st) {
+    /* No card ever jumps over another: two cards only swap layers when they are level in depth, and that happens
+       at the very front and the very back. At the front the cards are spread apart so they never overlap there;
+       at the back they fade almost out, so the swap can't be seen. */
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, run = true, raf = 0, rot = 0, last = performance.now();
+    var cards = [].slice.call(st.querySelectorAll('.pl')), path = st.querySelector('.orb-line path'), svg = st.querySelector('.orb-line');
+    var N = cards.length, step = Math.PI * 2 / N, hov = null, K = .3;
+    cards.forEach(function (c) { c.hv = 0; c.addEventListener('pointerenter', function () { hov = c; }); c.addEventListener('pointerleave', function () { if (hov === c) hov = null; }); });
+    function ss(e0, e1, x) { var t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); }
+    function draw(ease) {
+      var W = st.clientWidth, H = st.clientHeight, k = Math.max(.7, Math.min(1.2, W / 680)), Rx = W * .35, Ry = H * .24, cx = W / 2, cy = H * .42;
+      function g(a) { var t = a + K * Math.sin(a), dd = (Math.cos(t) + 1) / 2; return { dd: dd, x: cx + Math.sin(t) * Rx, y: cy + Math.cos(t) * Ry }; }
+      var d = ''; for (var j = 0; j <= 96; j++) { var q = g(j / 96 * Math.PI * 2); d += (j ? 'L' : 'M') + q.x.toFixed(1) + ' ' + q.y.toFixed(1); }
+      path.setAttribute('d', d + 'Z'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      cards.forEach(function (c, i) {
+        var q = g(i * step - rot);
+        c.hv += ((c === hov ? 1 : 0) - c.hv) * (ease ? .14 : 1);
+        var s = (.5 + .5 * q.dd) * k * (SIZE[c.getAttribute('data-id')] || 1) * (1 + .14 * c.hv);
+        c.style.transform = 'translate(' + q.x.toFixed(1) + 'px,' + q.y.toFixed(1) + 'px) translate(-50%,-50%) scale(' + s.toFixed(3) + ')';
+        var br = .7 + .3 * q.dd; br += (1 - br) * c.hv;
+        c.style.filter = 'brightness(' + br.toFixed(3) + ')';
+        c.style.zIndex = 10 + Math.round(q.dd * 1000);
       });
     }
-    /* drag & throw; a short click still opens the recommendation */
-    var cur = null, moved = 0, hist = [];
-    st.onpointerdown = function (e) {
-      var el = e.target.closest('.pl'); if (!el) return;
-      cur = B.find(function (b) { return b.el === el; }); cur.drag = true; moved = 0; hist = [];
-      var r = st.getBoundingClientRect(); cur.ox = e.clientX - r.left - cur.x; cur.oy = e.clientY - r.top - cur.y;
-      el.classList.add('drag'); el.style.zIndex = 60; el.setPointerCapture(e.pointerId);
-    };
-    st.onpointermove = function (e) {
-      if (!cur) return; var r = st.getBoundingClientRect(), nx = e.clientX - r.left - cur.ox, ny = e.clientY - r.top - cur.oy;
-      moved += Math.abs(nx - cur.x) + Math.abs(ny - cur.y); cur.x = nx; cur.y = ny; cur.a *= .85;
-      hist.push([performance.now(), nx, ny]); if (hist.length > 6) hist.shift();
-      if (reduce) paint();
-    };
-    st.onpointerup = st.onpointercancel = function () {
-      if (!cur) return; var b = cur; cur = null; b.drag = false; b.el.classList.remove('drag');
-      setTimeout(function () { b.el.style.zIndex = b.z; }, 700);
-      st.dataset.moved = moved > 6 ? '1' : '';
-      if (moved > 6 && hist.length > 1) { var a = hist[0], z = hist[hist.length - 1], t = (z[0] - a[0]) / 1000 || .016; b.vx = (z[1] - a[1]) / t; b.vy = (z[2] - a[2]) / t; b.va = b.vx * .05; }
-      if (reduce) { for (var k = 0; k < 600; k++) sim(1 / 120); paint(); }
-    };
-    st.addEventListener('click', function (e) { if (st.dataset.moved) { e.stopPropagation(); e.preventDefault(); st.dataset.moved = ''; } }, true);
-    st.onpointerover = function (e) { var el = e.target.closest('.pl'); B.forEach(function (b) { b.hov = b.el === el; }); };
-    st.onpointerleave = function () { B.forEach(function (b) { b.hov = false; }); };
-    addEventListener('resize', size);
-    if (document.readyState === 'complete') init(); else addEventListener('load', init);
-    return { stop: function () { run = false; cancelAnimationFrame(raf); removeEventListener('resize', size); } };
+    function loop(now) { if (!run) return; var dt = Math.min(50, now - last); last = now; rot += step / 4600 * dt * (hov ? .15 : 1); draw(true); raf = requestAnimationFrame(loop); }
+    function fit() { draw(false); }
+    addEventListener('resize', fit);
+    draw(false);
+    if (!reduce) raf = requestAnimationFrame(loop);
+    return { stop: function () { run = false; cancelAnimationFrame(raf); removeEventListener('resize', fit); } };
   }
   function text() {
     var t = T[L];
@@ -260,14 +226,17 @@
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-l]'); if (b) return setLang(b.getAttribute('data-l'));
-    b = e.target.closest('[data-f]'); if (b) { F = b.getAttribute('data-f'); filters(); layout(); return; }
+    b = e.target.closest('[data-f]'); if (b) return setFilter(b.getAttribute('data-f'));
     b = e.target.closest('[data-full]'); if (b) return openFull(b.getAttribute('data-full'));
-    b = e.target.closest('[data-zoom]'); if (b) { fullD.classList.toggle('zoomed'); return; }
+    b = e.target.closest('[data-unzoom]'); if (b) { fullD.classList.remove('zoomed'); return; }
+    b = e.target.closest('[data-zoom]'); if (b) { fullD.classList.toggle('zoomed'); if (fullD.classList.contains('zoomed')) $('#full .fx').scrollTop = 0; return; }
     b = e.target.closest('[data-orig]'); if (b) return openFull(cur.id, !showOrig);
     b = e.target.closest('[data-d]'); if (b) { li = (li + +b.getAttribute('data-d') + LETTERS.length) % LETTERS.length; return showLetter(); }
     if (e.target.closest('[data-close]') || e.target === fullD || e.target === lbD) { (e.target.closest('dialog') || e.target).close(); }
   });
+  fullD.addEventListener('cancel', function (e) { if (fullD.classList.contains('zoomed')) { e.preventDefault(); fullD.classList.remove('zoomed'); } });
   document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.pile [data-full]')) { e.preventDefault(); return openFull(e.target.getAttribute('data-full')); }
     if (!lbD.open) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { li = (li + (e.key === 'ArrowRight' ? 1 : -1) + LETTERS.length) % LETTERS.length; showLetter(); }
   });

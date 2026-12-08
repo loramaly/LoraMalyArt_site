@@ -6,7 +6,7 @@ window.RECS = [
 {
   id: 'ronen', src: 'linkedin', shot: 'ronen', name: { en: 'Ronen Chen', he: 'רונן חן' },
   role: { en: 'CEO\nElephantStock', he: 'מנכ"ל\nElephantStock' },
-  logo: { f: 'elephantstock.svg', r: 227 / 40, h: 24 }, tone: 'mint', date: { en: 'managed Larisa directly', he: 'ניהל את לריסה ישירות' },
+  logo: { f: 'elephantstock.svg', r: 227 / 40, h: 24, img: 1 }, tone: 'mint', date: { en: 'managed Larisa directly', he: 'ניהל את לריסה ישירות' },
   linkedin: 'https://www.linkedin.com/in/darbiz/details/recommendations/',
   q: {
     en: ["I had the pleasure of working with Larisa and she's easily is one of the best designers I've worked with.",
@@ -26,7 +26,7 @@ window.RECS = [
 {
   id: 'niloosoft', src: 'letter', letter: 'niloosoft', name: { en: 'Nimrod Ronen', he: 'נימרוד רונן' },
   role: { en: 'CEO\nNiloosoft', he: 'מנכ"ל\nנילוסופט' },
-  logo: { f: 'niloosoft2.webp', r: 94 / 44, h: 40 }, tone: 'white',
+  logo: { f: 'rec-niloosoft-lora.png', r: 134 / 70, h: 44, img: 1 }, tone: 'white',
   q: {
     he: ["זכרנו לטובה את השירות והתוצרים המקצועיים שלריסה נתנה לנו, שלא השתוו לתוצרים שקיבלנו במהלך השנים ממעצבים אחרים בשוק, ולכן פנינו אליה.",
          "במקביל, עבדנו איתה על מיתוג מחדש לנילוסופט, שהקפיץ את נראות החברה בעיני הלקוחות ואת מקומנו בשוק מול המתחרים.",
@@ -52,7 +52,7 @@ window.RECS = [
 {
   id: 'stas', src: 'linkedin', shot: 'stas', name: { en: 'Stas Birman', he: 'סטס בירמן' },
   role: { en: 'IT Integration Development Team Leader\nPartner', he: 'ראש צוות פיתוח אינטגרציה IT\nפרטנר' },
-  logo: { f: 'partner-2.png', r: 127 / 31, h: 22 }, tone: 'white', date: { en: 'worked with Larisa on different teams', he: 'עבד עם לריסה בצוותים שונים' },
+  logo: { f: 'partner-2.png', r: 127 / 31, h: 22, c: '#000' }, tone: 'white', date: { en: 'worked with Larisa on different teams', he: 'עבד עם לריסה בצוותים שונים' },
   linkedin: 'https://www.linkedin.com/in/darbiz/details/recommendations/',
   q: {
     en: ["Larisa is an amazing UI/UX designer.",
@@ -67,7 +67,7 @@ window.RECS = [
 {
   id: 'michael', src: 'linkedin', shot: 'michael', name: { en: 'Michael Chachashvili', he: 'מיכאל צ\'צ\'שווילי' },
   role: { en: 'Founder\nCustomer acquisition specialist\nShopping Ads Solutions', he: 'מייסד\nמומחה לגיוס לקוחות\nShopping Ads Solutions' },
-  logo: { f: 'sas.svg', r: 377 / 76, h: 32 }, tone: 'lilac', date: { en: 'managed Larisa directly', he: 'ניהל את לריסה ישירות' },
+  logo: { f: 'rec-sas-lora.svg', r: 495 / 109, h: 34, img: 1 }, tone: 'lilac', date: { en: 'managed Larisa directly', he: 'ניהל את לריסה ישירות' },
   linkedin: 'https://www.linkedin.com/in/darbiz/details/recommendations/',
   q: {
     en: ["I had the pleasure of working with Larisa on several important initiatives for Shopping Ads Solutions, and I was consistently impressed by her ability to combine strategic thinking with strong design execution.",
@@ -85,7 +85,7 @@ window.RECS = [
 {
   id: 'shamir', src: 'note', via: 'fb', avatar: 'facebook/hanan.webp', name: { en: 'Dr. Hanan Tomer', he: 'ד"ר חנן תומר' },
   role: { en: 'Head of Marketing Communications\nAssaf Harofeh Medical Center', he: 'ראש תקשורת שיווקית\nהמרכז הרפואי אסף הרופא' },
-  logo: { f: 'shamir.webp', r: 213 / 67, h: 30 }, tone: 'mint',
+  logo: { f: 'shamir.webp', r: 213 / 67, h: 30, c: '#00436b' }, tone: 'mint',
   q: {
     en: ["The meeting with Larisa and her team was professional, during which we received comments and ideas for designing our Facebook page.",
          "The work itself was done to our satisfaction and within a relatively short period of time.",
@@ -99,7 +99,7 @@ window.RECS = [
 {
   id: 'yamit', src: 'letter', letter: 'yamit', name: { en: 'Robbie Kisos', he: 'רובי קיסוס' },
   role: { en: 'Marketing Director\nYamit 2000 water park', he: 'מנהל השיווק\nימית ספארק המים' },
-  logo: { f: 'yamit.webp', r: 110 / 25, h: 22 }, tone: 'mint',
+  logo: { f: 'rec-yamit-full.webp', r: 730 / 200, h: 26, c: 'linear-gradient(90deg,#1f47a8 0 72%,#4a8fd6 72%)' }, tone: 'mint',
   q: {
     he: ["אנו עובדים עמך מעל 3 שנים, ולשמחתנו נוכחנו להכירך כאשת מקצוע ברמה הגבוהה ביותר, מוכשרת, אחראית, יוזמת ויצירתית.",
          "במשך כל התקופה, ליווית אותנו כ\"אחת מהצוות\", ונתת מענה לבקשותינו באופן מהיר ומקצועי.",
@@ -118,7 +118,7 @@ window.RECS = [
 {
   id: 'kgi', src: 'letter', letter: 'kgi', fb: 'kgi', name: { en: 'Miri Menachem', he: 'מירי מנחם' },
   role: { en: 'Head of Business Development\nKGI Law Offices', he: 'מנהלת פיתוח עסקי\nכץ, גבע, איצקוביץ, משרד עורכי דין' },
-  logo: { f: 'kgi3.webp', r: 64 / 41, h: 42 }, tone: 'warm',
+  logo: { f: 'kgi3.webp', r: 64 / 41, h: 42, c: '#4458a8' }, tone: 'warm',
   q: {
     en: ["Larisa has developed 2 websites for our office, including site maintenance for more than a decade.",
          "All the work with Ms. Larisa comes with a wide range of ideas, sketches, creativity and innovation, all the way to the right choice and a finished result of a very high level, and all of it is done while listening and thinking together with us.",
@@ -146,7 +146,7 @@ window.RECS = [
 {
   id: 'okinawa', src: 'letter', letter: 'okinawa', name: { en: 'Erez Weiser', he: 'ארז וייסר' },
   role: { en: 'CEO & Owner\nOkinawa sushi & sake diner', he: 'מנכ"ל ובעלים\nאוקינאווה' },
-  logo: { f: 'okinawa-logo.webp', r: 279 / 300, h: 64 }, tone: 'white',
+  logo: { f: 'okinawa-logo.webp', r: 279 / 300, h: 64, c: '#111' }, tone: 'white',
   q: {
     he: ["במהלך פגישתנו עם לריסה, גילינו זווית ראייה שונה ביחס לויזואליות של המותג, והבנו שכדאי להכניס בו מעט שינויים כדי לייעלו.",
          "במקצועיותם, צוות Design Area הכניסו חן למותג, כך שהפך לשיווקי יותר.",
@@ -171,7 +171,7 @@ window.RECS = [
 {
   id: 'dancestyle', src: 'letter', letter: 'dancestyle', name: { en: 'Ben Roden', he: 'בן רודן' },
   role: { en: 'CEO & Owner\nDance Style', he: 'מנכ"ל ובעלים\nדאנס סטייל' },
-  logo: { f: 'dancestyle.webp', r: 165 / 132, h: 56 }, tone: 'lilac',
+  logo: { f: 'dancestyle.webp', r: 165 / 132, h: 56, c: '#4b4d43' }, tone: 'lilac',
   q: {
     he: ["היינו מאוד מופתעים כאשר לריסה וצוות Design Area הגישו לנו את הקטלוג שעיצבו.",
          "ניתן היה לראות בו את ההקפדה על הפרטים הקטנים ושמירה על אופי המותג, ההתייחסות לנוחות הלקוח שמקבל את הקטלוג והעברת מסר שיווקי וברור.",
@@ -215,7 +215,7 @@ window.RECS = [
 {
   id: 'cyberspace', src: 'letter', letter: 'cyberspace', name: { en: 'Kobi Mizrahi', he: 'קובי מזרחי' },
   role: { en: 'CTO\nCyberspace Gaming', he: 'CTO\nסייברספייס גיימינג' },
-  logo: { f: 'cyberspace.webp', r: 168 / 72, h: 42 }, tone: 'white',
+  logo: { f: 'rec-cyberspace-color.webp', r: 190 / 84, h: 42, img: 1 }, tone: 'white',
   q: {
     he: ["ההכרות הראשונה שלנו עם Design Area החלה עם פרוייקט עיצוב דף אוהדים למשחק \"צוללות על פרסים\" שפיתחנו בפייסבוק.",
          "התוצאות היו מעולות והייתי שבע רצון מהמקצועיות, השירות האדיב והיצירתיות.",
@@ -236,7 +236,7 @@ window.RECS = [
 {
   id: 'salsa', src: 'letter', letter: 'salsa', name: { en: 'Nurit Pasternak', he: 'נורית פסטרנק' },
   role: { en: 'Director of Public Relations\nIsraeli Salsa Congress', he: 'מנהלת יח"צ\nקונגרס הסלסה הישראלי' },
-  logo: { f: 'israeli-salsa-congress-logo.webp', r: 175 / 88, h: 46 }, tone: 'lilac',
+  logo: { f: 'rec-salsa-full.webp', r: 544 / 340, h: 52, c: 'linear-gradient(90deg,#e6b422 0 23%,#3b8ed6 23%)' }, tone: 'lilac',
   q: {
     he: ["ברצוני להודות לך בשם כל צוות ההפקה וניהול קונגרס הסלסה הישראלי על העבודה המדהימה שביצעת עבור ארועי הקונגרס.",
          "זו לא השנה הראשונה שאנו עובדים יחד אבל בכל שנה את מפתיעה אותנו מחדש בנכונות, ההקשבה, המקצועיות, היצירתיות והביצוע כמובן.",
@@ -260,7 +260,7 @@ window.RECS = [
 {
   id: 'changevip', src: 'letter', letter: 'changevip', name: { en: 'Orit Petel', he: 'אורית פטל' },
   role: { en: 'Operations Manager\nChange VIP Members Club', he: 'מנהלת תפעול\nCHANGE VIP' },
-  logo: { f: 'rec-changevip.webp', r: 158 / 57, h: 40 }, tone: 'warm',
+  logo: { f: 'rec-changevip.webp', r: 158 / 57, h: 40, c: 'linear-gradient(#e2312b,#e2312b) 50% 85%/90% 18% no-repeat,#1d1d1f' }, tone: 'warm',
   q: {
     he: ["לריסה, המקצועיות שלך, האדרנלין שלך, התגובה המהירה והיצירתית עושים את ההבדל!!!",
          "ליווית אותנו החל מהקמת החברה, היית שותפה מלאה לכל התהליך והפכת לחלק מהצוות!!",
@@ -288,7 +288,7 @@ window.RECS = [
 {
   id: 'ditta', src: 'letter', letter: 'ditta', name: { en: 'Zion Perjon', he: 'ציון פרג\'ון' },
   role: { en: 'CEO & Owner\nDitta restaurant, Tel Aviv', he: 'מנכ"ל ובעלים\nדיטה' },
-  logo: { f: 'rec-ditta.webp', r: 112 / 60, h: 56 }, tone: 'warm',
+  logo: { f: 'rec-ditta-full.webp', r: 198 / 149, h: 74, img: 1 }, tone: 'warm',
   q: {
     he: ["במהלך כל התקופה ניתנו לנו פתרונות מהירים המתבססים על הקו העיצובי ושומרים על אופי המותג, וקיבלנו מענה זריז ותוצאות מעולות לכל בקשה שהעברנו.",
          "לאור שביעות רצוננו, נעזרנו ב- Design Area למיתוג מסעדה נוספת שפתחנו - מסעדת \"ברדיטה\" שפתחנו בשוק הפשפשים ביפו.",

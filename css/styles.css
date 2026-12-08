@@ -2622,3 +2622,55 @@ html.cur-off .cursor{opacity:0!important}
 .fx-wa i svg{width:16px;height:16px;fill:none;stroke:var(--aqua);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .fx-wa b{font-weight:400;transition:translate .25s}
 .fx-wa:hover b{translate:3px 0}
+/* 12-08 footer: more room below, Lora Maly lower; name | role side by side, phone + WhatsApp in one line, email in white */
+.contact{margin-bottom:80px}
+.contact-field{height:calc(50vh + 140px)!important}
+.contact-ground{bottom:-140px!important}
+.contact .foot-in.fx{translate:0 110px}
+@media (min-width:641px){
+.foot-in.fx{display:grid!important;grid-template-columns:auto auto;justify-content:start;align-content:end;align-items:center;column-gap:clamp(28px,3vw,44px)}
+.foot-in.fx .fx-id{grid-column:1;grid-row:1}
+.foot-in.fx .fi-role{grid-column:2;grid-row:1;margin:0!important;align-self:center}
+.foot-in.fx .fx-ph{grid-column:1;grid-row:2;margin-top:3.4vh;align-self:center}
+.foot-in.fx .fx-wa{grid-column:2;grid-row:2;margin-top:3.4vh;justify-self:start}
+.foot-in.fx .fx-em{grid-column:1 / -1;grid-row:3;color:#fff!important}
+.foot-in.fx .soc{grid-column:1 / -1;grid-row:4}
+.foot-in.fx .fi-copy{grid-column:1 / -1;grid-row:5;margin-top:4.6vh!important}
+}
+.foot-in.fx .fx-em{color:#fff!important}
+.foot-in.fx .fi-copy{margin-top:4.6vh!important}
+.foot-in.fx .fx-em{font-weight:400!important}
+/* 12-08 Lora: contact popup: no decorative hexagon, Close sits at the end of the reading line (right in English, left in Hebrew) */
+.cpop-x{left:auto;right:18px}
+[dir=rtl] .cpop-x{right:auto;left:18px}
+/* 12-08 Lora: footer is one centred column under the "Let's talk" hexagon: logo, role, the three contact rows
+   from the pop-up, the icons, and the copyright as the very last line */
+.contact .foot-in.fx{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;
+  top:calc(12.5vh + 64px);bottom:auto;height:auto;padding:0!important;translate:none}
+.foot-in.fx .fx-id{justify-content:center}
+.foot-in.fx .fi-role{margin:2.6vh 0 0!important;text-align:center;white-space:normal}
+.fx-rows{width:min(340px,86vw);margin-top:2.8vh;text-align:left}
+.fx-rows .cpop-row{opacity:1;translate:none;transition:background .25s}
+.fx-rows .cpop-row:first-child{margin-top:0}
+.foot-in.fx .soc{justify-content:center;gap:12px;margin:2.8vh 0 0!important}
+.foot-in.fx .soc a{width:32px;height:32px}
+.foot-in.fx .fi-copy{margin-top:2.8vh!important}
+.contact-field{height:calc(50vh + 250px)!important}
+.contact-ground{bottom:-250px!important}
+.contact{margin-bottom:190px}
+/* 12-08 20:05 Lora: the dark footer runs straight down to the very end (no rounded bottom corners on tall screens),
+   the column sits a little higher, and the WhatsApp icon is drawn bigger so it looks the same size as LinkedIn */
+.contact-ring::before{content:'';position:absolute;left:0;right:0;top:50%;height:150vh;background:var(--deep)}
+.contact .foot-in.fx{top:calc(12.5vh + 40px)}
+.foot-in.fx .soc a.wa-link svg{scale:1.18}
+/* 12-08 20:45 Lora: WhatsApp a touch smaller and thinner than before, same weight as LinkedIn */
+.foot-in.fx .soc a.wa-link svg{scale:1.1;stroke-width:1.15}
+/* 12-08 20:50 Lora: the "Let's talk" hexagon in the two-font title style (like "kind words"): "let's" bold in the title font, "talk." in the accent font */
+.contact-ball span{font-family:var(--hf,Syncopate),Sora,sans-serif;font-weight:700;text-transform:lowercase;letter-spacing:-.02em;font-size:calc(var(--ball-r,0px) * .23);line-height:1}
+.contact-ball em{font-family:var(--af,Borel),cursive;font-weight:400;font-style:normal;text-transform:none;letter-spacing:0;font-size:1.5em;line-height:.9;margin-top:.12em}
+.contact-ball span{font-size:calc(var(--ball-r,0px) * .3)}
+.contact-ball em{font-size:1.25em;margin-top:.3em;line-height:.8}
+/* 12-08 20:50 Lora: the words sit visually in the middle between the top and bottom tips (measured by the ink, not the line boxes) */
+.contact-ball span{translate:0 .2em}
+/* 12-08 20:50 Lora: lower once more, by the same amount */
+.contact-ball span{translate:0 .4em}

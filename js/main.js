@@ -1158,6 +1158,11 @@ ctOld: {
   new IntersectionObserver(es => es.forEach(e => f.classList.toggle('is-in', e.isIntersecting)), { threshold: 0.2 }).observe(f);
 }
 
+/* 12-08 20:00 Lora: "Work" lands straight on Selected works with the cards in frame, not on the dark hexagon of its entrance.
+   On desktop the section pins for its entrance; the finished view is at the end of that pin. Phones have no entrance, so the top is right. */
+function landY(el){ const y = el.getBoundingClientRect().top + scrollY;
+  if (el.id === 'works' && matchMedia('(min-width: 821px) and (pointer: fine)').matches) return y + Math.max(0, el.offsetHeight - innerHeight);
+  return y; }
 /* ================= sketch 4 ================= */
 /* side menu bar: one word per section, the logo sits at its top, an aqua rail follows where you are */
 {
@@ -1167,8 +1172,11 @@ ctOld: {
     const t = a.textContent; a.textContent = '';
     [...t].forEach((ch, i) => { const s = document.createElement('span'); s.textContent = ch; s.style.transitionDelay = (i * 0.025) + 's'; a.appendChild(s); });
     a.addEventListener('click', e => { const el = document.getElementById(a.dataset.t); if (!el) return; e.preventDefault();
-      const y = el.getBoundingClientRect().top + scrollY; window.__lenis ? window.__lenis.scrollTo(y) : scrollTo({ top: y, behavior: 'smooth' }); });
+      const y = landY(el); window.__lenis ? window.__lenis.scrollTo(y) : scrollTo({ top: y, behavior: 'smooth' }); });
   });
+  /* the hero "works" tab lands the same way */
+  document.querySelectorAll('a.tab[href="#works"]').forEach(a => a.addEventListener('click', e => { const el = $('works'); if (!el) return; e.preventDefault();
+    const y = landY(el); window.__lenis ? window.__lenis.scrollTo(y) : scrollTo({ top: y, behavior: 'smooth' }); }));
   let cur = -1, iy = 0, ih = 0, vy = 0, vh2 = 0, ty = 0, th = 0;
   const pick = () => { let k = -1; targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top < innerHeight * 0.5) k = i; });
     if (k !== cur){ cur = k; links.forEach((a, i) => a.classList.toggle('on', i === k));
@@ -2325,7 +2333,7 @@ document.querySelectorAll('.mx-img.hexm .t10-n').forEach(n => { const t = (n.fir
     /* 12-05 20:15 Lora: a real orbit (dashed ellipse on a diagonal), bigger cards that grow on wide screens instead of drifting apart,
        title high up, cards come out of the banner hexagon as the section pins, "drag to turn" as quiet text only */
     const sticky = document.getElementById('selSticky'), head = document.getElementById('selHead'), sec = document.getElementById('works');
-    const ORDER = ['cr', 'lz', 'ai', 'co', 'sy', 'af']   /* 12-07 17:39 Lora: ElephantStock hidden until she has its case; put 'es' back after 'af' when she asks */, N = ORDER.length, step = Math.PI * 2 / N, CW = 297;   /* 21:51 Lora: cards 10% wider, the orbit stays the same size so the gaps shrink */
+    const ORDER = ['cr', 'lz', 'sy', 'af', 'ai', 'co']   /* 12-08 20:00 Lora: Critera in front, Loozy on the right, SyncOps where Lavia was, Cocoon where AFT was (on the left) */   /* 12-07 17:39 Lora: ElephantStock hidden until she has its case; put 'es' back after 'af' when she asks */, N = ORDER.length, step = Math.PI * 2 / N, CW = 297;   /* 21:51 Lora: cards 10% wider, the orbit stays the same size so the gaps shrink */
     const st = document.createElement('div'); st.className = 'sel-ring'; st.id = 'selRing'; sticky.appendChild(st);
     const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
     svg.setAttribute('class', 'sel-orbit'); svg.appendChild(path); st.appendChild(svg);
@@ -2342,7 +2350,7 @@ document.querySelectorAll('.mx-img.hexm .t10-n').forEach(n => { const t = (n.fir
     let CH = 440; const cut = () => { W.forEach(w => w.querySelectorAll('.hexbot').forEach(hexBottom)); CH = Math.max(...W.map(w => w.firstElementChild.offsetHeight || 0), 380); };
     cut(); addEventListener('resize', cut); if (document.fonts && document.fonts.ready) document.fonts.ready.then(cut); addEventListener('load', cut);
     let rot = 0, vel = 0, drag = null, target = null, last = performance.now(), idle = 0, on = false, moved = 0;
-    new IntersectionObserver(es => es.forEach(e => on = e.isIntersecting)).observe(sec);
+    new IntersectionObserver(es => es.forEach(e => { on = e.isIntersecting; if (!on){ rot = 0; vel = 0; target = null; } })).observe(sec);   /* 12-08 Lora: whoever comes back finds the starting order again */
     st.addEventListener('pointerdown', e => { drag = { x: e.clientX, r: rot, t: performance.now(), w: hitCard(e.clientX, e.clientY) }; moved = 0; target = null; vel = 0; st.setPointerCapture(e.pointerId); });
     st.addEventListener('pointermove', e => { if (!drag) return; moved = Math.max(moved, Math.abs(e.clientX - drag.x)); const nr = drag.r - (e.clientX - drag.x) / 520, now = performance.now(); vel = (nr - rot) / Math.max(8, now - drag.t) * 16; drag.t = now; rot = nr; });
     /* 12-07 20:01 fix: pointer capture sends the click to the stage, never to the card, so a click on a back card did nothing.
@@ -2373,6 +2381,8 @@ document.querySelectorAll('.mx-img.hexm .t10-n').forEach(n => { const t = (n.fir
           else if ((sticky._iris = 1)) sticky.style.clipPath = sticky.style.webkitClipPath = 'path("' + diaD(vw / 2, vh / 2, R0 + (R1 - R0) * kk) + '")';
           iris.style.opacity = (1 - Math.max(0, Math.min(1, (o - .2) / .6))).toFixed(3); aq.style.opacity = (r.top <= 0 && kk < .999) ? '1' : '0'; }
         /* 20:20 Lora: one calm, continuous turn (no stepping card by card); a throw adds speed that settles back to the calm pace */
+        /* 12-08 Lora: scrolled away (above, or a screen below) and back: the ring turns back softly to the starting order */
+        { const away = r.top > vh * .05 || r.bottom < vh * .6; if (away) sec._away = 1; else if (sec._away){ sec._away = 0; target = Math.round(rot / (Math.PI * 2)) * Math.PI * 2; vel = 0; } }
         const BASE = step / 5200;
         if (!drag && ent > .98){ if (target !== null){ rot += (target - rot) * (1 - Math.pow(.86, dt / 16)); if (Math.abs(rot - target) < .002){ target = null; vel = 0; } }
           else { vel *= Math.pow(.96, dt / 16); rot += (BASE * dt) * (hovOn ? .15 : 1) + vel * dt / 16; } }
