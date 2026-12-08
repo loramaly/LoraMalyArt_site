@@ -2281,7 +2281,7 @@ document.querySelectorAll('.mx-img.hexm .t10-n').forEach(n => { const t = (n.fir
     /* 12-07 Lora: new case after Loozy (AI character). Placeholder until she sends the image, logo and title */
     /* 12-07 17:39 Lora: the AI character is Lavia Molt; image, words and wordmark from her case (designareaSite2027/case-lavia) */
     ai: { img: 'assets/img/wk-lavia-poster.webp', vid: 'assets/media/wk-lavia.mp4', photo: 1, logo: '<span class="w-logo lv"><img src="assets/img/wk-logo-lavia.svg" alt="Lavia Molt"></span>', cat: 'Original character · AI video', ttl: 'Rough day, Lavia?<br>Don&rsquo;t ask.', n: '' },
-    co: { img: 'assets/img/wk-cocoon.webp', photo: 1, logo: '<span class="w-logo co"><img src="assets/img/wk-logo-cocoon.svg" alt="Cocoon Stock"></span>', cat: 'Brand identity · Vector assets', ttl: 'Something is about<br>to come alive', n: '5', bt: 'Threads', bs: 'one mark' },
+    co: { img: 'assets/img/wk-cocoon.webp', photo: 1, logo: '<span class="w-logo co"><img src="assets/img/wk-logo-cocoon.svg" alt="Cocoon Stock"></span>', cat: 'Brand identity · Vector assets', ttl: 'Something is about<br>to come alive', n: '' }   /* 12-08 Lora: no badge without a real achievement */,
     af: { img: 'assets/img/wk-aft.webp', logo: '<span class="w-logo af"><img src="assets/img/wk-logo-aft.svg" alt="AFT"></span>', cat: 'Agentic AI · Fintech UX', ttl: 'Decision timeline<br>for syndicated loans', n: '35%', bt: 'Less', bs: 'coordination' },
     es: { img: 'assets/img/ach-es.webp', photo: 1, logo: '<span class="w-logo es"><img src="assets/img/wk-logo-es-white.svg" alt="ElephantStock"></span>', cat: 'Brand · E-commerce · 3D', ttl: 'Wall art<br>e-commerce<br>brand', n: '3×', bt: 'Revenue', bs: 'growth' },
     pe: { img: 'assets/img/ach-partner.webp', photo: 1, logo: '<span class="w-logo pt"><i style="-webkit-mask-image:url(assets/img/partner.webp);mask-image:url(assets/img/partner.webp)"></i><em>Electric</em></span>', cat: 'CRM · Launch', ttl: 'Electricity<br>service<br>launch', n: '2', bt: 'Months', bs: 'to go live' }
@@ -2390,7 +2390,7 @@ document.querySelectorAll('.mx-img.hexm .t10-n').forEach(n => { const t = (n.fir
           w.style.transform = 'translate(' + (vw / 2 + x - CW * s / 2).toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
           w.style.opacity = Math.min(1, e * 1.6).toFixed(3);
           w.style.filter = 'brightness(' + (.36 + .64 * Math.pow(q.dd, 1.4)).toFixed(3) + ')'; w.style.zIndex = 10 + Math.round(q.dd * 100);
-          w.classList.toggle('nobadge', q.dd < .93 || e < .95);
+          /* 12-08 Lora: the badge stays on its card all the time, it doesn't pop in when the card comes to the front */
           { const v = w._v === undefined ? (w._v = w.querySelector('video')) : w._v; if (v){ const want = e > .9 && (q.dd > .8 || w.firstElementChild.classList.contains('is-hov')); if (want && v.paused) v.play().catch(() => {}); else if (!want && !v.paused) v.pause(); } } w.style.pointerEvents = q.dd > .5 && e > .9 ? 'auto' : 'none'; });
         hint.style.top = (vh - 72) + 'px'; hint.style.opacity = ent.toFixed(3);
       }
