@@ -24,21 +24,6 @@ window.RECS = [
   }
 },
 {
-  id: 'stas', src: 'linkedin', shot: 'stas', name: { en: 'Stas Birman', he: 'סטס בירמן' },
-  role: { en: 'IT Integration Development Team Leader · Partner', he: 'ראש צוות פיתוח אינטגרציה IT · פרטנר' },
-  logo: { f: 'partner-2.png', r: 127 / 31, h: 22 }, tone: 'white', date: { en: 'worked with Larisa on different teams', he: 'עבד עם לריסה בצוותים שונים' },
-  linkedin: 'https://www.linkedin.com/in/darbiz/details/recommendations/',
-  q: {
-    en: ["Larisa is an amazing UI/UX designer.",
-         "I used her internal services in my team for her professional eye and design and the products came out amazing!",
-         "Everyone who will work with Larisa will gain a new level in the UI/UX area, no matter where it needs to implemented."],
-    he: ["לריסה היא מעצבת UI/UX מדהימה.",
-         "השתמשתי בשירותים הפנימיים שלה בצוות שלי בזכות העין המקצועית והעיצוב שלה, והמוצרים יצאו מדהימים!",
-         "כל מי שיעבוד עם לריסה יעלה רמה בתחום ה-UI/UX, לא משנה איפה צריך ליישם את זה."]
-  },
-  full: null
-},
-{
   id: 'niloosoft', src: 'letter', letter: 'niloosoft', name: { en: 'Nimrod Ronen', he: 'נימרוד רונן' },
   role: { en: 'CEO · Niloosoft', he: 'מנכ"ל · נילוסופט' },
   logo: { f: 'niloosoft2.webp', r: 94 / 44, h: 40 }, tone: 'white',
@@ -65,6 +50,21 @@ window.RECS = [
   sign: { en: 'Nimrod Ronen, CEO · Lior Ben Dror, Marketing Manager', he: 'נימרוד רונן, מנכ"ל · ליאור בן דרור, מנהל שיווק' }
 },
 {
+  id: 'stas', src: 'linkedin', shot: 'stas', name: { en: 'Stas Birman', he: 'סטס בירמן' },
+  role: { en: 'IT Integration Development Team Leader · Partner', he: 'ראש צוות פיתוח אינטגרציה IT · פרטנר' },
+  logo: { f: 'partner-2.png', r: 127 / 31, h: 22 }, tone: 'white', date: { en: 'worked with Larisa on different teams', he: 'עבד עם לריסה בצוותים שונים' },
+  linkedin: 'https://www.linkedin.com/in/darbiz/details/recommendations/',
+  q: {
+    en: ["Larisa is an amazing UI/UX designer.",
+         "I used her internal services in my team for her professional eye and design and the products came out amazing!",
+         "Everyone who will work with Larisa will gain a new level in the UI/UX area, no matter where it needs to implemented."],
+    he: ["לריסה היא מעצבת UI/UX מדהימה.",
+         "השתמשתי בשירותים הפנימיים שלה בצוות שלי בזכות העין המקצועית והעיצוב שלה, והמוצרים יצאו מדהימים!",
+         "כל מי שיעבוד עם לריסה יעלה רמה בתחום ה-UI/UX, לא משנה איפה צריך ליישם את זה."]
+  },
+  full: null
+},
+{
   id: 'michael', src: 'linkedin', shot: 'michael', name: { en: 'Michael Chachashvili', he: 'מיכאל צ\'צ\'שווילי' },
   role: { en: 'Founder, Shopping Ads Solutions\nCustomer acquisition specialist', he: 'מייסד Shopping Ads Solutions\nמומחה לגיוס לקוחות' },
   logo: { f: 'sas.svg', r: 377 / 76, h: 32 }, tone: 'lilac', date: { en: 'managed Larisa directly', he: 'ניהל את לריסה ישירות' },
@@ -80,29 +80,6 @@ window.RECS = [
          "Larisa created our brand book, establishing a clear and cohesive visual foundation for our company. She also helped us develop creative strategies for advertising materials across multiple brands, thoughtfully adapting each approach to the brand's identity, audience, and…"],
     he: ["היה לי העונג לעבוד עם לריסה על כמה יוזמות חשובות עבור Shopping Ads Solutions, ושוב ושוב הרשימה אותי היכולת שלה לשלב חשיבה אסטרטגית עם ביצוע עיצובי חזק.",
          "לריסה יצרה את הבראנד בוק שלנו, והניחה לחברה בסיס ויזואלי ברור ואחיד. היא גם עזרה לנו לפתח אסטרטגיות קריאייטיב לחומרי פרסום של כמה מותגים, והתאימה בתשומת לב כל גישה לזהות של המותג, לקהל שלו ול…"]
-  }
-},
-{
-  id: 'dancestyle', src: 'letter', letter: 'dancestyle', name: { en: 'Ben Roden', he: 'בן רודן' },
-  role: { en: 'CEO & Owner · Dance Style', he: 'מנכ"ל ובעלים · דאנס סטייל' },
-  logo: { f: 'dancestyle.webp', r: 165 / 132, h: 56 }, tone: 'lilac',
-  q: {
-    he: ["היינו מאוד מופתעים כאשר לריסה וצוות Design Area הגישו לנו את הקטלוג שעיצבו.",
-         "ניתן היה לראות בו את ההקפדה על הפרטים הקטנים ושמירה על אופי המותג, ההתייחסות לנוחות הלקוח שמקבל את הקטלוג והעברת מסר שיווקי וברור.",
-         "הם מייעצים לנו בכל מהלך שיווקי ומיתוגי, מגישים תוצרים בזמן ודואגים להתקדמותנו על בסיס יומי - לא עוזבים לנו את היד לרגע!"],
-    en: ["We were very surprised when Larisa and the Design Area team presented the catalog they had designed.",
-         "You could see in it the care for the small details and for the brand's character, the thought for the comfort of the customer receiving the catalog, and a clear marketing message.",
-         "They advise us on every marketing and branding move, deliver on time and look after our progress every day. They don't let go of our hand for a moment!"]
-  },
-  full: {
-    he: ["התחלנו את עבודתינו עם לריסה בעקבות המלצה חמה של אחד מאנשי השיווק שגייסנו לקידום המותג Roden. באותה תקופה כבר היה לנו קטלוג מעוצב כמעט במלואו ומוכן להפקה, אך לאחר התלבטויות רבות עם לריסה, הוחלט שרמת העיצוב וההגשה שלו היו נמוכות ויש להשקיע עבודה נוספת בכדי להביאו לשלמות.",
-         "היינו מאוד מופתעים כאשר לריסה וצוות Design Area הגישו לנו את הקטלוג שעיצבו. ניתן היה לראות בו את ההקפדה על הפרטים הקטנים ושמירה על אופי המותג, ההתייחסות לנוחות הלקוח שמקבל את הקטלוג והעברת מסר שיווקי וברור.",
-         "Design Area מלווים אותנו על בסיס קבוע במהלך 4 השנים האחרונות, במהלכן מיתגנו מחדש את המותג Dance Inn והפכנו אותו לבוטיק לרקדנים - Dance Style. הם מייעצים לנו בכל מהלך שיווקי ומיתוגי, מגישים תוצרים בזמן ודואגים להתקדמותנו על בסיס יומי - לא עוזבים לנו את היד לרגע!",
-         "מאחלים עוד שנים רבות של שיתוף פעולה וממליצים בחום לבעלי עסקים."],
-    en: ["We started working with Larisa following a warm recommendation from one of the marketing people we had brought on to promote the Roden brand. At that time we already had a catalog that was almost fully designed and ready for production, but after much deliberation with Larisa, we decided that its design and presentation were not good enough, and that more work was needed to bring it to perfection.",
-         "We were very surprised when Larisa and the Design Area team presented the catalog they had designed. You could see in it the care for the small details and for the brand's character, the thought for the comfort of the customer receiving the catalog, and a clear marketing message.",
-         "Design Area has been with us on a regular basis for the last 4 years, during which we rebranded Dance Inn and turned it into a boutique for dancers, Dance Style. They advise us on every marketing and branding move, deliver on time and look after our progress every day. They don't let go of our hand for a moment!",
-         "We wish for many more years of working together, and warmly recommend them to business owners."]
   }
 },
 {
@@ -136,6 +113,57 @@ window.RECS = [
          "הרינו להביע את הערכתנו ושביעות רצוננו המלאה מהיחס החם והאישי שניתן לנו."],
     en: ["We would like to thank you for your contribution to the branding and design of the Yamit 2000 water park. We have worked with you for more than 3 years, and to our delight we have come to know you as a professional of the highest level: talented, responsible, full of initiative and creative. Throughout this time you were with us as “one of the team”, and answered our requests quickly and professionally.",
          "We wish to express our appreciation and our full satisfaction with the warm, personal attention we received."]
+  }
+},
+{
+  id: 'kgi', src: 'letter', letter: 'kgi', fb: 'kgi', name: { en: 'Miri Menachem', he: 'מירי מנחם' },
+  role: { en: 'Head of Business Development · KGI Law Offices', he: 'מנהלת פיתוח עסקי · כץ, גבע, איצקוביץ, משרד עורכי דין' },
+  logo: { f: 'kgi3.webp', r: 64 / 41, h: 42 }, tone: 'warm',
+  q: {
+    en: ["Larisa has developed 2 websites for our office, including site maintenance for more than a decade.",
+         "All the work with Ms. Larisa comes with a wide range of ideas, sketches, creativity and innovation, all the way to the right choice and a finished result of a very high level, and all of it is done while listening and thinking together with us.",
+         "I wish to express our full satisfaction with the level of service, the professionalism, the immediate responsiveness and the excellent service we were given."],
+    he: ["לריסה פיתחה עבור המשרד שלנו 2 אתרים, כולל תחזוקת האתר במשך יותר מעשור.",
+         "כל העבודה מול גב' לריסה נעשית תוך קבלת מגוון רב של רעיונות, הכנת סקיצות, יצירתיות וחדשנות ועד לבחירה הנכונה ותוצאה מוגמרת ברמה גבוהה מאוד וכל זאת נעשה תוך הקשבה וחשיבה משותפת עימנו.",
+         "הריני להביע את שביעות רצוננו המלאה מרמת השירות, המקצועיות, מהיענות המיידית והשירות המצויין שניתן לנו."]
+  },
+  full: {
+    he: ["משרד DESIGN AREA המנוהל ע\"י גב' לריסה, קיבל לידיו את הטיפול בכל הקשור למיתוג ועיצוב התדמית למשרד שלנו.",
+         "משרדנו קיים למעלה משנה וגב' לריסה ליוותה אותנו מתחילת הדרך ועד היום, פעילותה כללה בין היתר: בניית קונספט, עיצוב לוגו המשרד, עיצוב והכנת פולדר למשרד, הכנת ניירת משרדית, דף עלון ללקוחות המשרד. עיצוב אתר האינטרנט של המשרד בצורה מכובדת ביותר. הפקת באנר עבור אתר התאחדות התעשיינים בישראל. עיצוב והפקת רולאפים (פוסטרים עומדים) המשמשים אותנו בכנסים שונים, אגרות ברכה לחגים ועוד...",
+         "כל העבודה מול גב' לריסה נעשית תוך קבלת מגוון רב של רעיונות, הכנת סקיצות, יצירתיות וחדשנות ועד לבחירה הנכונה ותוצאה מוגמרת ברמה גבוהה מאוד וכל זאת נעשה תוך הקשבה וחשיבה משותפת עימנו.",
+         "הריני להביע את שביעות רצוננו המלאה מרמת השירות, המקצועיות, מהיענות המיידית והשירות המצויין שניתן לנו."],
+    en: ["The DESIGN AREA studio, run by Ms. Larisa, took charge of everything related to the branding and image design of our office.",
+         "Our office has existed for more than a year, and Ms. Larisa has been with us from the very start until today. Her work included, among other things: the concept, the office logo, the design and production of an office folder, office stationery, a flyer for our clients; the design of the office website, in a most respectable way; a banner for the website of the Manufacturers Association of Israel; and the design and production of roll-ups (standing posters) that we use at conferences, holiday greeting cards and more...",
+         "All the work with Ms. Larisa comes with a wide range of ideas, sketches, creativity and innovation, all the way to the right choice and a finished result of a very high level, and all of it is done while listening and thinking together with us.",
+         "I wish to express our full satisfaction with the level of service, the professionalism, the immediate responsiveness and the excellent service we were given."]
+  },
+  sign: { en: 'Miri Menachem, Client Relations Manager · Katz, Geva, Itzkovitz Law Office', he: 'מירי מנחם, מנהלת קשרי לקוחות · כץ, גבע, איצקוביץ – משרד עו"ד' },
+  note: {
+    en: 'Later note, from my old studio site: “Larisa has developed 2 websites for our office, including site maintenance for more than a decade. Advertising materials and various sketches for various conferences. Booklets and more ... Professionalism, uncompromising service, and amazing products. Highly recommend.”',
+    he: 'הערה מאוחרת יותר, מאתר הסטודיו הישן שלי: "לריסה פיתחה עבור המשרד שלנו 2 אתרים, כולל תחזוקת האתר במשך יותר מעשור. חומרי פרסום וסקיצות שונות לכנסים שונים. חוברות ועוד... מקצועיות, שירות ללא פשרות ותוצרים מדהימים. ממליצה בחום."'
+  }
+},
+{
+  id: 'dancestyle', src: 'letter', letter: 'dancestyle', name: { en: 'Ben Roden', he: 'בן רודן' },
+  role: { en: 'CEO & Owner · Dance Style', he: 'מנכ"ל ובעלים · דאנס סטייל' },
+  logo: { f: 'dancestyle.webp', r: 165 / 132, h: 56 }, tone: 'lilac',
+  q: {
+    he: ["היינו מאוד מופתעים כאשר לריסה וצוות Design Area הגישו לנו את הקטלוג שעיצבו.",
+         "ניתן היה לראות בו את ההקפדה על הפרטים הקטנים ושמירה על אופי המותג, ההתייחסות לנוחות הלקוח שמקבל את הקטלוג והעברת מסר שיווקי וברור.",
+         "הם מייעצים לנו בכל מהלך שיווקי ומיתוגי, מגישים תוצרים בזמן ודואגים להתקדמותנו על בסיס יומי - לא עוזבים לנו את היד לרגע!"],
+    en: ["We were very surprised when Larisa and the Design Area team presented the catalog they had designed.",
+         "You could see in it the care for the small details and for the brand's character, the thought for the comfort of the customer receiving the catalog, and a clear marketing message.",
+         "They advise us on every marketing and branding move, deliver on time and look after our progress every day. They don't let go of our hand for a moment!"]
+  },
+  full: {
+    he: ["התחלנו את עבודתינו עם לריסה בעקבות המלצה חמה של אחד מאנשי השיווק שגייסנו לקידום המותג Roden. באותה תקופה כבר היה לנו קטלוג מעוצב כמעט במלואו ומוכן להפקה, אך לאחר התלבטויות רבות עם לריסה, הוחלט שרמת העיצוב וההגשה שלו היו נמוכות ויש להשקיע עבודה נוספת בכדי להביאו לשלמות.",
+         "היינו מאוד מופתעים כאשר לריסה וצוות Design Area הגישו לנו את הקטלוג שעיצבו. ניתן היה לראות בו את ההקפדה על הפרטים הקטנים ושמירה על אופי המותג, ההתייחסות לנוחות הלקוח שמקבל את הקטלוג והעברת מסר שיווקי וברור.",
+         "Design Area מלווים אותנו על בסיס קבוע במהלך 4 השנים האחרונות, במהלכן מיתגנו מחדש את המותג Dance Inn והפכנו אותו לבוטיק לרקדנים - Dance Style. הם מייעצים לנו בכל מהלך שיווקי ומיתוגי, מגישים תוצרים בזמן ודואגים להתקדמותנו על בסיס יומי - לא עוזבים לנו את היד לרגע!",
+         "מאחלים עוד שנים רבות של שיתוף פעולה וממליצים בחום לבעלי עסקים."],
+    en: ["We started working with Larisa following a warm recommendation from one of the marketing people we had brought on to promote the Roden brand. At that time we already had a catalog that was almost fully designed and ready for production, but after much deliberation with Larisa, we decided that its design and presentation were not good enough, and that more work was needed to bring it to perfection.",
+         "We were very surprised when Larisa and the Design Area team presented the catalog they had designed. You could see in it the care for the small details and for the brand's character, the thought for the comfort of the customer receiving the catalog, and a clear marketing message.",
+         "Design Area has been with us on a regular basis for the last 4 years, during which we rebranded Dance Inn and turned it into a boutique for dancers, Dance Style. They advise us on every marketing and branding move, deliver on time and look after our progress every day. They don't let go of our hand for a moment!",
+         "We wish for many more years of working together, and warmly recommend them to business owners."]
   }
 },
 {
@@ -182,34 +210,6 @@ window.RECS = [
     en: ["When we came to Design Area, we set them a challenge: help us raise our sales significantly. We started with a rebrand of the label on our frozen berries packaging. The labels were designed to serve 2 goals: more sales through the way they look, and fewer returns of opened and damaged products, thanks to a smart label design that kept the packages from being opened and torn. It is worth noting that the entire branding was done within the limited budget we had.",
          "To our satisfaction, we received a professional, stunning, eye-catching product and, most important, one that sells: we raised sales by 30% thanks to the new branding.",
          "We warmly recommend to every new or growing business owner to work with Design Area and enjoy quality work, warm and professional guidance, and a successful business."]
-  }
-},
-{
-  id: 'kgi', src: 'letter', letter: 'kgi', fb: 'kgi', name: { en: 'Miri Menachem', he: 'מירי מנחם' },
-  role: { en: 'Head of Business Development · KGI Law Offices', he: 'מנהלת פיתוח עסקי · כץ, גבע, איצקוביץ, משרד עורכי דין' },
-  logo: { f: 'kgi3.webp', r: 64 / 41, h: 42 }, tone: 'warm',
-  q: {
-    en: ["Larisa has developed 2 websites for our office, including site maintenance for more than a decade.",
-         "All the work with Ms. Larisa comes with a wide range of ideas, sketches, creativity and innovation, all the way to the right choice and a finished result of a very high level, and all of it is done while listening and thinking together with us.",
-         "I wish to express our full satisfaction with the level of service, the professionalism, the immediate responsiveness and the excellent service we were given."],
-    he: ["לריסה פיתחה עבור המשרד שלנו 2 אתרים, כולל תחזוקת האתר במשך יותר מעשור.",
-         "כל העבודה מול גב' לריסה נעשית תוך קבלת מגוון רב של רעיונות, הכנת סקיצות, יצירתיות וחדשנות ועד לבחירה הנכונה ותוצאה מוגמרת ברמה גבוהה מאוד וכל זאת נעשה תוך הקשבה וחשיבה משותפת עימנו.",
-         "הריני להביע את שביעות רצוננו המלאה מרמת השירות, המקצועיות, מהיענות המיידית והשירות המצויין שניתן לנו."]
-  },
-  full: {
-    he: ["משרד DESIGN AREA המנוהל ע\"י גב' לריסה, קיבל לידיו את הטיפול בכל הקשור למיתוג ועיצוב התדמית למשרד שלנו.",
-         "משרדנו קיים למעלה משנה וגב' לריסה ליוותה אותנו מתחילת הדרך ועד היום, פעילותה כללה בין היתר: בניית קונספט, עיצוב לוגו המשרד, עיצוב והכנת פולדר למשרד, הכנת ניירת משרדית, דף עלון ללקוחות המשרד. עיצוב אתר האינטרנט של המשרד בצורה מכובדת ביותר. הפקת באנר עבור אתר התאחדות התעשיינים בישראל. עיצוב והפקת רולאפים (פוסטרים עומדים) המשמשים אותנו בכנסים שונים, אגרות ברכה לחגים ועוד...",
-         "כל העבודה מול גב' לריסה נעשית תוך קבלת מגוון רב של רעיונות, הכנת סקיצות, יצירתיות וחדשנות ועד לבחירה הנכונה ותוצאה מוגמרת ברמה גבוהה מאוד וכל זאת נעשה תוך הקשבה וחשיבה משותפת עימנו.",
-         "הריני להביע את שביעות רצוננו המלאה מרמת השירות, המקצועיות, מהיענות המיידית והשירות המצויין שניתן לנו."],
-    en: ["The DESIGN AREA studio, run by Ms. Larisa, took charge of everything related to the branding and image design of our office.",
-         "Our office has existed for more than a year, and Ms. Larisa has been with us from the very start until today. Her work included, among other things: the concept, the office logo, the design and production of an office folder, office stationery, a flyer for our clients; the design of the office website, in a most respectable way; a banner for the website of the Manufacturers Association of Israel; and the design and production of roll-ups (standing posters) that we use at conferences, holiday greeting cards and more...",
-         "All the work with Ms. Larisa comes with a wide range of ideas, sketches, creativity and innovation, all the way to the right choice and a finished result of a very high level, and all of it is done while listening and thinking together with us.",
-         "I wish to express our full satisfaction with the level of service, the professionalism, the immediate responsiveness and the excellent service we were given."]
-  },
-  sign: { en: 'Miri Menachem, Client Relations Manager · Katz, Geva, Itzkovitz Law Office', he: 'מירי מנחם, מנהלת קשרי לקוחות · כץ, גבע, איצקוביץ – משרד עו"ד' },
-  note: {
-    en: 'Later note, from my old studio site: “Larisa has developed 2 websites for our office, including site maintenance for more than a decade. Advertising materials and various sketches for various conferences. Booklets and more ... Professionalism, uncompromising service, and amazing products. Highly recommend.”',
-    he: 'הערה מאוחרת יותר, מאתר הסטודיו הישן שלי: "לריסה פיתחה עבור המשרד שלנו 2 אתרים, כולל תחזוקת האתר במשך יותר מעשור. חומרי פרסום וסקיצות שונות לכנסים שונים. חוברות ועוד... מקצועיות, שירות ללא פשרות ותוצרים מדהימים. ממליצה בחום."'
   }
 },
 {
