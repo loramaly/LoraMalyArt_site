@@ -253,3 +253,8 @@ html[dir=rtl] .rc q::before{-webkit-mask-position:right center;mask-position:rig
 /* EN/HE switch: on the loramaly.art middle line, equal white above and below; text in the same dark brown (Lora 12-08) */
 .lm-bar .lang{transform:translateY(calc(var(--g) / 2))}
 .lang button{color:var(--ink)!important}
+/* all cards start from one top line; filter counts in brackets, clearly visible (Lora 12-08) */
+.col:nth-child(2),.col:nth-child(3){padding-top:0!important}
+.filters button{padding:10px 20px}
+.filters button[data-f=all]{padding-inline:24px}
+.filters button i{color:inherit!important;opacity:.7;margin-inline-start:5px;font-size:13px}

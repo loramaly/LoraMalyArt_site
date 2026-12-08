@@ -96,7 +96,7 @@
   function filters() {
     var t = T[L], cnt = function (s) { return R.filter(function (r) { return s === 'all' || r.src === s; }).length; };
     $('#filters').innerHTML = ['all', 'letter', 'linkedin', 'note'].map(function (k) {
-      return '<button type="button" data-f="' + k + '" aria-pressed="' + (F === k) + '">' + t[k] + '<i>' + cnt(k) + '</i></button>';
+      return '<button type="button" data-f="' + k + '" aria-pressed="' + (F === k) + '">' + t[k] + '<i>(' + cnt(k) + ')</i></button>';
     }).join('');
   }
   function pile() {
