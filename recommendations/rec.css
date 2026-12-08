@@ -258,3 +258,35 @@ html[dir=rtl] .rc q::before{-webkit-mask-position:right center;mask-position:rig
 .filters button{padding:10px 20px}
 .filters button[data-f=all]{padding-inline:24px}
 .filters button i{color:inherit!important;opacity:.7;margin-inline-start:5px;font-size:13px}
+/* hero pile: gravity (sketch 1). Letters and LinkedIn squares fall, settle above the clients line, can be dragged */
+.hero{position:relative}
+.pile{height:clamp(320px,34vw,520px);touch-action:none;user-select:none;-webkit-user-select:none}
+.pile .pl{position:absolute;left:0;top:0;width:clamp(86px,7.4vw,118px);aspect-ratio:auto;padding:6px;border:0;border-radius:10px;background:#fff;cursor:grab;overflow:hidden;will-change:transform;
+  transition:box-shadow .25s cubic-bezier(.23,1,.32,1);box-shadow:0 1px 0 rgba(36,26,21,.04),0 16px 34px -16px rgba(36,26,21,.38)}
+.pile .pl img{display:block;width:100%;height:auto;border-radius:4px;filter:contrast(.9) brightness(1.04) saturate(.85);pointer-events:none}
+.pile .pl.hv{width:clamp(100px,8.6vw,138px)}
+.pile .pl.sq{aspect-ratio:1;display:grid;place-items:center;padding:16px;border-radius:16px}
+.pile .pl.sq .rc-logo{max-width:100%;height:auto!important;aspect-ratio:var(--r);width:100%!important}
+.pile .pl.sq .lib{position:absolute;right:9px;bottom:9px;width:16px;height:16px}
+.pile .pl.sq .lib svg{width:100%;height:100%;fill:#0A66C2}
+.pile .pl.drag{cursor:grabbing;box-shadow:0 30px 60px -20px rgba(36,26,21,.5)}
+@media (hover:hover) and (pointer:fine){.pile .pl:hover{box-shadow:0 26px 50px -18px rgba(36,26,21,.48)}}
+.pile .pl:focus-visible{outline:2px solid var(--aqua-d);outline-offset:3px}
+.drag-hint{margin:16px 0 0;font:500 12.5px/1 var(--f);color:var(--mut);letter-spacing:.03em}
+@media (max-width:1000px){.pile{height:clamp(280px,60vw,400px)}.drag-hint{display:none}}
+.pile .pl.sq .rc-logo{-webkit-mask-position:center;mask-position:center}
+.pile .pl.sq{grid-template-columns:minmax(0,1fr)}
+/* Hanan: his recommendation drawn like a Facebook post */
+.a-letter.fbl .fbi{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#E7F0FE;flex:none}
+.a-letter.fbl .fbi svg{width:16px;height:16px;fill:#1877F2}
+.fbpost{margin:22px 0 0;padding:16px 18px 18px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #e4e6eb,0 12px 28px -18px rgba(36,26,21,.3);font:400 15px/1.45 system-ui,-apple-system,'Segoe UI',Helvetica,Arial,'Noto Sans Hebrew',sans-serif;color:#050505}
+.fbpost header{display:flex;gap:10px;align-items:flex-start}
+.fbpost header img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.fbpost header p{margin:0;font-size:15px;line-height:1.3}
+.fbpost header b{font-weight:600}
+.fbpost .rec{color:#65676b}
+.fbpost .rec svg{width:13px;height:13px;fill:#F02849;vertical-align:-1px;margin-inline-end:3px}
+.fbpost small{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:13px;color:#65676b}
+.fbpost small svg{width:12px;height:12px;fill:#65676b}
+.fbtx{margin-top:12px}
+.fbtx p{margin:0 0 8px;font-size:15px;line-height:1.45}

@@ -234,30 +234,28 @@ window.RECS = [
   }
 },
 {
-  id: 'ditta', src: 'letter', letter: 'ditta', name: { en: 'Zion Perjon', he: 'ציון פרג\'ון' },
-  role: { en: 'CEO & Owner\nDitta restaurant, Tel Aviv', he: 'מנכ"ל ובעלים\nדיטה' },
-  logo: { f: 'rec-ditta.webp', r: 112 / 60, h: 56 }, tone: 'warm',
+  id: 'salsa', src: 'letter', letter: 'salsa', name: { en: 'Nurit Pasternak', he: 'נורית פסטרנק' },
+  role: { en: 'Director of Public Relations\nIsraeli Salsa Congress', he: 'מנהלת יח"צ\nקונגרס הסלסה הישראלי' },
+  logo: { f: 'israeli-salsa-congress-logo.webp', r: 175 / 88, h: 46 }, tone: 'lilac',
   q: {
-    he: ["במהלך כל התקופה ניתנו לנו פתרונות מהירים המתבססים על הקו העיצובי ושומרים על אופי המותג, וקיבלנו מענה זריז ותוצאות מעולות לכל בקשה שהעברנו.",
-         "לאור שביעות רצוננו, נעזרנו ב- Design Area למיתוג מסעדה נוספת שפתחנו - מסעדת \"ברדיטה\" שפתחנו בשוק הפשפשים ביפו.",
-         "אנו רוצים להביע את הערכתנו לצוות Design Area ומצפים להמשך עבודה יצירתית ופורה."],
-    en: ["Throughout this time we were given fast solutions that build on the design line and keep the character of the brand, and we got a quick response and excellent results for every request we sent.",
-         "Since we were so pleased, we turned to Design Area to brand another restaurant we opened, “BarDitta”, in the Jaffa flea market.",
-         "We want to express our appreciation to the Design Area team and look forward to more creative, fruitful work together."]
+    he: ["ברצוני להודות לך בשם כל צוות ההפקה וניהול קונגרס הסלסה הישראלי על העבודה המדהימה שביצעת עבור ארועי הקונגרס.",
+         "זו לא השנה הראשונה שאנו עובדים יחד אבל בכל שנה את מפתיעה אותנו מחדש בנכונות, ההקשבה, המקצועיות, היצירתיות והביצוע כמובן.",
+         "כולנו ממתינים בכליון עיניים לראות אייך תפתיעי אותנו בארוע הבא..."],
+    en: ["I would like to thank you on behalf of the production team and the management of the Israeli Salsa Congress for the amazing work you did for the congress events.",
+         "This is not the first year we work together, but every year you surprise us with the willingness, the attentiveness, the professionalism, the creativity, and the performance, of course.",
+         "We are all eagerly waiting to see how you will surprise us at the next event..."]
   },
   full: {
-    he: ["הנדון: הבעת תודה",
-         "לריסה וצוות Design Area מלווים אותנו משנת 2008, החל מפיתוח הקונספט ל\"דיטה\" ועד עיצוב תפריטים מהודרים והפקתם, עיצוב האתר, בנייתו, אחסונו וטיפול באתר באופן שוטף.",
-         "במהלך כל התקופה ניתנו לנו פתרונות מהירים המתבססים על הקו העיצובי ושומרים על אופי המותג, וקיבלנו מענה זריז ותוצאות מעולות לכל בקשה שהעברנו.",
-         "לאור שביעות רצוננו, נעזרנו ב- Design Area למיתוג מסעדה נוספת שפתחנו - מסעדת \"ברדיטה\" שפתחנו בשוק הפשפשים ביפו.",
-         "אנו רוצים להביע את הערכתנו לצוות Design Area ומצפים להמשך עבודה יצירתית ופורה."],
-    en: ["Re: A thank-you note",
-         "Larisa and the Design Area team have been with us since 2008, from developing the concept for “Ditta” to designing and producing elegant menus, and designing, building, hosting and maintaining our website.",
-         "Throughout this time we were given fast solutions that build on the design line and keep the character of the brand, and we got a quick response and excellent results for every request we sent.",
-         "Since we were so pleased, we turned to Design Area to brand another restaurant we opened, “BarDitta”, in the Jaffa flea market.",
-         "We want to express our appreciation to the Design Area team and look forward to more creative, fruitful work together."]
+    he: ["לריסה היקרה,",
+         "ברצוני להודות לך בשם כל צוות ההפקה וניהול קונגרס הסלסה הישראלי על העבודה המדהימה שביצעת עבור ארועי הקונגרס.",
+         "זו לא השנה הראשונה שאנו עובדים יחד אבל בכל שנה את מפתיעה אותנו מחדש בנכונות, ההקשבה, המקצועיות, היצירתיות והביצוע כמובן.",
+         "כולנו ממתינים בכליון עיניים לראות אייך תפתיעי אותנו בארוע הבא..."],
+    en: ["Dear Larisa,",
+         "I would like to thank you on behalf of the production team and the management of the Israeli Salsa Congress for the amazing work you did for the congress events.",
+         "This is not the first year we work together, but every year you surprise us with the willingness, the attentiveness, the professionalism, the creativity, and the performance, of course.",
+         "We are all eagerly waiting to see how you will surprise us at the next event..."]
   },
-  sign: { en: 'With heartfelt thanks, Zion Perjon, CEO & Owner · Ditta', he: 'תודה מכל הלב, ציון פרג\'ון, מנכ"ל ובעלים · דיטה' }
+  sign: { en: 'Nurit Pasternak, Director of Public Relations · Israeli Salsa Congress', he: 'נורית פסטרנק, מנהלת יח"צ · קונגרס הסלסה הישראלי' }
 },
 {
   id: 'changevip', src: 'letter', letter: 'changevip', name: { en: 'Orit Petel', he: 'אורית פטל' },
@@ -288,27 +286,29 @@ window.RECS = [
   sign: { en: 'Orit Petel, Operations Manager · CHANGE VIP', he: 'אורית פטל, מנהלת תפעול · CHANGE VIP' }
 },
 {
-  id: 'salsa', src: 'letter', letter: 'salsa', name: { en: 'Nurit Pasternak', he: 'נורית פסטרנק' },
-  role: { en: 'Director of Public Relations\nIsraeli Salsa Congress', he: 'מנהלת יח"צ\nקונגרס הסלסה הישראלי' },
-  logo: { f: 'israeli-salsa-congress-logo.webp', r: 175 / 88, h: 46 }, tone: 'lilac',
+  id: 'ditta', src: 'letter', letter: 'ditta', name: { en: 'Zion Perjon', he: 'ציון פרג\'ון' },
+  role: { en: 'CEO & Owner\nDitta restaurant, Tel Aviv', he: 'מנכ"ל ובעלים\nדיטה' },
+  logo: { f: 'rec-ditta.webp', r: 112 / 60, h: 56 }, tone: 'warm',
   q: {
-    he: ["ברצוני להודות לך בשם כל צוות ההפקה וניהול קונגרס הסלסה הישראלי על העבודה המדהימה שביצעת עבור ארועי הקונגרס.",
-         "זו לא השנה הראשונה שאנו עובדים יחד אבל בכל שנה את מפתיעה אותנו מחדש בנכונות, ההקשבה, המקצועיות, היצירתיות והביצוע כמובן.",
-         "כולנו ממתינים בכליון עיניים לראות אייך תפתיעי אותנו בארוע הבא..."],
-    en: ["I would like to thank you on behalf of the production team and the management of the Israeli Salsa Congress for the amazing work you did for the congress events.",
-         "This is not the first year we work together, but every year you surprise us with the willingness, the attentiveness, the professionalism, the creativity, and the performance, of course.",
-         "We are all eagerly waiting to see how you will surprise us at the next event..."]
+    he: ["במהלך כל התקופה ניתנו לנו פתרונות מהירים המתבססים על הקו העיצובי ושומרים על אופי המותג, וקיבלנו מענה זריז ותוצאות מעולות לכל בקשה שהעברנו.",
+         "לאור שביעות רצוננו, נעזרנו ב- Design Area למיתוג מסעדה נוספת שפתחנו - מסעדת \"ברדיטה\" שפתחנו בשוק הפשפשים ביפו.",
+         "אנו רוצים להביע את הערכתנו לצוות Design Area ומצפים להמשך עבודה יצירתית ופורה."],
+    en: ["Throughout this time we were given fast solutions that build on the design line and keep the character of the brand, and we got a quick response and excellent results for every request we sent.",
+         "Since we were so pleased, we turned to Design Area to brand another restaurant we opened, “BarDitta”, in the Jaffa flea market.",
+         "We want to express our appreciation to the Design Area team and look forward to more creative, fruitful work together."]
   },
   full: {
-    he: ["לריסה היקרה,",
-         "ברצוני להודות לך בשם כל צוות ההפקה וניהול קונגרס הסלסה הישראלי על העבודה המדהימה שביצעת עבור ארועי הקונגרס.",
-         "זו לא השנה הראשונה שאנו עובדים יחד אבל בכל שנה את מפתיעה אותנו מחדש בנכונות, ההקשבה, המקצועיות, היצירתיות והביצוע כמובן.",
-         "כולנו ממתינים בכליון עיניים לראות אייך תפתיעי אותנו בארוע הבא..."],
-    en: ["Dear Larisa,",
-         "I would like to thank you on behalf of the production team and the management of the Israeli Salsa Congress for the amazing work you did for the congress events.",
-         "This is not the first year we work together, but every year you surprise us with the willingness, the attentiveness, the professionalism, the creativity, and the performance, of course.",
-         "We are all eagerly waiting to see how you will surprise us at the next event..."]
+    he: ["הנדון: הבעת תודה",
+         "לריסה וצוות Design Area מלווים אותנו משנת 2008, החל מפיתוח הקונספט ל\"דיטה\" ועד עיצוב תפריטים מהודרים והפקתם, עיצוב האתר, בנייתו, אחסונו וטיפול באתר באופן שוטף.",
+         "במהלך כל התקופה ניתנו לנו פתרונות מהירים המתבססים על הקו העיצובי ושומרים על אופי המותג, וקיבלנו מענה זריז ותוצאות מעולות לכל בקשה שהעברנו.",
+         "לאור שביעות רצוננו, נעזרנו ב- Design Area למיתוג מסעדה נוספת שפתחנו - מסעדת \"ברדיטה\" שפתחנו בשוק הפשפשים ביפו.",
+         "אנו רוצים להביע את הערכתנו לצוות Design Area ומצפים להמשך עבודה יצירתית ופורה."],
+    en: ["Re: A thank-you note",
+         "Larisa and the Design Area team have been with us since 2008, from developing the concept for “Ditta” to designing and producing elegant menus, and designing, building, hosting and maintaining our website.",
+         "Throughout this time we were given fast solutions that build on the design line and keep the character of the brand, and we got a quick response and excellent results for every request we sent.",
+         "Since we were so pleased, we turned to Design Area to brand another restaurant we opened, “BarDitta”, in the Jaffa flea market.",
+         "We want to express our appreciation to the Design Area team and look forward to more creative, fruitful work together."]
   },
-  sign: { en: 'Nurit Pasternak, Director of Public Relations · Israeli Salsa Congress', he: 'נורית פסטרנק, מנהלת יח"צ · קונגרס הסלסה הישראלי' }
+  sign: { en: 'With heartfelt thanks, Zion Perjon, CEO & Owner · Ditta', he: 'תודה מכל הלב, ציון פרג\'ון, מנכ"ל ובעלים · דיטה' }
 }
 ];
