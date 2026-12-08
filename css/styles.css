@@ -2548,6 +2548,9 @@ svg.rl-arr path{fill:#fff!important}
 .rl-vd,.site-foot .rl-vd,.name span .rl-vd{color:inherit!important}
 svg.rl-arr path{fill:currentColor!important}
 .rl-arr,.contact-ring svg.rl-arr,.site-foot svg.rl-arr{vertical-align:.1em!important}
+/* 12-08 Lora: the V sits in the middle of the lowercase letters (same gap above and below) */
+.rl-arr,.contact-ring svg.rl-arr,.site-foot svg.rl-arr{vertical-align:.04em!important}
+.fi-role svg.rl-arr{vertical-align:.062em!important}
 /* 12-08 Lora: Google stand photo horizontal (same width, 30% less tall), a little to the right */
 @media (min-width:821px){ html body .ach-g .sm.s1{left:calc(46% - 250px)!important;top:9%!important;height:24%!important} }
 
