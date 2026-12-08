@@ -2614,3 +2614,11 @@ html.portrait .hero .foot{flex-direction:column;align-items:flex-start;gap:calc(
 /* her hexagon cursor follows only over the hero, then steps aside */
 html.past-hero .cursor{opacity:0!important}
 html.cur-off .cursor{opacity:0!important}
+
+/* 12-08 Lora: the footer gets the same highlighted WhatsApp as the contact pop-up */
+.fx-wa{display:inline-flex;align-items:center;gap:10px;margin-top:1.8vh;padding:7px 16px 7px 7px;border-radius:999px;background:var(--aqua);color:var(--choc);text-decoration:none;font:600 clamp(13px,1.7vh,15px)/1 Sora,sans-serif;transition:background .25s}
+.fx-wa:hover{background:#b5e6e0}
+.fx-wa i{flex:none;width:30px;height:30px;display:grid;place-items:center;background:var(--choc);-webkit-mask:var(--hexm) center/contain no-repeat;mask:var(--hexm) center/contain no-repeat}
+.fx-wa i svg{width:16px;height:16px;fill:none;stroke:var(--aqua);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fx-wa b{font-weight:400;transition:translate .25s}
+.fx-wa:hover b{translate:3px 0}

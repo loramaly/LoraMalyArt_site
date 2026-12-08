@@ -1162,7 +1162,7 @@ ctOld: {
 /* side menu bar: one word per section, the logo sits at its top, an aqua rail follows where you are */
 {
   const bar = $('sbar'), ind = $('sbInd'), links = [...bar.querySelectorAll('a')];
-  const targets = links.map(a => document.getElementById(a.dataset.t));
+  const targets = links.map(a => document.getElementById(a.dataset.from || a.dataset.t));  /* 12-08 Lora: 4 words; About lights from My approach, Praise covers achievements + kind words */
   links.forEach(a => {
     const t = a.textContent; a.textContent = '';
     [...t].forEach((ch, i) => { const s = document.createElement('span'); s.textContent = ch; s.style.transitionDelay = (i * 0.025) + 's'; a.appendChild(s); });
