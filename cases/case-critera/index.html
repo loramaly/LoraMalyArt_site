@@ -1072,6 +1072,26 @@ section.fin{padding-top:clamp(30px,calc(3.2*var(--vw,1vw)),52px)!important;paddi
 <meta property="og:image:alt" content="Lora Maly, art director and visual designer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.loramaly.art/assets/img/og-loramaly.jpg?v=1">
+<style id="r1209cap">/* 12-09 Lora: on screens wider than a 16" laptop (1728px) the page keeps its 16" composition, centred; nothing drifts apart */@media (min-width:1729px){html:root{--vw:17.28px;--gut:80px}html body .split.reel,html body .split.vt1{--vw:17.28px;--gut:80px}body>header,body>section{max-width:1728px;margin-left:auto!important;margin-right:auto!important}}</style>
+<style id="hcv1">/* 12-09 Lora: How Critera works = photo + lilac bars + dark plate, the post at the junction; phone: only the dark plate with the post */
+.hv{position:relative;z-index:3;overflow:visible!important;clip-path:none!important;display:grid;gap:var(--cg);margin-top:var(--cg)}
+.hv .hv-t{position:relative;overflow:hidden;border-radius:var(--cr);min-height:0}
+.hv .hv-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hv .hv-lg .lgb{position:absolute;right:-6%;bottom:0;width:86%;transform:translateY(10%);pointer-events:none}
+.hv .hv-lg .lgb .rb{width:100%}
+.hv .hv-tt{display:flex;align-items:flex-end;padding:clamp(30px,calc(4*var(--vw,1vw)),72px)}
+.hv .hv-tt h2{font-size:clamp(34px,calc(4.6*var(--vw,1vw)),76px);line-height:1.05;color:#fff;margin:0}
+.hv .post{position:absolute;z-index:4;width:clamp(240px,calc(19*var(--vw,1vw)),320px);border:2px solid #fff;left:0;top:0;box-shadow:0 40px 80px -30px rgba(20,10,60,.55);overflow:visible}
+.hv .post figure.lv{position:relative;overflow:visible!important;clip-path:none!important}.hv .post figure.lv video{border-radius:0 0 16px 16px}
+.hv .post .vc{top:calc(100% + 12px)!important;bottom:auto!important;right:-2px!important;left:auto!important}
+@media (min-width:821px){.hv8{grid-template-columns:2fr 1fr;grid-template-rows:clamp(300px,calc(27*var(--vw,1vw)),470px) clamp(280px,calc(24*var(--vw,1vw)),420px)}
+.hv8 .hv-ph{grid-area:1/1}.hv8 .hv-lg{grid-area:1/2}.hv8 .hv-tt{grid-area:2/1/3/3}}
+@media (max-width:820px){.hv8{display:block;background:var(--deep);border-radius:var(--cr);padding:clamp(30px,8vw,48px) 0 90px}.hv8 .hv-ph,.hv8 .hv-lg{display:none}.hv8 .hv-tt{background:none;padding:0 clamp(24px,7vw,40px)}.hv8 .post{position:relative;left:auto!important;top:auto!important;margin:28px auto 0;width:72vw}}
+</style>
+<script>/* the post sits where the three tiles meet */
+(function(){function place(){document.querySelectorAll('.hv').forEach(function(s){var p=s.querySelector('.post');if(matchMedia('(max-width:820px)').matches){p.style.left=p.style.top='';return}
+var sr=s.getBoundingClientRect(),R=[...s.querySelectorAll('.hv-t')].filter(function(t){return t.offsetParent}).map(function(t){return t.getBoundingClientRect()});if(R.length<3)return;var C=function(r){return[[r.left,r.top],[r.right,r.top],[r.left,r.bottom],[r.right,r.bottom]]},best=null;for(var i=0;i<3;i++)for(var j=i+1;j<3;j++)C(R[i]).forEach(function(c){C(R[j]).forEach(function(q){var x=(c[0]+q[0])/2,y=(c[1]+q[1])/2,d=Math.hypot(q[0]-c[0],q[1]-c[1])-Math.min(x-sr.left,sr.right-x,y-sr.top,sr.bottom-y)/50;if(!best||d<best.d)best={d:d,x:x,y:y,k:3-i-j}})});var x=best.x,y=best.y,r3=R[best.k];if(x>r3.right+1)x=(x+r3.right)/2;else if(x<r3.left-1)x=(x+r3.left)/2;if(y>r3.bottom+1)y=(y+r3.bottom)/2;else if(y<r3.top-1)y=(y+r3.top)/2;p.style.left=(x-sr.left-p.offsetWidth/2)+'px';p.style.top=(y-sr.top-p.offsetHeight/2+(+getComputedStyle(s).getPropertyValue('--pdy')||0))+'px'})}
+addEventListener('load',place);addEventListener('resize',place);var ro=new ResizeObserver(place);addEventListener('DOMContentLoaded',function(){ro.observe(document.body);document.querySelectorAll('.hv .post,.hv .hv-t').forEach(function(e){ro.observe(e)})})})();</script>
 </head>
 <body>
 
@@ -1206,10 +1226,7 @@ section.fin{padding-top:clamp(30px,calc(3.2*var(--vw,1vw)),52px)!important;paddi
 
 
 <!-- 08b · how Critera works: the explainer film, right after the icons -->
-<section class="howC c-night">
-  <div class="hcT"><h2>How<br>Critera<br>works</h2></div>
-  <div class="post"><div class="pt"><div class="av"><img src="critera-demo-en/favicon.svg" alt=""></div><div><b>Critera</b><span>Promoted</span></div></div><figure class="lv" data-snd><video src="assets/video/linkedin-intro-he-web.mp4" poster="assets/video/linkedin-intro-he.jpg" preload="none"></video></figure></div>
-</section>
+<section class="hv hv8" aria-label="How Critera works"><div class="hv-t hv-ph"><img src="assets/howc/shlomi-cafe.jpg" alt=""></div><div class="hv-t hv-lg c-p"><div class="lgb"><div data-rb style="display:contents"></div></div></div><div class="hv-t hv-tt c-night"><h2>How<br>Critera<br>works</h2></div><div class="post"><div class="pt"><div class="av"><img src="critera-demo-en/favicon.svg" alt=""></div><div><b>Critera</b><span>Promoted</span></div></div><figure class="lv" data-snd><video src="assets/video/linkedin-intro-he-web.mp4" poster="assets/video/linkedin-intro-he.jpg" preload="none"></video></figure></div></section>
 
 <!-- 10 · the two wide videos: 2/3 the animation, 1/3 the words (Lora will choose the order) -->
 
