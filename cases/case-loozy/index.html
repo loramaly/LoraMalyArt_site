@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>/* 12-09: on phones the heavy videos come as lighter copies (-m.mp4), same look; computer untouched */(function(){var L=["loozy-film-C-full","kitchen-log-breakfast-v2","gym-plan","kitchen-egg-b","lunch-photo"];function fix(v){if(!matchMedia('(max-width:820px)').matches)return;['src','data-src'].forEach(function(a){var s=v.getAttribute(a);if(!s)return;var m=s.match(/^(.*?)\.mp4(\?.*)?$/);if(m&&L.indexOf(m[1].split('/').pop())>-1)v.setAttribute(a,m[1]+'-m.mp4'+(m[2]||''))})}new MutationObserver(function(ms){ms.forEach(function(r){r.addedNodes.forEach(function(n){if(n.tagName==='VIDEO')fix(n);else if(n.querySelectorAll)n.querySelectorAll('video').forEach(fix)})})}).observe(document.documentElement,{childList:true,subtree:true})})()</script>
+
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 
 
