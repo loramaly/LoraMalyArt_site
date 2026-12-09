@@ -240,7 +240,7 @@ setInterval(() => {
   life(2 + Math.floor(Math.random() * 2), false);
 }, 5200);
 const PM = { x: -999, y: -999, on: false };
-hero.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = hero.getBoundingClientRect(); PM.x = (e.clientX - r.left - offX) / S; PM.y = (e.clientY - r.top - offY) / S; PM.on = true; });
+hero.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; if (e.target.closest && e.target.closest('.foot')) { PM.on = false; return; } const r = hero.getBoundingClientRect(); PM.x = (e.clientX - r.left - offX) / S; PM.y = (e.clientY - r.top - offY) / S; PM.on = true; });
 hero.addEventListener('pointerleave', () => { PM.on = false; });
 function dodge(p, dt){
   if (sats.includes(p)) return;   /* her five shapes stay home; only the passing parts step aside */
@@ -414,6 +414,7 @@ function envelope(now){
   return u >= 1 ? 0 : 1 - smooth(u);
 }
 hero.addEventListener('click', e => {
+  if (e.target.closest && e.target.closest('.foot')) return;   /* 12-09 Lora: below the white line the shapes don't react */
   if (docked || flying || introT === null) return;
   const r = hero.getBoundingClientRect();
   reshuffle((e.clientX - r.left - offX) / S, (e.clientY - r.top - offY) / S);
@@ -1175,7 +1176,7 @@ function landY(el){ const y = el.getBoundingClientRect().top + scrollY;
       const y = landY(el); window.__lenis ? window.__lenis.scrollTo(y) : scrollTo({ top: y, behavior: 'smooth' }); });
   });
   /* the hero "works" tab lands the same way */
-  document.querySelectorAll('a.tab[href="#works"]').forEach(a => a.addEventListener('click', e => { const el = $('works'); if (!el) return; e.preventDefault();
+  document.querySelectorAll('a.tab[href="#works"], a.hwk').forEach(a => a.addEventListener('click', e => { const el = $('works'); if (!el) return; e.preventDefault();
     const y = landY(el); window.__lenis ? window.__lenis.scrollTo(y) : scrollTo({ top: y, behavior: 'smooth' }); }));
   let cur = -1, iy = 0, ih = 0, vy = 0, vh2 = 0, ty = 0, th = 0;
   const pick = () => { let k = -1; targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top < innerHeight * 0.5) k = i; });
@@ -2536,7 +2537,7 @@ function buildProcess(host, mode){
 /* the hexagon cursor steps aside over the menus, so it never trails across them */
 addEventListener('pointermove', e => { const t = e.target;
   const over = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width && e.clientX > r.left - 6 && e.clientX < r.right + 6 && e.clientY > r.top - 6 && e.clientY < r.bottom + 6; };
-  const off = !!(t && t.closest && t.closest('.sbar, .mbtn, .mmenu')) || over(document.querySelector('.chrome .nav')) || over(document.querySelector('.sbar'));
+  const off = !!(t && t.closest && t.closest('.sbar, .mbtn, .mmenu, .hero .foot')) || over(document.querySelector('.chrome .nav')) || over(document.querySelector('.sbar'));
   document.documentElement.classList.toggle('cur-off', off); }, { passive: true });
 
 if (window.Lenis && !reduced){
