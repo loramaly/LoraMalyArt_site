@@ -711,7 +711,7 @@ const BW = (() => {
   mk('path', { d: $('spiral').getAttribute('d') }, L);
   const wrapEl = $('boldScroll'), sec = $('boldSection');
   const noBall = innerWidth <= 640 || matchMedia('(pointer: coarse)').matches;
-  const M0 = 0.05, M1 = 0.92, COL = 0.32;   // 12-07 Lora: the close runs almost to the end, so the small hexagon opens into Selected Works with no idle wait
+  const PH = matchMedia('(max-width: 820px)').matches, M0 = PH ? 0.03 : 0.05, M1 = PH ? 0.46 : 0.92, COL = 0.32;   /* 12-09 Lora (phones): no empty aqua screen after the close; the scroll is one screen longer and Selected works slides straight over the small hexagon */   // 12-07 Lora: the close runs almost to the end, so the small hexagon opens into Selected Works with no idle wait
   // the small rectangle is the same size as the hub the works turn around
   let HW = 190, HH = 238;
   const hubSize = () => { HW = Math.round(Math.max(130, Math.min(200, innerWidth * 0.14, innerHeight * 0.24))); HH = Math.round(HW * 73.4 / 62.354);
@@ -2110,7 +2110,7 @@ const ready=()=>stage.classList.add('ready');setTimeout(ready,5200);addEventList
   const w = document.getElementById('boldScroll'), s = document.getElementById('boldSection');
   if (w && s && matchMedia('(max-width: 820px), (pointer: coarse)').matches) {
     const f = () => { const r = w.getBoundingClientRect(), res = r.height - innerHeight, raw = res > 0 ? Math.min(1, Math.max(0, -r.top / res)) : 0;
-      s.style.opacity = (1 - Math.min(1, Math.max(0, (raw - .8) / .2))).toFixed(3); };
+      s.style.opacity = 1; };
     addEventListener('scroll', f, { passive: true }); f();
   }
 }

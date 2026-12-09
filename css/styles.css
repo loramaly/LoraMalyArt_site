@@ -2676,3 +2676,15 @@ html.cur-off .cursor{opacity:0!important}
 .contact-ball span{translate:0 .4em}
 /* 12-08 21:20 Lora: only "talk." in white, "let's" stays dark */
 .contact-ball em{color:#fff}
+/* 12-09 Lora (phones): Selected works comes straight after "Creativity with intent" closes into the hexagon; no empty aqua screen in between */
+@media (max-width:820px){
+  .bold-scroll{height:290vh!important}
+  .sel{margin-top:-100vh!important}
+}
+/* 12-09 Lora (phones): the strip under the hero line had an invisible copyright line on top and the icons sat low in an empty band.
+   Now the strip is just the icons, a little bigger, centred in it */
+html.portrait .hero .foot{top:calc(var(--pb) - 52px / var(--S))!important;height:calc(52px / var(--S));padding-top:0!important;padding-bottom:0!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start}
+html.portrait .hero .foot p:first-child{display:none}
+html.portrait .hero .foot p:last-child{translate:none!important;margin:0}
+html.portrait .hero .soc{gap:calc(18px / var(--S))}
+html.portrait .hero .soc a{width:calc(21px / var(--S))!important;height:calc(21px / var(--S))!important;opacity:.9}
