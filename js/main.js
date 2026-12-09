@@ -2083,11 +2083,29 @@ const ready=()=>stage.classList.add('ready');setTimeout(ready,5200);addEventList
     st.appendChild(rail); st.appendChild(prog);
     const cnt = prog.querySelector('.cnt'); let travel = 0;
     const size = () => { travel = Math.max(0, rail.scrollWidth - innerWidth); sec.style.setProperty('--selH', (travel * 1.25 + innerHeight * 1.2) + 'px'); };
+    /* 12-09 Lora (phones): as smooth as the computer. The rail glides after the finger instead of jumping, the card in the middle is full size
+       and the ones at the sides step back a little; the dark Works opens out of the small hexagon, the way it does on the computer */
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, cards = [...rail.children];
+    let goal = 0, cur = 0, ticking = false;
+    const paint = () => { rail.style.transform = 'translate3d(' + (-cur * travel).toFixed(1) + 'px,0,0)'; prog.style.setProperty('--sp', cur.toFixed(3));
+      cnt.textContent = String(Math.min(6, 1 + Math.round(cur * 5))).padStart(2, '0') + ' / 06';
+      if (!RM){ const W = innerWidth; cards.forEach(c => { const b = c.getBoundingClientRect(), d = Math.min(1, Math.abs(b.left + b.width / 2 - W / 2) / W);
+        c.style.transform = 'scale(' + (1 - d * .1).toFixed(3) + ')'; c.style.opacity = (1 - d * .45).toFixed(3); }); } };
+    const step = () => { cur += (goal - cur) * (RM ? 1 : .14); if (Math.abs(goal - cur) < .0004) cur = goal; paint();
+      if (cur !== goal) requestAnimationFrame(step); else ticking = false; };
+    const open = () => { const t = sec.getBoundingClientRect().top, vh = innerHeight;
+      if (RM || t <= 0 || t >= vh){ if (sec._hx){ st.style.clipPath = st.style.webkitClipPath = st.style.translate = st.style.background = sec.style.background = st.style.scale = st.style.transformOrigin = ''; sec._hx = 0; } return; }
+      /* while Works comes up over the last screen of "Creativity with intent", its screen stays put and shows only through her hexagon, which grows out of the small one */
+      const q = 1 - t / vh, e = q * q * (3 - 2 * q), hw = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hub-w')) || 130,
+        r0 = hw / 2, r1 = Math.hypot(innerWidth, vh) * .62, rr = r0 + (r1 - r0) * e;
+      sec.style.setProperty('background', 'transparent', 'important'); st.style.background = 'var(--deep)'; st.style.translate = '0 ' + (-t).toFixed(1) + 'px';
+      /* the works gather small in the middle and grow out with the hexagon, like the cards on the computer */
+      const sc = .3 + .7 * e; st.style.scale = sc.toFixed(3); st.style.transformOrigin = '50% 50%';
+      st.style.clipPath = st.style.webkitClipPath = 'path("' + diaD(innerWidth / 2, vh / 2, rr / sc) + '")'; sec._hx = 1; };
     const run = () => { const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
-      const t = span > 0 ? Math.min(1, Math.max(0, (-r.top - innerHeight * .1) / (span - innerHeight * .1))) : 0;
-      rail.style.transform = 'translate3d(' + (-t * travel).toFixed(1) + 'px,0,0)'; prog.style.setProperty('--sp', t.toFixed(3));
-      cnt.textContent = String(Math.min(6, 1 + Math.round(t * 5))).padStart(2, '0') + ' / 06'; };
-    size(); run(); addEventListener('resize', () => { size(); run(); }); addEventListener('scroll', run, { passive: true });
+      goal = span > 0 ? Math.min(1, Math.max(0, (-r.top - innerHeight * .1) / (span - innerHeight * .1))) : 0; open();
+      if (!ticking){ ticking = true; requestAnimationFrame(step); } };
+    size(); cur = goal; run(); addEventListener('resize', () => { size(); run(); }); addEventListener('scroll', run, { passive: true });
   }
 }
 /* phones: my approach as rows that slide in from the sides */
@@ -2111,7 +2129,12 @@ const ready=()=>stage.classList.add('ready');setTimeout(ready,5200);addEventList
   const w = document.getElementById('boldScroll'), s = document.getElementById('boldSection');
   if (w && s && matchMedia('(max-width: 820px), (pointer: coarse)').matches) {
     const f = () => { const r = w.getBoundingClientRect(), res = r.height - innerHeight, raw = res > 0 ? Math.min(1, Math.max(0, -r.top / res)) : 0;
-      s.style.opacity = 1; };
+      s.style.opacity = 1;
+      /* 12-09 evening Lora (phones): the aqua around the small hexagon does not stay; it dims into the dark of Works while the hexagon closes,
+         so Works opens out of the hexagon on dark, with no aqua screen and no hard swap */
+      const k = Math.min(1, Math.max(0, (raw - .26) / .2)), e = k * k * (3 - 2 * k);
+      if (bb) bb.style.backgroundColor = e > 0 ? 'rgb(' + AQ.map((v, i) => Math.round(v + (DP[i] - v) * e)).join(',') + ')' : ''; };
+    const bb = w.querySelector('.bold-back'), AQ = [159, 220, 213], DP = [44, 37, 34];
     addEventListener('scroll', f, { passive: true }); f();
   }
 }
