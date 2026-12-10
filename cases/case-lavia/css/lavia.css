@@ -319,7 +319,61 @@ h1,h2,h3{font-weight:700;letter-spacing:-.04em;line-height:1}
 @media(min-width:821px){
   .end{aspect-ratio:auto;height:min(calc((100vw - 36px) * 9 / 16),calc(100svh - 36px))}
 }
+/* coming soon: white, twice as big, the same tight lines; the same gap above it (from the logo) and below it (to the text) */
+.end h2{color:var(--pink);padding-bottom:0;margin-top:calc(var(--soon-gap) + .01em)!important;margin-bottom:.04em}
+.end p{margin-top:calc(var(--soon-gap) + 9px)}
+.end{--soon-gap:clamp(24px,2.4vw,44px)}
+.end h2{font-size:clamp(62px,21.5vw,225px);line-height:.72}
+@media(min-width:821px){
+  .end-txt{max-width:44%}
+  .end h2{font-size:clamp(86px,10.95vw,204px)}
+}
 
 /* next cases at the very end - the same block as in the Loozy case, shown in a frame */
 .lv-more{background:#f6f4fb}
 .lv-next{display:block;width:100%;height:900px;border:0}
+
+/* hero clip: the still stays underneath; the clip fades in over it once it plays */
+.hero-face .hf-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease;pointer-events:none}
+.hero-face .hf-v.on{opacity:1}
+
+/* the still hides once the clip plays, so her ears never show twice */
+.hero-face .hf img.off{opacity:0}
+
+/* hero clip is 1180x1080: the extra strip on the right holds her real curl ends,
+   so the face keeps its place and size and the hair runs on toward the page edge */
+.hero-face .hf{width:calc(100% * 1180 / 1080)}
+
+/* hero sound button: small, in the bottom right corner of the first screen, and it scrolls away with it.
+   Dark glass with no ring and a white icon; hover lifts it, pink when her sound is on */
+.hf-snd{all:unset;box-sizing:border-box;position:absolute;z-index:20;right:38px;top:calc(min(100svh,100%) - 24px - 36px);
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;
+  background:rgba(20,16,28,.32);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:transform .3s var(--ease),background .2s ease}
+.hf-snd:hover{transform:translateY(-2px);background:rgba(20,16,28,.45)}
+.hf-snd.on{background:var(--pink);color:#fff}
+.hf-snd:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.hf-snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:820px){.hf-snd{right:20px;top:calc(100% - 18px - 36px)}}
+
+/* 2026-12-10: on every window size her portrait sits on the info bar (Type, Role...) - never a gap between them;
+   the lede (Half Woman, half Snow leopard...) is the top layer, over her hair */
+@media(min-width:821px){
+  .hero-face{align-self:end}
+  .hero-txt{z-index:auto}
+  .hero .lede{position:relative;z-index:2}
+}
+/* "rest herself" in the coming soon text: the same thick handwriting as "Snow leopard" in the hero */
+.end p .hand{font:400 1.16em/1 var(--hand);letter-spacing:0;color:inherit;-webkit-text-stroke:.045em currentColor;paint-order:stroke fill}
+/* back to top: the same round arrow as in the other cases, it shows after a screen and a half */
+.totop{all:unset;box-sizing:border-box;position:fixed;right:16px;bottom:16px;z-index:90;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:#0f1218;color:#fff;box-shadow:0 10px 30px -8px rgba(0,0,0,.45);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .3s ease,transform .35s cubic-bezier(.34,1.56,.64,1),background .2s ease}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+@media(hover:hover){.totop:hover{background:#5b49d6}.totop:hover svg{transform:translateY(-2px)}}
+.totop:active{transform:scale(.94)}
+.totop:focus-visible{outline:2px solid #5b49d6;outline-offset:3px}
+/* coming soon text 20% bigger, easier to read */
+@media(min-width:821px){.end p{font-size:clamp(19px,1.62vw,28px)}}
+.end p .hand{white-space:nowrap;position:relative;top:4px}
+/* the last clip plays twice by itself and stops: no play or sound buttons on it */
+.end-clip .vc{display:none}

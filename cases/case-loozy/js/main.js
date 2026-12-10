@@ -133,7 +133,7 @@ addEventListener('DOMContentLoaded',()=>{
   tl.to(LT,{opacity:1,y:0,duration:.6,ease:'power3.out',stagger:.06},8.25);
   return tl}
  // start hidden (no flash of the finished logo), play when it comes into view
- build().pause(0);let played=false;new IntersectionObserver(([e])=>{if(e.isIntersecting&&!played){played=true;/* her ask (r52): Draw again comes in only when the first drawing is done, then stays */tl.eventCallback('onComplete',()=>document.querySelector('.replay2').classList.add('on'));tl.play(0)}},{threshold:.4}).observe(S);
+ build().pause(0);let played=false;const go=()=>{played=true;/* her ask (r52): Draw again comes in only when the first drawing is done, then stays */tl.eventCallback('onComplete',()=>document.querySelector('.replay2').classList.add('on'));tl.play(0)};/* site: draws again every time it comes back into view, and after Back */new IntersectionObserver(([e])=>{if(e.isIntersecting&&!played)go();else if(!e.isIntersecting&&played){played=false;build().pause(0)}},{threshold:.4}).observe(S);addEventListener('pageshow',ev=>{if(!ev.persisted)return;build().pause(0);played=false;const r=S.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.4)go()});
  document.querySelector('.replay2').onclick=()=>build();
 });
 ;
