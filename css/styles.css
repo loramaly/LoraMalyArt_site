@@ -2712,9 +2712,9 @@ html:not(.portrait) .hero .foot{padding-left:calc(120px + var(--ex,0px))!importa
 
   /* my approach: the rows come in from the side (right, left, right, left), a line runs through the icons into Together */
   .ci-rows{position:relative}
-  .ci-row{transform:translateX(105vw);transition:opacity .6s var(--ease-out),transform 1s cubic-bezier(.22,1,.36,1)}
-  .ci-row:nth-child(odd){transform:translateX(-105vw)}
-  .ci-row.in{transform:none}
+  /* the slide follows the scroll (js/main.js), no timed transition that could blink; nothing may stick out sideways */
+  .ci{overflow-x:clip}
+  .ci-row{transition:none!important;will-change:transform,opacity;backface-visibility:hidden}
   .ci-line{position:absolute;width:2px;background:var(--aqua);transform-origin:50% 0;transform:scaleY(0);z-index:0;pointer-events:none;border-radius:2px}
   .ci-row svg{position:relative;z-index:1}
   .ci-row.all::before{content:"";position:absolute;left:var(--cx,38px);top:0;width:2px;height:var(--cl,40px);background:var(--choc);transform-origin:50% 0;transform:scaleY(0);transition:transform .35s ease-out}

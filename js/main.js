@@ -2127,19 +2127,27 @@ const ready=()=>stage.classList.add('ready');setTimeout(ready,5200);addEventList
     all.innerHTML = shapeSvg('hex') + '<span class="n">TOGETHER</span><b class="serif">creative intelligence</b><span>4 strengths, 1 whole.</span>'; ul.appendChild(all);
     /* 12-13 Lora: one line runs through the four icons, inside the cards, down into the hexagon of Together; it draws as you scroll */
     const ln = document.createElement('i'); ln.className = 'ci-line'; ul.prepend(ln);
-    const lay = () => { const ic = [...ul.querySelectorAll('.ci-row svg')], u = ul.getBoundingClientRect(); if (ic.length < 5) return;
-      const a = ic[0].getBoundingClientRect(), z = ic[4].getBoundingClientRect(), y0 = a.top + a.height / 2 - u.top, y1 = z.top + z.height / 2 - u.top;
-      ln.style.left = (a.left + a.width / 2 - u.left - 1) + 'px'; ln.style.top = y0 + 'px'; ln.style.height = (y1 - y0) + 'px';
-      all.style.setProperty('--cl', (z.top + z.height / 2 - all.getBoundingClientRect().top) + 'px'); all.style.setProperty('--cx', (z.left + z.width / 2 - all.getBoundingClientRect().left - 1) + 'px'); };
-    const draw = () => { const r = ln.getBoundingClientRect(), vh = innerHeight, p = Math.min(1, Math.max(0, (vh * .62 - r.top) / Math.max(1, r.height)));
-      ln.style.transform = 'scaleY(' + p.toFixed(4) + ')'; all.classList.toggle('lit', p > .985); };
-    lay(); setTimeout(lay, 900); addEventListener('resize', lay); if (document.fonts) document.fonts.ready.then(lay);
-    ul.querySelectorAll('.ci-row').forEach(r => r.addEventListener('transitionend', lay));
-    addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true }); draw();
+    /* 12-13 (2): everything follows the finger, nothing runs on its own clock, so nothing jumps or blinks:
+       each row slides in from its side as it rises into view, and the line grows only to the icons that have arrived */
     ci.querySelector('.ci-sticky').appendChild(ul);
     ul.querySelectorAll('svg').forEach(s => s.removeAttribute('style'));
-    /* rows start off-screen to the side, where an observer never sees them: check their height on the page instead */
-    const rws = [...ul.querySelectorAll('.ci-row')], seen = () => { rws.forEach(r => { if (!r.classList.contains('in')) { const b = r.getBoundingClientRect(); if (b.top < innerHeight * .85 && b.bottom > 0) r.classList.add('in'); } }); }; addEventListener('scroll', seen, { passive: true }); addEventListener('resize', seen); seen();
+    const rws = [...ul.querySelectorAll('.ci-row')], RMq = matchMedia('(prefers-reduced-motion: reduce)').matches, T = rws.map(() => 0);
+    let C = [], X = 0, W = innerWidth;
+    const lay = () => { W = innerWidth; const ic = rws.map(r => r.querySelector('svg')); if (ic.length < 5) return;
+      C = ic.map((s, i) => { const b = s.getBoundingClientRect(), l = rws[i].getBoundingClientRect(); return rws[i].offsetTop + b.top - l.top + b.height / 2; });
+      const b0 = ic[0].getBoundingClientRect(), l0 = rws[0].getBoundingClientRect(); X = rws[0].offsetLeft + b0.left - l0.left + b0.width / 2;
+      ln.style.left = (X - 1) + 'px'; ln.style.top = C[0] + 'px'; ln.style.height = (C[4] - C[0]) + 'px';
+      const bz = ic[4].getBoundingClientRect(), lz = rws[4].getBoundingClientRect();
+      all.style.setProperty('--cl', (bz.top - lz.top + bz.height / 2) + 'px'); all.style.setProperty('--cx', (bz.left - lz.left + bz.width / 2 - 1) + 'px'); frame(); };
+    const ez = t => 1 - Math.pow(1 - t, 3);
+    const frame = () => { if (!C.length) return; const vh = innerHeight, ut = ul.getBoundingClientRect().top;
+      rws.forEach((r, i) => { const top = ut + r.offsetTop, t = RMq ? 1 : Math.min(1, Math.max(0, (vh * .95 - top) / (vh * .32))), e = ez(t); T[i] = t;
+        r.style.transform = e >= 1 ? 'none' : 'translate3d(' + ((i % 2 ? -1 : 1) * (1 - e) * W * .85).toFixed(1) + 'px,0,0)'; r.style.opacity = Math.min(1, e * 1.25).toFixed(3); });
+      let k = 0; while (k < 4 && T[k + 1] >= 1) k++;
+      const end = T[0] < 1 ? C[0] : C[k] + (k < 4 ? (C[k + 1] - C[k]) * ez(T[k + 1]) : 0);
+      ln.style.transform = 'scaleY(' + ((end - C[0]) / Math.max(1, C[4] - C[0])).toFixed(4) + ')'; all.classList.toggle('lit', k >= 4); };
+    let rq = 0; addEventListener('scroll', () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; frame(); }); }, { passive: true });
+    addEventListener('resize', lay); if (document.fonts) document.fonts.ready.then(lay); lay(); setTimeout(lay, 900);
   }
 }
 /* phones: the bold block closes into her hexagon and then lets go, no empty screen with a "drag" hint */
