@@ -1163,6 +1163,8 @@ ctOld: {
    On desktop the section pins for its entrance; the finished view is at the end of that pin. Phones have no entrance, so the top is right. */
 function landY(el){ const y = el.getBoundingClientRect().top + scrollY;
   if (el.id === 'works' && matchMedia('(min-width: 821px) and (pointer: fine)').matches) return y + Math.max(0, el.offsetHeight - innerHeight);
+  /* 12-13 Lora (phones): Works grows out of the hexagon over the first part of the section; land where it has grown, Critera in frame */
+  if (el.id === 'works') return y + innerHeight * 0.6;
   return y; }
 /* ================= sketch 4 ================= */
 /* side menu bar: one word per section, the logo sits at its top, an aqua rail follows where you are */
@@ -1297,12 +1299,15 @@ function buildProcess4(){
   [...menu.querySelectorAll('a')].forEach((a, k) => {
     const t = a.textContent; a.textContent = '';
     [...t].forEach((ch, i) => { const s = document.createElement('span'); s.textContent = ch; s.style.transitionDelay = (0.18 + k * 0.05 + i * 0.022).toFixed(3) + 's'; a.appendChild(s); });
-    a.addEventListener('click', e => { e.preventDefault(); toggle(false); const el = document.getElementById(a.dataset.t); if (el) setTimeout(() => scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: 'smooth' }), 350); });
+    a.addEventListener('click', e => { e.preventDefault(); toggle(false); const el = document.getElementById(a.dataset.t); if (el) setTimeout(() => { const y = landY(el); window.__lenis ? window.__lenis.scrollTo(y) : scrollTo({ top: y, behavior: 'smooth' }); }, 350); });
   });
   const clips = () => { const b = btn.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2, big = Math.hypot(innerWidth, innerHeight) * 1.25;
     menu.style.setProperty('--mclip0', 'path("' + diaD(cx, cy, 0.5) + '")'); menu.style.setProperty('--mclip1', 'path("' + diaD(cx, cy, big) + '")'); };
   clips(); addEventListener('resize', clips);
-  const toggle = on => { clips(); document.documentElement.classList.toggle('menu-open', on); btn.setAttribute('aria-expanded', on); };
+  /* 12-13 Lora: all words white, the section you are in is aqua */
+  const mark = () => { let k = -1; [...menu.querySelectorAll('a')].forEach((a, i) => { const el = document.getElementById(a.dataset.from || a.dataset.t); if (el && el.getBoundingClientRect().top < innerHeight * 0.5) k = i; });
+    [...menu.querySelectorAll('a')].forEach((a, i) => a.classList.toggle('on', i === k)); };
+  const toggle = on => { if (on) mark(); clips(); document.documentElement.classList.toggle('menu-open', on); btn.setAttribute('aria-expanded', on); };
   btn.addEventListener('click', () => toggle(!document.documentElement.classList.contains('menu-open')));
 }
 
