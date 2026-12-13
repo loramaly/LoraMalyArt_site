@@ -14,7 +14,7 @@
       /* 12-13 (2) Lora: the cards that move on desktop (Critera, Loozy, Lavia) move here too: a short light loop, played only while on screen */
       a.innerHTML = LIVE[k] ? '<video muted loop playsinline preload="none" poster="../_next/cards/' + k + '.webp?v=2" width="297" height="466" aria-label="' + CASES[k][1] + '"><source src="../_next/cards/' + k + '.mp4?v=1" type="video/mp4"></video>'
         : '<img src="../_next/cards/' + k + '.webp?v=2" alt="' + CASES[k][1] + '" loading="lazy" decoding="async" width="297" height="466">';
-      a.style.setProperty('--i', g.children.length % 3);
+      a.style.setProperty('--i', g.children.length % 3); if (!LIVE[k]) a.classList.add('st');
       g.appendChild(a); });
     var st = document.createElement('style');
     st.textContent = '.nx20 .nxT{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}' +
@@ -25,6 +25,10 @@
       '.nx20 .nxT a.nq{opacity:0;transform:translateY(46px) scale(.86) rotate(var(--r,-2deg))}' +
       '.nx20 .nxT a.nq.in{opacity:1;transform:none;transition:opacity .5s ease-out calc(var(--i) * 90ms),transform .8s cubic-bezier(.34,1.45,.64,1) calc(var(--i) * 90ms)}' +
       '.nx20 .nxT a.nq:nth-child(even){--r:2deg}.nx20 .nxT .gx,.nx20 .nxT .gx.gw{filter:none!important;opacity:1!important;transform:none!important;transition:none!important}' +
+      /* the still cards (Cocoon, SyncOps, AFT) float and breathe slowly, each on its own beat */
+      '.nx20 .nxT a.st.in{animation:nxFl 6.5s ease-in-out infinite;animation-delay:calc(1s + var(--i) * -2.1s)}' +
+      '@keyframes nxFl{0%,100%{translate:0 0;scale:1}50%{translate:0 -7px;scale:1.035}}' +
+      '@media (prefers-reduced-motion:reduce){.nx20 .nxT a.st.in{animation:none}}' +
       '@media (prefers-reduced-motion:reduce){.nx20 .nxT a.nq{transform:none}.nx20 .nxT a.nq.in{transition:opacity .4s}}' +
       '.nx20 .nxF{display:none!important}';
     document.head.appendChild(st);
