@@ -10,7 +10,7 @@
     var g = document.createElement('div'); g.className = 'nxT';
     Object.keys(CASES).filter(function (k) { return k !== not; }).forEach(function (k) {
       var a = document.createElement('a'); a.href = '../' + CASES[k][0] + '/'; a.setAttribute('aria-label', CASES[k][1]);
-      a.innerHTML = '<img src="../_next/cards/' + k + '.webp" alt="' + CASES[k][1] + '" loading="lazy" decoding="async" width="297" height="466">';
+      a.innerHTML = '<img src="../_next/cards/' + k + '.webp?v=2" alt="' + CASES[k][1] + '" loading="lazy" decoding="async" width="297" height="466">';
       g.appendChild(a); });
     var st = document.createElement('style');
     st.textContent = '.nx20 .nxT{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}' +
