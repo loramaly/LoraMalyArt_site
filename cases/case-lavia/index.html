@@ -173,7 +173,7 @@
     mute:'<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
     sound:'<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>'};
   var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var all=[];
+  var all=[],tapT=0;
   [].forEach.call(document.querySelectorAll('.clip'),function(w){
     var v=w.querySelector('video');if(!v)return;v.muted=true;v.playsInline=true;
     var bar=document.createElement('div');bar.className='vc';bar.setAttribute('role','group');bar.setAttribute('aria-label','Video controls');w.appendChild(bar);
@@ -195,12 +195,19 @@
       if(runs<2)again=setTimeout(function(){if(inView&&!user){v.currentTime=0;var q=v.play();if(q&&q.catch)q.catch(function(){})}},30000)})}
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){var e=es[0];inView=e.isIntersecting;
       if(e.isIntersecting){if(!user&&!RM&&!(end&&v.ended)){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
-      else{if(!v.paused)v.pause();v.muted=true;user=false;if(end){clearTimeout(again);runs=0;v.currentTime=0}}},{threshold:.35}).observe(w);
+      else{if(Date.now()-tapT<1500)return;/* the clip only blinks out of view while it grows after a tap */
+        if(!v.paused)v.pause();v.muted=true;user=false;if(end){clearTimeout(again);runs=0;v.currentTime=0}}},{threshold:.35}).observe(w);
   });
-  // 12-13 Lora: on phones a tap on a small clip starts it at once (it still grows in the page as before)
+  // 12-13 Lora: on phones a tap on a small clip plays it at once from the start WITH her voice (every other sound goes quiet),
+  // it grows in the page as before, and then it is scrolled to the middle of the screen
   var mqT=matchMedia('(max-width:820px)');
-  addEventListener('click',function(e){if(!mqT.matches)return;var c=e.target.closest&&e.target.closest('.clip');
-    if(!c||e.target.closest('.vc,button'))return;var v=c.querySelector('video');if(v&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}},true);
+  addEventListener('click',function(e){if(!mqT.matches)return;var c=e.target.closest&&e.target.closest('.clip[data-grow]');
+    if(!c||e.target.closest('.vc,button'))return;var v=c.querySelector('video');if(!v)return;
+    if(!c.classList.contains('gw-on')){tapT=Date.now();
+      all.forEach(function(o){if(o!==v)o.muted=true});var hv=document.querySelector('.hf-v');if(hv)hv.muted=true;
+      v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play()});
+      setTimeout(function(){var r=c.getBoundingClientRect();scrollBy({top:r.top+r.height/2-innerHeight/2,behavior:RM?'auto':'smooth'})},450)}
+  },true);
   if('IntersectionObserver' in window){
     var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.12});
     [].forEach.call(document.querySelectorAll('.rv'),function(el,i){el.style.transitionDelay=(i%4*70)+'ms';ro.observe(el)});
