@@ -2138,7 +2138,8 @@ const ready=()=>stage.classList.add('ready');setTimeout(ready,5200);addEventList
     addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true }); draw();
     ci.querySelector('.ci-sticky').appendChild(ul);
     ul.querySelectorAll('svg').forEach(s => s.removeAttribute('style'));
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 }); ul.querySelectorAll('.ci-row').forEach(r => io.observe(r));
+    /* rows start off-screen to the side, where an observer never sees them: check their height on the page instead */
+    const rws = [...ul.querySelectorAll('.ci-row')], seen = () => { rws.forEach(r => { if (!r.classList.contains('in')) { const b = r.getBoundingClientRect(); if (b.top < innerHeight * .85 && b.bottom > 0) r.classList.add('in'); } }); }; addEventListener('scroll', seen, { passive: true }); addEventListener('resize', seen); seen();
   }
 }
 /* phones: the bold block closes into her hexagon and then lets go, no empty screen with a "drag" hint */
