@@ -2096,13 +2096,20 @@ const ready=()=>stage.classList.add('ready');setTimeout(ready,5200);addEventList
         c.style.transform = 'translateZ(0) scale(' + (1 - d * .1).toFixed(3) + ')'; c.style.opacity = (1 - d * .45).toFixed(3); }); } };
     const step = () => { cur += (goal - cur) * (RM ? 1 : .16); if (Math.abs(goal - cur) < .0004) cur = goal; paint();
       if (cur !== goal) requestAnimationFrame(step); else ticking = false; };
-    const open = (top) => { const vh = innerHeight; if (RM) return;
-      const q = Math.min(1, Math.max(0, 1 - top / vh)), e = q * q * (3 - 2 * q);
-      st.style.opacity = (.15 + .85 * e).toFixed(3); st.style.scale = (.9 + .1 * e).toFixed(4); };
-    const run = () => { const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
-      goal = span > 0 ? Math.min(1, Math.max(0, (-r.top - innerHeight * .1) / (span - innerHeight * .1))) : 0; open(r.top);
+    /* 12-13 Lora (phones): the works come out of the hexagon itself. Works is pinned by CSS sticky the moment the hexagon has closed
+       (no JS pinning, no clip-path: those flickered), then grows out of the hexagon's middle while the hexagon fades into it.
+       Only scale and opacity change; then the strip runs. */
+    const PH = matchMedia('(max-width: 820px)').matches, bs = document.getElementById('boldSection'), EM = PH ? 1 : 0;
+    const open = (top) => { const vh = innerHeight; if (!PH) return;
+      if (top > 1){ st.style.opacity = 0; st.style.scale = '.14'; st.style.pointerEvents = 'none'; if (bs) bs.style.opacity = 1; return; }
+      const q = RM ? 1 : Math.min(1, Math.max(0, -top / (vh * .55))), e = 1 - Math.pow(1 - q, 3);
+      st.style.opacity = Math.min(1, q * 1.8).toFixed(3); st.style.scale = (.14 + .86 * e).toFixed(4); st.style.pointerEvents = q > .9 ? '' : 'none';
+      if (bs) bs.style.opacity = Math.max(0, 1 - q * 1.6).toFixed(3); };
+    const run = () => { const r = sec.getBoundingClientRect(), vh = innerHeight, lead = EM ? vh * .7 : vh * .1, span = sec.offsetHeight - vh - (EM ? vh : 0);
+      goal = span > lead ? Math.min(1, Math.max(0, (-r.top - (EM ? vh : 0) - (EM ? 0 : lead)) / (span - (EM ? 0 : lead)))) : 0; open(r.top);
       if (!ticking){ ticking = true; requestAnimationFrame(step); } };
-    st.style.willChange = 'opacity, scale'; st.style.transformOrigin = '50% 40%';
+    if (PH){ st.style.willChange = 'opacity, scale'; st.style.transformOrigin = '50% 50%'; }
+    size = (o => () => { o(); if (EM) sec.style.setProperty('--selH', (travel * 1.25 + innerHeight * 2.3) + 'px'); })(size);
     const size0 = size; size = () => { size0(); cache(); };
     size(); cur = goal; run(); addEventListener('resize', () => { size(); run(); }); addEventListener('scroll', run, { passive: true });
   }
@@ -2117,7 +2124,18 @@ const ready=()=>stage.classList.add('ready');setTimeout(ready,5200);addEventList
     D.forEach((d, i) => { const li = document.createElement('li'); li.className = 'ci-row';
       li.innerHTML = shapeSvg(d[2]) + '<span class="n">0' + (i + 1) + '</span><b>' + d[0] + '</b><span>' + d[1] + '</span>'; ul.appendChild(li); });
     const all = document.createElement('li'); all.className = 'ci-row all';
-    all.innerHTML = shapeSvg('hex') + '<span class="n">TOGETHER</span><b class="serif">creative intelligence</b><span>Four strengths, one whole.</span>'; ul.appendChild(all);
+    all.innerHTML = shapeSvg('hex') + '<span class="n">TOGETHER</span><b class="serif">creative intelligence</b><span>4 strengths, 1 whole.</span>'; ul.appendChild(all);
+    /* 12-13 Lora: one line runs through the four icons, inside the cards, down into the hexagon of Together; it draws as you scroll */
+    const ln = document.createElement('i'); ln.className = 'ci-line'; ul.prepend(ln);
+    const lay = () => { const ic = [...ul.querySelectorAll('.ci-row svg')], u = ul.getBoundingClientRect(); if (ic.length < 5) return;
+      const a = ic[0].getBoundingClientRect(), z = ic[4].getBoundingClientRect(), y0 = a.top + a.height / 2 - u.top, y1 = z.top + z.height / 2 - u.top;
+      ln.style.left = (a.left + a.width / 2 - u.left - 1) + 'px'; ln.style.top = y0 + 'px'; ln.style.height = (y1 - y0) + 'px';
+      all.style.setProperty('--cl', (z.top + z.height / 2 - all.getBoundingClientRect().top) + 'px'); all.style.setProperty('--cx', (z.left + z.width / 2 - all.getBoundingClientRect().left - 1) + 'px'); };
+    const draw = () => { const r = ln.getBoundingClientRect(), vh = innerHeight, p = Math.min(1, Math.max(0, (vh * .62 - r.top) / Math.max(1, r.height)));
+      ln.style.transform = 'scaleY(' + p.toFixed(4) + ')'; all.classList.toggle('lit', p > .985); };
+    lay(); setTimeout(lay, 900); addEventListener('resize', lay); if (document.fonts) document.fonts.ready.then(lay);
+    ul.querySelectorAll('.ci-row').forEach(r => r.addEventListener('transitionend', lay));
+    addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true }); draw();
     ci.querySelector('.ci-sticky').appendChild(ul);
     ul.querySelectorAll('svg').forEach(s => s.removeAttribute('style'));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 }); ul.querySelectorAll('.ci-row').forEach(r => io.observe(r));
@@ -2128,7 +2146,7 @@ const ready=()=>stage.classList.add('ready');setTimeout(ready,5200);addEventList
   const w = document.getElementById('boldScroll'), s = document.getElementById('boldSection');
   if (w && s && matchMedia('(max-width: 820px), (pointer: coarse)').matches) {
     const f = () => { const r = w.getBoundingClientRect(), res = r.height - innerHeight, raw = res > 0 ? Math.min(1, Math.max(0, -r.top / res)) : 0;
-      s.style.opacity = 1;
+      /* 12-13: the hexagon's opacity is now led by Works growing out of it (see the phone works block) */
       /* 12-09 evening Lora (phones): the aqua around the small hexagon does not stay; it dims into the dark of Works while the hexagon closes,
          so Works opens out of the hexagon on dark, with no aqua screen and no hard swap */
       const k = Math.min(1, Math.max(0, (raw - .26) / .2)), e = k * k * (3 - 2 * k);
@@ -2210,7 +2228,9 @@ const ready=()=>stage.classList.add('ready');setTimeout(ready,5200);addEventList
     let lx = cn ? [...cn.querySelectorAll('.cn-ring:not(.is-text)')].map(e => { const r = e.getBoundingClientRect(); return r.left + 1 - mx; }).filter(x => x > W * .03 && x < W * .75).sort((a, b) => a - b) : [];
     if (lx.length > 3) lx = lx.slice(0, 3);
     XL.forEach((f, i) => { const xl = lx.length === 3 ? lx[i] : W * f, ys = H * YS[i] + (mob ? H * .08 : 0), ay = ys - s * (ax - xl), xr = W + 30, yr = ay + s * (xr - ax);
-      const d = `M${xr},${yr} L${ax + r2},${ay + s * r2} Q${ax},${ay} ${ax - r2},${ay + s * r2} L${xl + r},${ys - s * r} Q${xl},${ys} ${xl},${ys + r} L${xl},${H + 2}`;
+      /* 12-13 Lora: when a line turns down close to the peak, both bends shrink to fit, so the line never doubles back into a stray stroke */
+      const kf = Math.min(1, (ax - xl) / (r + r2)), r1 = r * kf, q2 = r2 * kf;
+      const d = `M${xr},${yr} L${ax + q2},${ay + s * q2} Q${ax},${ay} ${ax - q2},${ay + s * q2} L${xl + r1},${ys - s * r1} Q${xl},${ys} ${xl},${ys + r1} L${xl},${H + 2}`;
       W1[i].setAttribute('d', d); W2[i].setAttribute('d', `M${xl},0 L${xl},${H2}`); }); };
   lay(); addEventListener('resize', lay); if (document.fonts) document.fonts.ready.then(lay); setTimeout(lay, 1200); setTimeout(lay, 3000);
   const cl = x => Math.max(0, Math.min(1, x));
@@ -2570,3 +2590,22 @@ if (window.Lenis && !reduced){
   (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
 }
 }
+
+/* 12-13 Lora (phones): the horizontal strips (Selected works, Selected achievements) also follow a sideways swipe,
+   not only scrolling down. A swipe to the left moves the strip forward (the page scrolls down by the matching amount), with a soft glide after release. */
+(() => {
+  if (!matchMedia('(max-width: 820px), (pointer: coarse)').matches) return;
+  const hook = (el, ratio) => { if (!el) return; el.style.touchAction = 'pan-y';
+    let x0 = 0, y0 = 0, lx = 0, lt = 0, v = 0, mode = 0, raf = 0;
+    el.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = lx = t.clientX; y0 = t.clientY; lt = performance.now(); v = 0; mode = 0; cancelAnimationFrame(raf); }, { passive: true });
+    el.addEventListener('touchmove', e => { const t = e.touches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      if (!mode && Math.hypot(dx, dy) > 8) mode = Math.abs(dx) > Math.abs(dy) ? 1 : 2;
+      if (mode !== 1) return; const now = performance.now(), d = t.clientX - lx;
+      scrollBy(0, -d * ratio()); v = -d * ratio() / Math.max(1, now - lt); lx = t.clientX; lt = now; }, { passive: true });
+    el.addEventListener('touchend', () => { if (mode !== 1) return; let vel = v * 16;
+      const glide = () => { if (Math.abs(vel) < .5) return; scrollBy(0, vel); vel *= .93; raf = requestAnimationFrame(glide); }; glide(); }, { passive: true }); };
+  const ws = document.getElementById('works'), rail = ws && ws.querySelector('.sel-rail');
+  hook(document.getElementById('selSticky'), () => { const t = rail ? Math.max(1, rail.scrollWidth - innerWidth) : 1; const span = ws.offsetHeight - innerHeight * (innerWidth <= 820 ? 2 : 1.1); return Math.max(.5, span / t); });
+  const mx = document.getElementById('milestones'), tr = document.getElementById('mxTrack');
+  hook(mx && mx.querySelector('.mx-pin'), () => { const t = Math.max(1, tr.scrollWidth - innerWidth); return Math.max(.5, (mx.offsetHeight - innerHeight * 1.15) / t); });
+})();

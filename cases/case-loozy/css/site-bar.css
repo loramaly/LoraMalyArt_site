@@ -155,9 +155,9 @@ html{scroll-behavior:smooth}
 }
 @media(max-width:720px){
   /* Stories and Feed on the phone: one ad big, the others as small thumbnails under it; tap a thumbnail and it opens big in its place */
-  .kitg .ads.lz-gal{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .kitg .ads.lz-gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-flow:row dense}
   .kitg .ads.lz-gal .ad{cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .kitg .ads.lz-gal .ad.big{grid-column:1/-1;order:-1;cursor:default}
+  .kitg .ads.lz-gal .ad.big{grid-column:1/-1;cursor:zoom-out}
 }
 
 /* from the uploaded loramaly.art copy (12-09) */
