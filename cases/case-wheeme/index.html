@@ -48,10 +48,11 @@
 @media(max-width:720px){.wstg{width:100%;justify-self:center;order:-1}}
 /* drawing panel: Wheeme drawn straight on pixel paper, as in her Figma (grid #EDEDED / #DCDCDC, lines #6D6D6D) */
 .whd{background:#fff;color:#0f1218}
-.whd .wrapv{width:min(1000px,100%)}
-#wdg .sch .solid{stroke:#111;stroke-width:2.4}
+.whd{padding:0}.whd .wrapv{width:100%}
+#wdg .sch .solid{stroke:#4A4A4A;stroke-width:1;vector-effect:non-scaling-stroke}
+#wdg .sch .solid *{vector-effect:non-scaling-stroke}
 #wdg .sch .solid .wheel-in{fill:none}
-#wdg .sch .hidden{stroke:#111;stroke-width:2.4;stroke-dasharray:7.4 4.9}
+#wdg .sch .hidden,#wdg .sch .hidden *{stroke:#4A4A4A;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:3 2}
 /* design first, the device beside it, smaller and in a frame */
 body>section.insp{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--cg);border-radius:0;overflow:visible}
 .ins-d{border-radius:var(--cr);background:linear-gradient(160deg,#FFF6EE 0%,#FDE7EE 100%);display:grid;place-items:center;min-height:clamp(360px,34vw,560px)}
@@ -112,7 +113,7 @@ body>section.pat{background:#fff;border-radius:0;margin-inline:0}
 
 <section class="dgr whd" aria-label="How Wheeme is drawn on his construction grid">
   <div class="wrapv">
-    <svg id="wdg" viewBox="-640 40 2700 1900" fill="none" aria-hidden="true"></svg>
+    <svg id="wdg" viewBox="-1677 -332 4865 2561" fill="none" aria-hidden="true"></svg>
   </div>
   <button class="replay2" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>Draw again</button>
 </section>
