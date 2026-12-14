@@ -48,7 +48,7 @@ addEventListener('DOMContentLoaded',()=>{
  const lines=`<g class="wln">`+
    `<path class="l-body" d="${BODY}" ${LN} mask="url(#wmBody)" pathLength="1"/>`+
    WH.map((d,i)=>`<g class="leg" data-i="${i}"><path class="l-wh" d="${d}" ${LN} pathLength="1"/><g mask="url(#wmNoBody)"><path class="l-wi" d="${WIN[i]}" ${LN} pathLength="1"/></g>`+
-     `<path class="d d-bw" d="${BODY}" ${DL} clip-path="url(#wcw${i})" opacity="0"/><path class="d d-iw" d="${IW[i]}" ${DL} opacity="0"/></g>`).join('')+
+     `</g>`).join('')+
    EARS.map(e=>`<g class="earg"><path class="l-ear" d="${e.d}"${tr(e.t)} ${LN} pathLength="1"/><g class="eo" mask="url(#wmOut)" opacity="0"><path d="${e.d}"${tr(e.t)} ${LN}/></g>`+
      `<g class="d d-ear" clip-path="url(#wcAll)" opacity="0"><path d="${e.d}"${tr(e.t)} ${DL}/></g></g>`).join('')+
    `<circle class="l-face" cx="622.7" cy="542.8" r="50.5" ${LN} pathLength="1"/><circle class="l-face" cx="874.3" cy="542.8" r="50.5" ${LN} pathLength="1"/><circle class="l-face" cx="748.5" cy="691" r="82" ${LN} pathLength="1"/><circle class="l-face" cx="748.5" cy="691" r="41" ${LN} pathLength="1"/></g>`;
@@ -71,7 +71,7 @@ addEventListener('DOMContentLoaded',()=>{
   let t=2.2;
   [0,2,1,3].forEach(i=>{const L=LEGS[i];                                    // 2 legs one by one: top left, top right, bottom left, bottom right
     dr(L.querySelectorAll('.l-wh'),t,.9);dr(L.querySelectorAll('.l-wi'),t+.6,.35);
-    tl.to(MBW[i],{opacity:1,duration:.45},t+1).to(L.querySelectorAll('.d'),{opacity:1,duration:.45},t+1);   // the covered piece of the oval turns dashed
+    tl.to(MBW[i],{opacity:1,duration:.45},t+1);   // the covered piece of the oval hides under the leg (no dashes at the legs)
     t+=1.2});
   EARG.forEach(E=>{dr(E.querySelector('.l-ear'),t,1.4);                     // 3 the toothed wheel, whole; then the teeth inside the body / behind a wheel turn dashed
     tl.set(E.querySelector('.eo'),{opacity:1},t+1.5).to(E.querySelector('.l-ear'),{opacity:0,duration:.5},t+1.5).to(E.querySelector('.d-ear'),{opacity:1,duration:.5},t+1.5);
