@@ -38,15 +38,22 @@ addEventListener('DOMContentLoaded',()=>{
  /* Lora 14.12: each leg is ONE continuous stroke: the round part, then its straight line up to the oval (where it meets the body) */
  const LEGEND=w=>{const m=w.match(/M([\d.]+),([\d.]+) L([\d.]+),([\d.]+)/),x=+m[1],y1=+m[2],y2=+m[4],dx=Math.abs(x-(x<748.5?708:789)),dy=Math.sqrt(326*326-dx*dx),
    ye=y1>y2?839+dy:504-dy;return ` L${x},${ye.toFixed(1)}`};
+ const WHC=WH.map((d,i)=>{const e=WIN[i].match(/L([\d.]+),([\d.]+)/);return d+` L${e[1]},${e[2]} Z`});
+ const EARP=e=>`<path d="${e.d}"${tr(e.t)}`;
  let defs=grad+grad.replace('id="wsg"','id="wsgM"').replace('x1="211"','x1="1286"').replace('x2="1362"','x2="135"');
- WH.forEach((d,i)=>{defs+=`<clipPath id="wcw${i}"><path d="${d}"/></clipPath>`});
- defs+=`<clipPath id="wcAll"><path d="${BODY}"/>${WH.map(d=>`<path d="${d}"/>`).join('')}</clipPath>`;
- defs+=`<mask id="wmBody" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/>${WH.map((d,i)=>`<path class="mbw" d="${d}" fill="#000" opacity="0"/>`).join('')}</mask>`;
- defs+=`<mask id="wmOut" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><path d="${BODY}" fill="#000"/>${WH.map(d=>`<path d="${d}" fill="#000"/>`).join('')}</mask>`;
+ WHC.forEach((d,i)=>{defs+=`<clipPath id="wcw${i}"><path d="${d}"/></clipPath>`});
+ defs+=`<clipPath id="wcAll"><path d="${BODY}"/>${WHC.map(d=>`<path d="${d}"/>`).join('')}</clipPath>`;
+ defs+=`<mask id="wmBody" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/>${WHC.map((d,i)=>`<path class="mbw" d="${d}" fill="#000" opacity="0"/>`).join('')}</mask>`;
+ defs+=`<mask id="wmOut" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><path d="${BODY}" fill="#000"/>${WHC.map(d=>`<path d="${d}" fill="#000"/>`).join('')}</mask>`;
  defs+=`<mask id="wmNoBody" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><path d="${BODY}" fill="#000"/></mask>`;
  defs+=`<mask id="wmFill" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/></mask>`;
+ /* Lora 14.12: after the dashes go, ONE closed silhouette of the whole figure (outer contour of ears + body + 4 legs), symmetric */
+ defs+=`<mask id="wmSB" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/>${WHC.map(d=>`<path d="${d}" fill="#000"/>`).join('')}${EARS.map(e=>EARP(e)+' fill="#000"/>').join('')}</mask>`;
+ defs+=`<mask id="wmSW" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><path d="${BODY}" fill="#000"/>${EARS.map(e=>EARP(e)+' fill="#000"/>').join('')}</mask>`;
+ defs+=`<mask id="wmNW" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/>${WHC.map(d=>`<path d="${d}" fill="#000"/>`).join('')}</mask>`;
+ EARS.forEach((e,k)=>{defs+=`<clipPath id="wce${k}">${EARP(e)}/></clipPath>`});
  const fills=`<g class="wfill" mask="url(#wmFill)">`+
-   EARS.map(e=>`<path d="${e.d}"${tr(e.t)} fill="url(#${e.t?'wsgM':'wsg'})"/>`).join('')+WH.map(d=>`<path d="${d}" fill="url(#wsg)"/>`).join('')+
+   EARS.map(e=>`<path d="${e.d}"${tr(e.t)} fill="url(#${e.t?'wsgM':'wsg'})"/>`).join('')+WHC.map(d=>`<path d="${d}" fill="url(#wsg)"/>`).join('')+
    `<path d="${BODY}" fill="url(#wsg)"/><circle cx="622.7" cy="542.8" r="50.5" fill="#fff"/><circle cx="874.3" cy="542.8" r="50.5" fill="#fff"/><circle cx="748.5" cy="691" r="82" fill="#fff"/><circle cx="748.5" cy="691" r="41" fill="url(#wsg)"/></g>`;
  const lines=`<g class="wln">`+
    `<path class="l-body" d="${BODY}" ${LN} mask="url(#wmBody)" pathLength="1"/>`+
@@ -55,6 +62,8 @@ addEventListener('DOMContentLoaded',()=>{
      `</g>`).join('')+
    EARS.map(e=>`<g class="earg"><path class="l-ear" d="${e.d}"${tr(e.t)} ${LN} pathLength="1"/><g class="eo" mask="url(#wmOut)" opacity="0"><path d="${e.d}"${tr(e.t)} ${LN}/></g>`+
      `<g class="d d-ear" clip-path="url(#wcAll)" opacity="0"><path d="${e.d}"${tr(e.t)} ${DL}/></g></g>`).join('')+
+   `<g class="sil" opacity="0"><path class="s-body" d="${BODY}" ${LN} mask="url(#wmSB)"/>`+EARS.map((e,k)=>`<g class="s-bie" clip-path="url(#wce${k})"><path d="${BODY}" ${LN} mask="url(#wmNW)"/></g>`).join('')+
+     WHC.map((d,i)=>`<path class="s-wh" d="${d}" ${LN} mask="url(#wmSW)"/>`).join('')+EARS.map(e=>`<g class="s-ear" mask="url(#wmOut)">${EARP(e)} ${LN}/></g>`).join('')+`</g>`+
    `<circle class="l-face" cx="622.7" cy="542.8" r="50.5" ${LN} pathLength="1"/><circle class="l-face" cx="874.3" cy="542.8" r="50.5" ${LN} pathLength="1"/><circle class="l-face" cx="748.5" cy="691" r="82" ${LN} pathLength="1"/><circle class="l-face" cx="748.5" cy="691" r="41" ${LN} pathLength="1"/></g>`;
  svg.innerHTML=W.defs.replace('</defs>',defs+'</defs>')+grid+fills+lines+
   `<g class="wmg" transform="matrix(${K} 0 0 ${K} ${WX.toFixed(2)} ${WY})">${W.word.map(p=>'<g class="lt">'+p+'</g>').join('')}</g>`;
@@ -68,7 +77,7 @@ addEventListener('DOMContentLoaded',()=>{
  let tl;
  function build(){tl&&tl.kill();
   g.set(qa('.wln path,.wln circle'),{attr:{stroke:'#808080','stroke-width':1}});g.set(DRAW,{attr:{'stroke-dasharray':'1 1','stroke-dashoffset':1}});g.set(DASH,{opacity:0});g.set(MBW,{opacity:0});g.set(WLN,{opacity:1});
-  g.set(qa('.eo'),{opacity:0});g.set(qa('.l-wh,.l-wig'),{opacity:1});g.set(qa('.l-ear'),{opacity:1});g.set(q('.wfill'),{opacity:0});g.set(LT,{fillOpacity:0,strokeOpacity:0,attr:{stroke:'#808080','stroke-width':1}});
+  g.set(qa('.eo'),{opacity:0});g.set(qa('.l-wh,.l-wig'),{opacity:1});g.set(qa('.l-ear'),{opacity:1});g.set(q('.wfill'),{opacity:0});g.set(q('.sil'),{opacity:0});g.set(qa('.sil > *'),{opacity:1});g.set(qa('.l-body'),{opacity:1});g.set(LT,{fillOpacity:0,strokeOpacity:0,attr:{stroke:'#808080','stroke-width':1}});
   tl=g.timeline({defaults:{ease:'power1.inOut'}});
   const dr=(el,t,d)=>tl.to(el,{attr:{'stroke-dashoffset':0},duration:d,ease:'power1.inOut'},t);
   dr(q('.l-body'),.2,1.8);                                                  // 1 the oval, one closed even line
@@ -84,13 +93,20 @@ addEventListener('DOMContentLoaded',()=>{
   tl.to(qa('.l-face'),{attr:{'stroke-dashoffset':0},duration:.6,stagger:.15},t);t+=1.1;   // 4 the face
   tl.to(LT,{strokeOpacity:1,duration:.6,stagger:.08},t);t+=1;               // the wordmark, as an outline
   const ER=[EARG[0].querySelector('.d-ear'),LEGS[0].querySelector('.d-leg'),EARG[1].querySelector('.d-ear'),LEGS[2].querySelector('.d-leg')];
-  tl.to(ER,{opacity:0,duration:.45,stagger:.35},t);t+=ER.length*.35+.5;   // 5 the dashed lines erased one by one: the silhouette stays
+  /* 5 the outline becomes ONE silhouette (same lines, now cut exactly where the shapes overlap), then the dashes are erased one by one:
+       an ear's dashes go with the piece of oval inside that ear; an upper leg's dashes go while its outer part comes back as a solid line */
+  const SL=q('.sil'),SBIE=qa('.s-bie'),SWH=qa('.s-wh');
+  tl.set(SL,{opacity:1},t).set(qa('.l-body,.leg .l-wh,.eo'),{opacity:0},t).set([SWH[0],SWH[2]],{opacity:0},t);
+  [[ER[0],SBIE[0]],[ER[1],null,SWH[0]],[ER[2],SBIE[1]],[ER[3],null,SWH[2]]].forEach(([d,b,w],k)=>{const tk=t+k*.35;
+    tl.to(d,{opacity:0,duration:.45},tk);if(b)tl.to(b,{opacity:0,duration:.45},tk);if(w)tl.to(w,{opacity:1,duration:.45},tk)});
+  t+=ER.length*.35+.5;
   const SIL=qa('.wln path:not(.d path):not(.d),.wln circle');
   tl.to(SIL,{attr:{stroke:'#ffffff','stroke-width':2.2},duration:.9},t)       // 6 the lines turn white and a little thicker
     .to(LT,{attr:{stroke:'#ffffff','stroke-width':2.2},duration:.9},t)
     .to(q('.wfill'),{opacity:1,duration:1.3},t+.1)                          //   while the colour fills the whole figure at once
     .to(LT,{fillOpacity:1,duration:1.1,stagger:.05},t+.2);t+=1.9;
   tl.to(WLN,{opacity:0,duration:1},t).to(LT,{strokeOpacity:0,duration:1},t);   // 7 the white lines go
+  tl.timeScale(3);   // Lora 14.12: everything draws 3x faster
   return tl}
  build().pause(0);let played=false;const go=()=>{played=true;tl.eventCallback('onComplete',()=>document.querySelector('.whd .replay2').classList.add('on'));tl.play(0)};
  new IntersectionObserver(([e])=>{if(e.isIntersecting&&!played)go();else if(!e.isIntersecting&&played){played=false;build().pause(0)}},{threshold:.4}).observe(S);
