@@ -31,7 +31,7 @@
 /* hero: dark plum, robot on a clear background, driving gently */
 .wh-hero{background:radial-gradient(120% 90% at 78% 40%,#A71680 0%,#A71680 22%,#731A59 80%);color:#fff}
 .wh-hero .k{color:#fff;opacity:.8}
-.wh-hero h1.h1lc{font-size:clamp(40px,6vw,92px);color:#fff}
+.wh-hero h1.h1lc{font-size:clamp(34px,5.2vw,80px);color:#fff}@media(max-width:600px){.wh-hero h1.h1lc{font-size:min(40px,10.4vw)}}
 .wh-hero .info{color:#fff}.wh-hero .info b{opacity:.65}
 .wstg{position:relative;width:min(44vw,620px);aspect-ratio:1263/1049;justify-self:end}
 .wstg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -45,6 +45,7 @@
 .wsh{filter:brightness(.35) saturate(1.4)}.wsh{display:none}
 @media(prefers-reduced-motion:reduce){.wmv,.wrb{animation:none}}
 
+.wtt{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}.turn-on .wtt{opacity:1}.turn-on .wrb{opacity:0;transition:opacity .5s}.wstg{touch-action:pan-y}
 @media(max-width:720px){.wstg{width:100%;justify-self:center;order:-1}}
 /* drawing panel: Wheeme drawn straight on pixel paper, as in her Figma (grid #EDEDED / #DCDCDC, lines #6D6D6D) */
 .whd{background:#fff;color:#0f1218}
@@ -91,7 +92,7 @@ body>section.pat{background:#fff;border-radius:0;margin-inline:0}
   <div class="top">
     <div>
       <div class="k">Wheeme · Robot massager</div>
-      <h1 class="h1lc" style="margin-top:22px">a massage<br>on wheels.</h1>
+      <h1 class="h1lc" style="margin-top:22px">your&nbsp;back<br>has a&nbsp;new<br>friend.</h1>
     </div>
     <div class="wstg" aria-hidden="true">
       <div class="wmv"><img class="wsh" src="media/hero-shadow.webp" alt=""><img class="wrb" src="media/hero-robot.webp?v=7" alt="Wheeme, the robot massager"></div>
@@ -103,7 +104,7 @@ body>section.pat{background:#fff;border-radius:0;margin-inline:0}
 <section class="sec">
   <div class="wrap">
     <div class="psg">
-      <div class="ovw ps-p"><h3>The idea</h3><p>Wheeme is a palm-sized robot massager. Put it on your back and it rolls across on its own.</p><p style="margin-top:1em">My idea was to shape the logo as Wheeme itself. That way a small gadget becomes a character with its own personality.</p></div>
+      <div class="ovw ps-p"><h3>The idea</h3><p>Wheeme is a small robot that gives a real massage. It has enough weight to press gently into the muscles, and built-in sensors keep it on your back.</p><p style="margin-top:1em">My idea was to shape the logo as Wheeme itself, and turn a clever gadget into a character.</p></div>
     </div>
   </div>
 </section>
@@ -121,10 +122,10 @@ body>section.pat{background:#fff;border-radius:0;margin-inline:0}
 
 <section class="sec lz-name"><div class="wrap lz-3">
   <div class="ovw"><div class="lz-cols">
-    <p>Same rounded body, same proportions. The product and the mark read as one.</p></div>
+    <p>I was inspired by the device itself and the way it looks. Its shape was already friendly, so I turned it into the mark.</p></div>
   </div>
   <div class="ovw" style="grid-column:span 2"><h3>Character</h3>
-    <p>Part gadget, part toy. A gift that drives up to you and gets to work.</p>
+    <p>A gadget, a toy and a massager in one. A pleasure to give, and even nicer to keep.</p>
   </div>
 </div></section>
 
@@ -159,7 +160,7 @@ body>section.pat{background:#fff;border-radius:0;margin-inline:0}
   <img class="mt" src="media/tshirt-wide.webp" alt="T-shirt with the Wheeme mark" loading="lazy">
 </section>
 
-<script src="js/gsap.min.js"></script><script src="js/wheeme-data.js?v=20261214d"></script><script src="js/wheeme.js?v=20261214d"></script>
+<script src="js/gsap.min.js"></script><script src="js/wheeme-data.js?v=20261214d"></script><script src="js/wheeme.js?v=20261214d"></script><script src="js/wheeme-turn.js?v=1"></script>
 <section class="nx20" aria-label="Next cases"><h2>Next cases</h2><div class="nxF"><div class="nxS"><iframe src="../_next/index.html?not=wh" title="Next cases" scrolling="no" loading="lazy" tabindex="-1"></iframe></div></div></section><script src="../_shared/next-tiles.js?v=20261213h"></script>
 <a class="lmB bt" href="../../" aria-label="Back to loramaly.art"><svg class="ar" viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H1.5M7 1.5 1.5 7 7 12.5"/></svg><span class="lmw"><svg class="lm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20.7846 65.3494" fill="none">
 <g>
