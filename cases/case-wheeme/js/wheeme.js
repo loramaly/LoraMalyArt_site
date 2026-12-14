@@ -39,15 +39,17 @@ addEventListener('DOMContentLoaded',()=>{
  WH.forEach((d,i)=>{defs+=`<clipPath id="wcw${i}"><path d="${d}"/></clipPath>`});
  defs+=`<clipPath id="wcAll"><path d="${BODY}"/>${WH.map(d=>`<path d="${d}"/>`).join('')}</clipPath>`;
  defs+=`<mask id="wmBody" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/>${WH.map((d,i)=>`<path class="mbw" d="${d}" fill="#000" opacity="0"/>`).join('')}</mask>`;
- defs+=`<mask id="wmFill" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><circle class="frv" cx="750" cy="720" r="0" fill="#fff"/></mask>`;
- const fills=`<g class="wfill" mask="url(#wmFill)"><g class="ehole" mask="url(#wsmOut)"><circle cx="390.95" cy="354.55" r="182" fill="url(#wsg)"/><circle cx="1106.05" cy="354.55" r="182" fill="url(#wsg)"/></g>`+
+ defs+=`<mask id="wmOut" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><path d="${BODY}" fill="#000"/>${WH.map(d=>`<path d="${d}" fill="#000"/>`).join('')}</mask>`;
+ defs+=`<mask id="wmNoBody" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><path d="${BODY}" fill="#000"/></mask>`;
+ defs+=`<mask id="wmFill" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/></mask>`;
+ const fills=`<g class="wfill" mask="url(#wmFill)"><g class="ehole" mask="url(#wmOut)"><circle cx="390.95" cy="354.55" r="182" fill="url(#wsg)"/><circle cx="1106.05" cy="354.55" r="182" fill="url(#wsg)"/></g>`+
    EARS.map(e=>`<path d="${e.d}"${tr(e.t)} fill="url(#${e.t?'wsgM':'wsg'})"/>`).join('')+WH.map(d=>`<path d="${d}" fill="url(#wsg)"/>`).join('')+
    `<path d="${BODY}" fill="url(#wsg)"/><circle cx="622.7" cy="542.8" r="50.5" fill="#fff"/><circle cx="874.3" cy="542.8" r="50.5" fill="#fff"/><circle cx="748.5" cy="691" r="82" fill="#fff"/><circle cx="748.5" cy="691" r="41" fill="url(#wsg)"/></g>`;
  const lines=`<g class="wln">`+
    `<path class="l-body" d="${BODY}" ${LN} mask="url(#wmBody)" pathLength="1"/>`+
-   WH.map((d,i)=>`<g class="leg" data-i="${i}"><path class="l-wh" d="${d}" ${LN} pathLength="1"/><g mask="url(#wsmNoBody)"><path class="l-wi" d="${WIN[i]}" ${LN} pathLength="1"/></g>`+
+   WH.map((d,i)=>`<g class="leg" data-i="${i}"><path class="l-wh" d="${d}" ${LN} pathLength="1"/><g mask="url(#wmNoBody)"><path class="l-wi" d="${WIN[i]}" ${LN} pathLength="1"/></g>`+
      `<path class="d d-bw" d="${BODY}" ${DL} clip-path="url(#wcw${i})" opacity="0"/><path class="d d-iw" d="${IW[i]}" ${DL} opacity="0"/></g>`).join('')+
-   EARS.map(e=>`<g class="earg"><path class="l-ear" d="${e.d}"${tr(e.t)} ${LN} pathLength="1"/><g class="eo" mask="url(#wsmOut)" opacity="0"><path d="${e.d}"${tr(e.t)} ${LN}/></g>`+
+   EARS.map(e=>`<g class="earg"><path class="l-ear" d="${e.d}"${tr(e.t)} ${LN} pathLength="1"/><g class="eo" mask="url(#wmOut)" opacity="0"><path d="${e.d}"${tr(e.t)} ${LN}/></g>`+
      `<g class="d d-ear" clip-path="url(#wcAll)" opacity="0"><path d="${e.d}"${tr(e.t)} ${DL}/></g></g>`).join('')+
    `<circle class="l-face" cx="622.7" cy="542.8" r="50.5" ${LN} pathLength="1"/><circle class="l-face" cx="874.3" cy="542.8" r="50.5" ${LN} pathLength="1"/><circle class="l-face" cx="748.5" cy="691" r="82" ${LN} pathLength="1"/><circle class="l-face" cx="748.5" cy="691" r="41" ${LN} pathLength="1"/></g>`;
  svg.innerHTML=W.defs.replace('</defs>',defs+'</defs>')+grid+fills+lines+
@@ -57,29 +59,32 @@ addEventListener('DOMContentLoaded',()=>{
  const q=s=>svg.querySelector(s),qa=s=>[...svg.querySelectorAll(s)];
  const LT=qa('.lt path');LT.forEach(p=>{p.setAttribute('stroke','#808080');p.setAttribute('stroke-width','1');p.setAttribute('vector-effect','non-scaling-stroke')});
  const DRAW=qa('[pathLength]'),DASH=qa('.wln .d'),LEGS=qa('.leg'),EARG=qa('.earg'),MBW=qa('.mbw'),FRV=q('.frv'),WLN=q('.wln');
- const fin=()=>{g.set(DRAW,{attr:{'stroke-dasharray':'1 0'}});g.set(WLN,{opacity:0});g.set(FRV,{attr:{r:1400}});g.set(LT,{fillOpacity:1,strokeOpacity:0})};
+ const fin=()=>{g.set(DRAW,{attr:{'stroke-dasharray':'1 0'}});g.set(WLN,{opacity:0});g.set(q('.wfill'),{opacity:1});g.set(LT,{fillOpacity:1,strokeOpacity:0})};
  if(!g||RM){if(g)fin();document.querySelector('.whd .replay2').hidden=true;return}
  let tl;
  function build(){tl&&tl.kill();
-  g.set(DRAW,{attr:{'stroke-dasharray':'1 1','stroke-dashoffset':1}});g.set(DASH,{opacity:0});g.set(MBW,{opacity:0});g.set(WLN,{opacity:1});
-  g.set(qa('.eo'),{opacity:0});g.set(qa('.l-ear'),{opacity:1});g.set(FRV,{attr:{r:0}});g.set(LT,{fillOpacity:0,strokeOpacity:0});
-  tl=g.timeline({defaults:{ease:'sine.inOut'}});
-  const dr=(el,t,d)=>tl.to(el,{attr:{'stroke-dashoffset':0},duration:d},t);
-  dr(q('.l-body'),.2,1.4);                                                  // 1 the oval, closed
-  let t=1.8;
+  g.set(qa('.wln path,.wln circle'),{attr:{stroke:'#808080','stroke-width':1}});g.set(DRAW,{attr:{'stroke-dasharray':'1 1','stroke-dashoffset':1}});g.set(DASH,{opacity:0});g.set(MBW,{opacity:0});g.set(WLN,{opacity:1});
+  g.set(qa('.eo'),{opacity:0});g.set(qa('.l-ear'),{opacity:1});g.set(q('.wfill'),{opacity:0});g.set(LT,{fillOpacity:0,strokeOpacity:0,attr:{stroke:'#808080','stroke-width':1}});
+  tl=g.timeline({defaults:{ease:'power1.inOut'}});
+  const dr=(el,t,d)=>tl.to(el,{attr:{'stroke-dashoffset':0},duration:d,ease:'power1.inOut'},t);
+  dr(q('.l-body'),.2,1.8);                                                  // 1 the oval, one closed even line
+  let t=2.2;
   [0,2,1,3].forEach(i=>{const L=LEGS[i];                                    // 2 legs one by one: top left, top right, bottom left, bottom right
-    dr(L.querySelectorAll('.l-wh'),t,.7);dr(L.querySelectorAll('.l-wi'),t+.45,.3);
-    tl.to(MBW[i],{opacity:1,duration:.35},t+.8).to(L.querySelectorAll('.d'),{opacity:1,duration:.35},t+.8);   // the covered piece turns dashed
-    t+=1.05});
-  EARG.forEach(E=>{dr(E.querySelector('.l-ear'),t,1.1);                     // 3 toothed wheel, whole; then its inner teeth turn dashed
-    tl.to(E.querySelector('.eo'),{opacity:1,duration:.01},t+1.2).to(E.querySelector('.l-ear'),{opacity:0,duration:.4},t+1.2).to(E.querySelector('.d-ear'),{opacity:1,duration:.4},t+1.2);
-    t+=1.5});
-  tl.to(qa('.l-face'),{attr:{'stroke-dashoffset':0},duration:.5,stagger:.12},t);t+=1;   // 4 the face
-  tl.to(LT,{strokeOpacity:1,duration:.5,stagger:.08},t);t+=.9;               // the wordmark, as an outline
-  tl.to(qa('.wln .d'),{opacity:0,duration:.3,stagger:.14},t);t+=DASH.length*.14+.4;   // 5 dashed lines erased one by one
-  tl.to(FRV,{attr:{r:1400},duration:1.6,ease:'power2.inOut'},t);              // 6 colour fills along the lines
-  tl.to(LT,{fillOpacity:1,duration:.8,stagger:.06},t+.6);t+=1.7;
-  tl.to(WLN,{opacity:0,duration:.8},t).to(LT,{strokeOpacity:0,duration:.8},t);   // 7 the outline goes
+    dr(L.querySelectorAll('.l-wh'),t,.9);dr(L.querySelectorAll('.l-wi'),t+.6,.35);
+    tl.to(MBW[i],{opacity:1,duration:.45},t+1).to(L.querySelectorAll('.d'),{opacity:1,duration:.45},t+1);   // the covered piece of the oval turns dashed
+    t+=1.2});
+  EARG.forEach(E=>{dr(E.querySelector('.l-ear'),t,1.4);                     // 3 the toothed wheel, whole; then the teeth inside the body / behind a wheel turn dashed
+    tl.set(E.querySelector('.eo'),{opacity:1},t+1.5).to(E.querySelector('.l-ear'),{opacity:0,duration:.5},t+1.5).to(E.querySelector('.d-ear'),{opacity:1,duration:.5},t+1.5);
+    t+=1.8});
+  tl.to(qa('.l-face'),{attr:{'stroke-dashoffset':0},duration:.6,stagger:.15},t);t+=1.1;   // 4 the face
+  tl.to(LT,{strokeOpacity:1,duration:.6,stagger:.08},t);t+=1;               // the wordmark, as an outline
+  tl.to(qa('.wln .d'),{opacity:0,duration:.35,stagger:.16},t);t+=DASH.length*.16+.5;   // 5 the dashed lines erased one by one: the silhouette stays
+  const SIL=qa('.wln path:not(.d path):not(.d),.wln circle');
+  tl.to(SIL,{attr:{stroke:'#ffffff','stroke-width':2.2},duration:.9},t)       // 6 the lines turn white and a little thicker
+    .to(LT,{attr:{stroke:'#ffffff','stroke-width':2.2},duration:.9},t)
+    .to(q('.wfill'),{opacity:1,duration:1.3},t+.1)                          //   while the colour fills the whole figure at once
+    .to(LT,{fillOpacity:1,duration:1.1,stagger:.05},t+.2);t+=1.9;
+  tl.to(WLN,{opacity:0,duration:1},t).to(LT,{strokeOpacity:0,duration:1},t);   // 7 the white lines go
   return tl}
  build().pause(0);let played=false;const go=()=>{played=true;tl.eventCallback('onComplete',()=>document.querySelector('.whd .replay2').classList.add('on'));tl.play(0)};
  new IntersectionObserver(([e])=>{if(e.isIntersecting&&!played)go();else if(!e.isIntersecting&&played){played=false;build().pause(0)}},{threshold:.4}).observe(S);
