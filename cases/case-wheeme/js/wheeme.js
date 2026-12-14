@@ -47,7 +47,8 @@ addEventListener('DOMContentLoaded',()=>{
    `<path d="${BODY}" fill="url(#wsg)"/><circle cx="622.7" cy="542.8" r="50.5" fill="#fff"/><circle cx="874.3" cy="542.8" r="50.5" fill="#fff"/><circle cx="748.5" cy="691" r="82" fill="#fff"/><circle cx="748.5" cy="691" r="41" fill="url(#wsg)"/></g>`;
  const lines=`<g class="wln">`+
    `<path class="l-body" d="${BODY}" ${LN} mask="url(#wmBody)" pathLength="1"/>`+
-   WH.map((d,i)=>`<g class="leg" data-i="${i}"><path class="l-wh" d="${d}" ${LN} pathLength="1"/><g mask="url(#wmNoBody)"><path class="l-wi" d="${WIN[i]}" ${LN} pathLength="1"/></g>`+
+   WH.map((d,i)=>`<g class="leg" data-i="${i}"><path class="l-wh" d="${d}" ${LN} pathLength="1"/><g class="l-wig" mask="url(#wmNoBody)"><path class="l-wi" d="${WIN[i]}" ${LN} pathLength="1"/></g>`+
+     `<g class="d d-leg" opacity="0"><path d="${d}" ${DL}/><g mask="url(#wmNoBody)"><path d="${WIN[i]}" ${DL}/></g></g>`+
      `</g>`).join('')+
    EARS.map(e=>`<g class="earg"><path class="l-ear" d="${e.d}"${tr(e.t)} ${LN} pathLength="1"/><g class="eo" mask="url(#wmOut)" opacity="0"><path d="${e.d}"${tr(e.t)} ${LN}/></g>`+
      `<g class="d d-ear" clip-path="url(#wcAll)" opacity="0"><path d="${e.d}"${tr(e.t)} ${DL}/></g></g>`).join('')+
@@ -64,21 +65,24 @@ addEventListener('DOMContentLoaded',()=>{
  let tl;
  function build(){tl&&tl.kill();
   g.set(qa('.wln path,.wln circle'),{attr:{stroke:'#808080','stroke-width':1}});g.set(DRAW,{attr:{'stroke-dasharray':'1 1','stroke-dashoffset':1}});g.set(DASH,{opacity:0});g.set(MBW,{opacity:0});g.set(WLN,{opacity:1});
-  g.set(qa('.eo'),{opacity:0});g.set(qa('.l-ear'),{opacity:1});g.set(q('.wfill'),{opacity:0});g.set(LT,{fillOpacity:0,strokeOpacity:0,attr:{stroke:'#808080','stroke-width':1}});
+  g.set(qa('.eo'),{opacity:0});g.set(qa('.l-wh,.l-wig'),{opacity:1});g.set(qa('.l-ear'),{opacity:1});g.set(q('.wfill'),{opacity:0});g.set(LT,{fillOpacity:0,strokeOpacity:0,attr:{stroke:'#808080','stroke-width':1}});
   tl=g.timeline({defaults:{ease:'power1.inOut'}});
   const dr=(el,t,d)=>tl.to(el,{attr:{'stroke-dashoffset':0},duration:d,ease:'power1.inOut'},t);
   dr(q('.l-body'),.2,1.8);                                                  // 1 the oval, one closed even line
   let t=2.2;
-  [0,2,1,3].forEach(i=>{const L=LEGS[i];                                    // 2 legs one by one: top left, top right, bottom left, bottom right
-    dr(L.querySelectorAll('.l-wh'),t,.9);dr(L.querySelectorAll('.l-wi'),t+.6,.35);
-    tl.to(MBW[i],{opacity:1,duration:.45},t+1);   // the covered piece of the oval hides under the leg (no dashes at the legs)
-    t+=1.2});
-  EARG.forEach(E=>{dr(E.querySelector('.l-ear'),t,1.4);                     // 3 the toothed wheel, whole; then the teeth inside the body / behind a wheel turn dashed
-    tl.set(E.querySelector('.eo'),{opacity:1},t+1.5).to(E.querySelector('.l-ear'),{opacity:0,duration:.5},t+1.5).to(E.querySelector('.d-ear'),{opacity:1,duration:.5},t+1.5);
+  [1,3,0,2].forEach(i=>{const L=LEGS[i];                                    // 2 legs one by one: lower left, lower right, then upper left, upper right
+    tl.to(L.querySelectorAll('.l-wh'),{attr:{'stroke-dashoffset':0},duration:1.3,ease:'sine.inOut'},t);
+    tl.to(L.querySelectorAll('.l-wi'),{attr:{'stroke-dashoffset':0},duration:.5,ease:'sine.out'},t+.9);
+    tl.to(MBW[i],{opacity:1,duration:.5},t+1.2);   // the covered piece of the oval hides under the leg (no dashes at the lower legs)
+    t+=1.4});
+  EARG.forEach((E,k)=>{const UL=LEGS[k?2:0];dr(E.querySelector('.l-ear'),t,1.4);   // 3 the toothed wheel, whole
+    tl.set(E.querySelector('.eo'),{opacity:1},t+1.5).to(E.querySelector('.l-ear'),{opacity:0,duration:.5},t+1.5).to(E.querySelector('.d-ear'),{opacity:1,duration:.5},t+1.5)  // its teeth inside the body turn dashed
+      .to(UL.querySelectorAll('.l-wh,.l-wig'),{opacity:0,duration:.5},t+1.5).to(UL.querySelector('.d-leg'),{opacity:1,duration:.5},t+1.5);   // and the upper leg under it turns fully dashed
     t+=1.8});
   tl.to(qa('.l-face'),{attr:{'stroke-dashoffset':0},duration:.6,stagger:.15},t);t+=1.1;   // 4 the face
   tl.to(LT,{strokeOpacity:1,duration:.6,stagger:.08},t);t+=1;               // the wordmark, as an outline
-  tl.to(qa('.wln .d'),{opacity:0,duration:.35,stagger:.16},t);t+=DASH.length*.16+.5;   // 5 the dashed lines erased one by one: the silhouette stays
+  const ER=[EARG[0].querySelector('.d-ear'),LEGS[0].querySelector('.d-leg'),EARG[1].querySelector('.d-ear'),LEGS[2].querySelector('.d-leg')];
+  tl.to(ER,{opacity:0,duration:.45,stagger:.35},t);t+=ER.length*.35+.5;   // 5 the dashed lines erased one by one: the silhouette stays
   const SIL=qa('.wln path:not(.d path):not(.d),.wln circle');
   tl.to(SIL,{attr:{stroke:'#ffffff','stroke-width':2.2},duration:.9},t)       // 6 the lines turn white and a little thicker
     .to(LT,{attr:{stroke:'#ffffff','stroke-width':2.2},duration:.9},t)
