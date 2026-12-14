@@ -1,52 +1,55 @@
-/* Wheeme hero turntable: 72 frames (5 deg each). Pointer across the hero scrubs a full turn,
-   slow idle turn when the pointer is away, drag on touch. Still image stays until all frames load. */
+/* Wheeme hero: Lora's own 180-degree clip (111 native frames, no interpolation).
+   Slow calm swing back and forth with long easing at both ends; the mouse across the hero
+   (or a finger drag) turns it gently with a lag. The frames keep their own background and shadow;
+   the hero is filled with the same colour and the frame edge is feathered, so there is no box. */
 (function(){
   var stg=document.querySelector('.wstg'), hero=document.querySelector('.wh-hero');
   if(!stg||!hero) return;
-  var N=72, V='1', imgs=[], loaded=0, ready=false;
+  var N=111, V='2', imgs=[], loaded=0, ready=false, M=N-1;
   var cv=document.createElement('canvas'); cv.className='wtt'; cv.setAttribute('aria-hidden','true');
-  stg.querySelector('.wmv').appendChild(cv);
+  stg.appendChild(cv);
   var cx=cv.getContext('2d');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ang=0, tgt=0, over=false, drag=null, lastMove=0, vis=true, raf=0, drawn=-1;
-  function mod(a){return ((a%N)+N)%N}
-  function diff(a,b){var d=mod(a-b); return d>N/2?d-N:d}
+  var SWEEP=20;                       // seconds for one 180-degree sweep (idle)
+  var pos=0, phi=0, tgt=null, drag=null, vis=true, raf=0, drawn=-1, last=0;
+  function clamp(v){return Math.max(0,Math.min(M,v))}
   function size(){
     var r=cv.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
     cv.width=Math.round(r.width*d); cv.height=Math.round(r.height*d); drawn=-1;
   }
   function draw(){
-    var i=Math.round(mod(ang))%N; if(i===drawn) return; drawn=i;
-    var im=imgs[i], W=cv.width, H=cv.height, s=Math.min(W/im.naturalWidth,H/im.naturalHeight);
-    var w=im.naturalWidth*s, h=im.naturalHeight*s;
-    cx.clearRect(0,0,W,H); cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+    var i=Math.round(pos); if(i===drawn) return; drawn=i;
+    cx.drawImage(imgs[i],0,0,cv.width,cv.height);
   }
-  function tick(){
+  function tick(t){
     raf=0; if(!ready||!vis) return;
-    if(!over&&!drag&&!reduce&&performance.now()-lastMove>600) tgt+=0.09;
-    ang+=diff(tgt,ang)*0.12;
+    var dt=last?Math.min(.05,(t-last)/1000):0; last=t;
+    var goal;
+    if(tgt!==null){ goal=tgt; }
+    else if(reduce){ goal=pos; }
+    else { phi+=Math.PI*dt/SWEEP; goal=M*(1-Math.cos(phi))/2; }
+    pos+=(goal-pos)*(tgt!==null?0.035:0.06);
     draw(); raf=requestAnimationFrame(tick);
   }
-  function go(){ if(!raf) raf=requestAnimationFrame(tick) }
+  function go(){ if(!raf){ last=0; raf=requestAnimationFrame(tick);} }
+  function resume(){            // continue the idle swing from where the robot is now, no jump
+    var c=1-2*pos/M; phi=Math.acos(Math.max(-1,Math.min(1,c)));
+    tgt=null;
+  }
   for(var i=0;i<N;i++){
     var im=new Image(); im.decoding='async';
     im.onload=function(){ if(++loaded===N){ ready=true; size(); stg.classList.add('turn-on'); go(); } };
-    im.src='media/turn/t'+(i<10?'0':'')+i+'.webp?v='+V; imgs.push(im);
+    im.src='media/turn180/h'+('00'+i).slice(-3)+'.webp?v='+V; imgs.push(im);
   }
   if(window.ResizeObserver) new ResizeObserver(function(){ if(ready){size();draw();} }).observe(cv);
   if(window.IntersectionObserver) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; if(vis) go(); }).observe(hero);
-  // mouse: position across the hero = angle (full turn across the width, wraps)
-  var base=null;
   hero.addEventListener('pointermove',function(e){
     if(e.pointerType!=='mouse') return;
-    var r=hero.getBoundingClientRect(), f=(e.clientX-r.left)/r.width*N;
-    if(base===null) base=tgt-f;            // no jump on entry
-    tgt=base+f; over=true; lastMove=performance.now(); go();
+    var r=hero.getBoundingClientRect(); tgt=clamp((e.clientX-r.left)/r.width*M); go();
   });
-  hero.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse'){ over=false; base=null; lastMove=performance.now(); } });
-  // touch: drag the robot
-  stg.addEventListener('pointerdown',function(e){ if(e.pointerType==='mouse') return; drag={x:e.clientX,t:tgt}; });
-  addEventListener('pointermove',function(e){ if(!drag) return; var w=stg.getBoundingClientRect().width; tgt=drag.t-(e.clientX-drag.x)/w*N; lastMove=performance.now(); go(); });
-  addEventListener('pointerup',function(){ if(drag){ drag=null; lastMove=performance.now(); } });
-  addEventListener('pointercancel',function(){ drag=null; });
+  hero.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse') resume(); });
+  stg.addEventListener('pointerdown',function(e){ if(e.pointerType==='mouse') return; drag={x:e.clientX,p:pos}; tgt=pos; });
+  addEventListener('pointermove',function(e){ if(!drag) return; var w=stg.getBoundingClientRect().width; tgt=clamp(drag.p+(e.clientX-drag.x)/w*M*0.8); go(); });
+  addEventListener('pointerup',function(){ if(drag){ drag=null; resume(); } });
+  addEventListener('pointercancel',function(){ if(drag){ drag=null; resume(); } });
 })();
