@@ -35,6 +35,9 @@ addEventListener('DOMContentLoaded',()=>{
  const LN='fill="none" stroke="#808080" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"';
  const DL='fill="none" stroke="#808080" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="3 2"';
  const tr=t=>t?` transform="${t}"`:'';
+ /* Lora 14.12: each leg is ONE continuous stroke: the round part, then its straight line up to the oval (where it meets the body) */
+ const LEGEND=w=>{const m=w.match(/M([\d.]+),([\d.]+) L([\d.]+),([\d.]+)/),x=+m[1],y1=+m[2],y2=+m[4],dx=Math.abs(x-(x<748.5?708:789)),dy=Math.sqrt(326*326-dx*dx),
+   ye=y1>y2?839+dy:504-dy;return ` L${x},${ye.toFixed(1)}`};
  let defs=grad+grad.replace('id="wsg"','id="wsgM"').replace('x1="211"','x1="1286"').replace('x2="1362"','x2="135"');
  WH.forEach((d,i)=>{defs+=`<clipPath id="wcw${i}"><path d="${d}"/></clipPath>`});
  defs+=`<clipPath id="wcAll"><path d="${BODY}"/>${WH.map(d=>`<path d="${d}"/>`).join('')}</clipPath>`;
@@ -42,12 +45,12 @@ addEventListener('DOMContentLoaded',()=>{
  defs+=`<mask id="wmOut" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><path d="${BODY}" fill="#000"/>${WH.map(d=>`<path d="${d}" fill="#000"/>`).join('')}</mask>`;
  defs+=`<mask id="wmNoBody" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><path d="${BODY}" fill="#000"/></mask>`;
  defs+=`<mask id="wmFill" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/></mask>`;
- const fills=`<g class="wfill" mask="url(#wmFill)"><g class="ehole" mask="url(#wmOut)"><circle cx="390.95" cy="354.55" r="182" fill="url(#wsg)"/><circle cx="1106.05" cy="354.55" r="182" fill="url(#wsg)"/></g>`+
+ const fills=`<g class="wfill" mask="url(#wmFill)">`+
    EARS.map(e=>`<path d="${e.d}"${tr(e.t)} fill="url(#${e.t?'wsgM':'wsg'})"/>`).join('')+WH.map(d=>`<path d="${d}" fill="url(#wsg)"/>`).join('')+
    `<path d="${BODY}" fill="url(#wsg)"/><circle cx="622.7" cy="542.8" r="50.5" fill="#fff"/><circle cx="874.3" cy="542.8" r="50.5" fill="#fff"/><circle cx="748.5" cy="691" r="82" fill="#fff"/><circle cx="748.5" cy="691" r="41" fill="url(#wsg)"/></g>`;
  const lines=`<g class="wln">`+
    `<path class="l-body" d="${BODY}" ${LN} mask="url(#wmBody)" pathLength="1"/>`+
-   WH.map((d,i)=>`<g class="leg" data-i="${i}"><path class="l-wh" d="${d}" ${LN} pathLength="1"/><g class="l-wig" mask="url(#wmNoBody)"><path class="l-wi" d="${WIN[i]}" ${LN} pathLength="1"/></g>`+
+   WH.map((d,i)=>`<g class="leg" data-i="${i}"><path class="l-wh" d="${d+LEGEND(WIN[i])}" ${LN} pathLength="1"/><g class="l-wig"></g>`+
      `<g class="d d-leg" opacity="0"><path d="${d}" ${DL}/><g mask="url(#wmNoBody)"><path d="${WIN[i]}" ${DL}/></g></g>`+
      `</g>`).join('')+
    EARS.map(e=>`<g class="earg"><path class="l-ear" d="${e.d}"${tr(e.t)} ${LN} pathLength="1"/><g class="eo" mask="url(#wmOut)" opacity="0"><path d="${e.d}"${tr(e.t)} ${LN}/></g>`+
@@ -71,10 +74,9 @@ addEventListener('DOMContentLoaded',()=>{
   dr(q('.l-body'),.2,1.8);                                                  // 1 the oval, one closed even line
   let t=2.2;
   [1,3,0,2].forEach(i=>{const L=LEGS[i];                                    // 2 legs one by one: lower left, lower right, then upper left, upper right
-    tl.to(L.querySelectorAll('.l-wh'),{attr:{'stroke-dashoffset':0},duration:1.3,ease:'sine.inOut'},t);
-    tl.to(L.querySelectorAll('.l-wi'),{attr:{'stroke-dashoffset':0},duration:.5,ease:'sine.out'},t+.9);
-    tl.to(MBW[i],{opacity:1,duration:.5},t+1.2);   // the covered piece of the oval hides under the leg (no dashes at the lower legs)
-    t+=1.4});
+    tl.to(L.querySelector('.l-wh'),{attr:{'stroke-dashoffset':0},duration:1.7,ease:'sine.inOut'},t);   // one even stroke, round part and straight closing line alike
+    tl.to(MBW[i],{opacity:1,duration:.6},t+1.6);   // the covered piece of the oval hides under the leg (no dashes at the lower legs)
+    t+=1.8});
   EARG.forEach((E,k)=>{const UL=LEGS[k?2:0];dr(E.querySelector('.l-ear'),t,1.4);   // 3 the toothed wheel, whole
     tl.set(E.querySelector('.eo'),{opacity:1},t+1.5).to(E.querySelector('.l-ear'),{opacity:0,duration:.5},t+1.5).to(E.querySelector('.d-ear'),{opacity:1,duration:.5},t+1.5)  // its teeth inside the body turn dashed
       .to(UL.querySelectorAll('.l-wh,.l-wig'),{opacity:0,duration:.5},t+1.5).to(UL.querySelector('.d-leg'),{opacity:1,duration:.5},t+1.5);   // and the upper leg under it turns fully dashed
