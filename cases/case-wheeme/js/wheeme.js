@@ -23,49 +23,63 @@ addEventListener('DOMContentLoaded',()=>{
  for(let i=-80;i<=140;i++){const x=(X0+i*C).toFixed(2),d=`M${x} ${(Y0-90*C).toFixed(1)}V${(Y0+60*C).toFixed(1)}`;i%8?mi+=d:ma+=d}
  for(let j=-90;j<=60;j++){const y=(Y0+j*C).toFixed(2),d=`M${(X0-80*C).toFixed(1)} ${y}H${(X0+140*C).toFixed(1)}`;j%8?mi+=d:ma+=d}
  const grid=`<g class="wgrid" fill="none"><path d="${mi}" stroke="#F4F4F4" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="${ma}" stroke="#EAEAEA" stroke-width="1" vector-effect="non-scaling-stroke"/></g>`;
- svg.innerHTML=W.defs.replace('</defs>',grad+'</defs>')+grid+
-  `<g class="sch"><g class="ehole" mask="url(#wsmOut)"><circle cx="390.95" cy="354.55" r="182" fill="url(#wsg)"/><circle cx="1106.05" cy="354.55" r="182" fill="url(#wsg)"/></g>${W.schema}</g>`+
-  `<g class="wmg" transform="matrix(${K} 0 0 ${K} ${WX.toFixed(2)} ${WY})">${W.word.map(p=>'<g class="lt">'+p.replace('<path','<path pathLength="1"')+'</g>').join('')}</g>`;
- /* Lora 14.12: the wordmark was too big: now half size (x-height = 2 grid cells), centred under the robot, baseline on a grid line */
- /* the wordmark: as wide as the robot (7 thick cells), edges and baseline on thick lines, 3 thick cells below the wheels */
+ /* ---- Lora 14.12: construction animation, in her order ----
+    1 the oval body, one closed even line; 2 the legs one by one: where a leg covers the body, that piece of the oval turns dashed;
+    3 the toothed wheels (ears) one by one: the teeth that fall inside the body or behind a wheel turn dashed; 4 the face;
+    5 the dashed lines are erased one by one; 6 colour fills along the lines; 7 the outline goes */
+ const NS='http://www.w3.org/2000/svg',tmp=document.createElementNS(NS,'g');tmp.innerHTML=W.schema;
+ const gd=(e)=>e.getAttribute('d'),BODY=gd(tmp.querySelector('.solid .body'));
+ const WH=[...tmp.querySelectorAll('.solid .wheel')].map(gd),WIN=[...tmp.querySelectorAll('.solid .wheel-in')].map(gd);
+ const EARS=[...tmp.querySelectorAll('.solid .ear')].map(e=>({d:gd(e),t:e.getAttribute('transform')||''}));
+ const IW=[...tmp.querySelectorAll('.hidden > path')].map(gd);
+ const LN='fill="none" stroke="#808080" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"';
+ const DL='fill="none" stroke="#808080" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="3 2"';
+ const tr=t=>t?` transform="${t}"`:'';
+ let defs=grad+grad.replace('id="wsg"','id="wsgM"').replace('x1="211"','x1="1286"').replace('x2="1362"','x2="135"');
+ WH.forEach((d,i)=>{defs+=`<clipPath id="wcw${i}"><path d="${d}"/></clipPath>`});
+ defs+=`<clipPath id="wcAll"><path d="${BODY}"/>${WH.map(d=>`<path d="${d}"/>`).join('')}</clipPath>`;
+ defs+=`<mask id="wmBody" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/>${WH.map((d,i)=>`<path class="mbw" d="${d}" fill="#000" opacity="0"/>`).join('')}</mask>`;
+ defs+=`<mask id="wmFill" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><circle class="frv" cx="750" cy="720" r="0" fill="#fff"/></mask>`;
+ const fills=`<g class="wfill" mask="url(#wmFill)"><g class="ehole" mask="url(#wsmOut)"><circle cx="390.95" cy="354.55" r="182" fill="url(#wsg)"/><circle cx="1106.05" cy="354.55" r="182" fill="url(#wsg)"/></g>`+
+   EARS.map(e=>`<path d="${e.d}"${tr(e.t)} fill="url(#${e.t?'wsgM':'wsg'})"/>`).join('')+WH.map(d=>`<path d="${d}" fill="url(#wsg)"/>`).join('')+
+   `<path d="${BODY}" fill="url(#wsg)"/><circle cx="622.7" cy="542.8" r="50.5" fill="#fff"/><circle cx="874.3" cy="542.8" r="50.5" fill="#fff"/><circle cx="748.5" cy="691" r="82" fill="#fff"/><circle cx="748.5" cy="691" r="41" fill="url(#wsg)"/></g>`;
+ const lines=`<g class="wln">`+
+   `<path class="l-body" d="${BODY}" ${LN} mask="url(#wmBody)" pathLength="1"/>`+
+   WH.map((d,i)=>`<g class="leg" data-i="${i}"><path class="l-wh" d="${d}" ${LN} pathLength="1"/><g mask="url(#wsmNoBody)"><path class="l-wi" d="${WIN[i]}" ${LN} pathLength="1"/></g>`+
+     `<path class="d d-bw" d="${BODY}" ${DL} clip-path="url(#wcw${i})" opacity="0"/><path class="d d-iw" d="${IW[i]}" ${DL} opacity="0"/></g>`).join('')+
+   EARS.map(e=>`<g class="earg"><path class="l-ear" d="${e.d}"${tr(e.t)} ${LN} pathLength="1"/><g class="eo" mask="url(#wsmOut)" opacity="0"><path d="${e.d}"${tr(e.t)} ${LN}/></g>`+
+     `<g class="d d-ear" clip-path="url(#wcAll)" opacity="0"><path d="${e.d}"${tr(e.t)} ${DL}/></g></g>`).join('')+
+   `<circle class="l-face" cx="622.7" cy="542.8" r="50.5" ${LN} pathLength="1"/><circle class="l-face" cx="874.3" cy="542.8" r="50.5" ${LN} pathLength="1"/><circle class="l-face" cx="748.5" cy="691" r="82" ${LN} pathLength="1"/><circle class="l-face" cx="748.5" cy="691" r="41" ${LN} pathLength="1"/></g>`;
+ svg.innerHTML=W.defs.replace('</defs>',defs+'</defs>')+grid+fills+lines+
+  `<g class="wmg" transform="matrix(${K} 0 0 ${K} ${WX.toFixed(2)} ${WY})">${W.word.map(p=>'<g class="lt">'+p+'</g>').join('')}</g>`;
  {const wm=svg.querySelector('.wmg'),bb=wm.getBBox(),W7=7*M,K2=W7/bb.width,yb=Y0+3*M;
   wm.setAttribute('transform',`matrix(${K2} 0 0 ${K2} ${(X0-K2*bb.x).toFixed(2)} ${(yb-K2*257.46).toFixed(2)})`)}
  const q=s=>svg.querySelector(s),qa=s=>[...svg.querySelectorAll(s)];
- const SOL=qa('.sch .solid path,.sch .solid circle'),HID=q('.sch .hidden'),LT=qa('.lt path');
- const by=c=>qa('.sch .solid .'+c);
- const EH=qa('.ehole circle'),FILL=[...by('body'),...by('ear'),...by('wheel')],EYE=by('eye'),NOSE=by('nose');
- SOL.forEach(e=>e.setAttribute('pathLength','1'));
- FILL.forEach(e=>e.setAttribute('fill','url(#wsg)'));EYE.forEach(e=>e.setAttribute('fill','#fff'));NOSE[0].setAttribute('fill','#fff');NOSE[1].setAttribute('fill','url(#wsg)');
- LT.forEach(p=>{p.dataset.f=p.getAttribute('fill');p.setAttribute("stroke","#585858");p.setAttribute('stroke-width','.3')});
- const SHAPES=[...FILL,...EYE,...NOSE,...EH];
- const BWW=true; if(BWW)LT.forEach(p=>{p.removeAttribute('pathLength');p.setAttribute('stroke-width','1');p.setAttribute('vector-effect','non-scaling-stroke')});
- const BW=true; /* Lora 14.12: lines only, black and white, no colour fill (to inspect the drawing) */
- const fin=BW?()=>{g.set(SOL,{attr:{'stroke-dasharray':'1 0','stroke-dashoffset':0},strokeOpacity:1});g.set(SHAPES,{fillOpacity:0});g.set(HID,{opacity:1});g.set(LT,{fillOpacity:0,strokeOpacity:1})}:()=>{g.set(SOL,{attr:{'stroke-dasharray':'1 0','stroke-dashoffset':0},strokeOpacity:0});g.set(SHAPES,{fillOpacity:1});g.set(HID,{opacity:0});g.set(LT,{fillOpacity:1,strokeOpacity:0,attr:{'stroke-dasharray':'1 0'}})};
+ const LT=qa('.lt path');LT.forEach(p=>{p.setAttribute('stroke','#808080');p.setAttribute('stroke-width','1');p.setAttribute('vector-effect','non-scaling-stroke')});
+ const DRAW=qa('[pathLength]'),DASH=qa('.wln .d'),LEGS=qa('.leg'),EARG=qa('.earg'),MBW=qa('.mbw'),FRV=q('.frv'),WLN=q('.wln');
+ const fin=()=>{g.set(DRAW,{attr:{'stroke-dasharray':'1 0'}});g.set(WLN,{opacity:0});g.set(FRV,{attr:{r:1400}});g.set(LT,{fillOpacity:1,strokeOpacity:0})};
  if(!g||RM){if(g)fin();document.querySelector('.whd .replay2').hidden=true;return}
  let tl;
  function build(){tl&&tl.kill();
-  g.set(SOL,{attr:{'stroke-dasharray':'1 1','stroke-dashoffset':1},strokeOpacity:1});g.set(SHAPES,{fillOpacity:0});g.set(HID,{opacity:0});
-  if(BWW)g.set(LT,{fillOpacity:0,strokeOpacity:0});else g.set(LT,{fillOpacity:0,strokeOpacity:1,attr:{'stroke-dasharray':'1 1','stroke-dashoffset':1}});
+  g.set(DRAW,{attr:{'stroke-dasharray':'1 1','stroke-dashoffset':1}});g.set(DASH,{opacity:0});g.set(MBW,{opacity:0});g.set(WLN,{opacity:1});
+  g.set(qa('.eo'),{opacity:0});g.set(qa('.l-ear'),{opacity:1});g.set(FRV,{attr:{r:0}});g.set(LT,{fillOpacity:0,strokeOpacity:0});
   tl=g.timeline({defaults:{ease:'sine.inOut'}});
-  tl.to(by('body'),{attr:{'stroke-dashoffset':0},duration:1},.2)                    // the body
-    .to(by('wheel'),{attr:{'stroke-dashoffset':0},duration:.8,stagger:.12},.9)      // four wheels: the legs
-    .to(by('wheel-in'),{attr:{'stroke-dashoffset':0},duration:.4,stagger:.06},1.4)
-    .to(by('ear'),{attr:{'stroke-dashoffset':0},duration:1,stagger:.15},1.7)        // the toothed wheels: ears
-    .to(EYE,{attr:{'stroke-dashoffset':0},duration:.4,stagger:.15},2.6)             // buttons: eyes
-    .to(NOSE,{attr:{'stroke-dashoffset':0},duration:.45,stagger:.12},3.0)           // and the nose
-    .to(HID,{opacity:1,duration:.6},3.3)                                            // hidden edges, dashed
-;
-  if(!BW) tl    .to(by('wheel'),{fillOpacity:1,duration:.6,stagger:.08},4.1)
-    .to(by('body'),{fillOpacity:1,duration:.7},4.3)
-    .to([...by('ear'),...EH],{fillOpacity:1,duration:.6},4.5)
-    .to([...EYE,...NOSE],{fillOpacity:1,duration:.4,stagger:.08},4.9)
-    .to(HID,{opacity:0,duration:.5},4.9)
-    .to(SOL,{strokeOpacity:0,duration:.6},5.2)
-  // the wordmark: outlines drawn, then filled
-;
-  if(BWW) tl.to(LT,{strokeOpacity:1,duration:.5,stagger:.1},4.1); else tl.to(LT,{attr:{'stroke-dashoffset':0},duration:.9,stagger:.1},5.3)
-    ;if(!BW) tl.to(LT,{fillOpacity:1,duration:.5,stagger:.08},6.2)
-    .to(LT,{strokeOpacity:0,duration:.5},6.8);
+  const dr=(el,t,d)=>tl.to(el,{attr:{'stroke-dashoffset':0},duration:d},t);
+  dr(q('.l-body'),.2,1.4);                                                  // 1 the oval, closed
+  let t=1.8;
+  [0,2,1,3].forEach(i=>{const L=LEGS[i];                                    // 2 legs one by one: top left, top right, bottom left, bottom right
+    dr(L.querySelectorAll('.l-wh'),t,.7);dr(L.querySelectorAll('.l-wi'),t+.45,.3);
+    tl.to(MBW[i],{opacity:1,duration:.35},t+.8).to(L.querySelectorAll('.d'),{opacity:1,duration:.35},t+.8);   // the covered piece turns dashed
+    t+=1.05});
+  EARG.forEach(E=>{dr(E.querySelector('.l-ear'),t,1.1);                     // 3 toothed wheel, whole; then its inner teeth turn dashed
+    tl.to(E.querySelector('.eo'),{opacity:1,duration:.01},t+1.2).to(E.querySelector('.l-ear'),{opacity:0,duration:.4},t+1.2).to(E.querySelector('.d-ear'),{opacity:1,duration:.4},t+1.2);
+    t+=1.5});
+  tl.to(qa('.l-face'),{attr:{'stroke-dashoffset':0},duration:.5,stagger:.12},t);t+=1;   // 4 the face
+  tl.to(LT,{strokeOpacity:1,duration:.5,stagger:.08},t);t+=.9;               // the wordmark, as an outline
+  tl.to(qa('.wln .d'),{opacity:0,duration:.3,stagger:.14},t);t+=DASH.length*.14+.4;   // 5 dashed lines erased one by one
+  tl.to(FRV,{attr:{r:1400},duration:1.6,ease:'power2.inOut'},t);              // 6 colour fills along the lines
+  tl.to(LT,{fillOpacity:1,duration:.8,stagger:.06},t+.6);t+=1.7;
+  tl.to(WLN,{opacity:0,duration:.8},t).to(LT,{strokeOpacity:0,duration:.8},t);   // 7 the outline goes
   return tl}
  build().pause(0);let played=false;const go=()=>{played=true;tl.eventCallback('onComplete',()=>document.querySelector('.whd .replay2').classList.add('on'));tl.play(0)};
  new IntersectionObserver(([e])=>{if(e.isIntersecting&&!played)go();else if(!e.isIntersecting&&played){played=false;build().pause(0)}},{threshold:.4}).observe(S);
