@@ -22,7 +22,7 @@ addEventListener('DOMContentLoaded',()=>{
  const C=21.725,M=8*C,X0=142.5,Y0=1262.3;let mi='',ma='';
  for(let i=-80;i<=140;i++){const x=(X0+i*C).toFixed(2),d=`M${x} ${(Y0-90*C).toFixed(1)}V${(Y0+60*C).toFixed(1)}`;i%8?mi+=d:ma+=d}
  for(let j=-90;j<=60;j++){const y=(Y0+j*C).toFixed(2),d=`M${(X0-80*C).toFixed(1)} ${y}H${(X0+140*C).toFixed(1)}`;j%8?mi+=d:ma+=d}
- const grid=`<g class="wgrid" fill="none"><path d="${mi}" stroke="#EDEDED" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="${ma}" stroke="#DCDCDC" stroke-width="1" vector-effect="non-scaling-stroke"/></g>`;
+ const grid=`<g class="wgrid" fill="none"><path d="${mi}" stroke="#F4F4F4" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="${ma}" stroke="#EAEAEA" stroke-width="1" vector-effect="non-scaling-stroke"/></g>`;
  svg.innerHTML=W.defs.replace('</defs>',grad+'</defs>')+grid+
   `<g class="sch"><g class="ehole" mask="url(#wsmOut)"><circle cx="390.95" cy="354.55" r="182" fill="url(#wsg)"/><circle cx="1106.05" cy="354.55" r="182" fill="url(#wsg)"/></g>${W.schema}</g>`+
   `<g class="wmg" transform="matrix(${K} 0 0 ${K} ${WX.toFixed(2)} ${WY})">${W.word.map(p=>'<g class="lt">'+p.replace('<path','<path pathLength="1"')+'</g>').join('')}</g>`;
@@ -36,7 +36,7 @@ addEventListener('DOMContentLoaded',()=>{
  const EH=qa('.ehole circle'),FILL=[...by('body'),...by('ear'),...by('wheel')],EYE=by('eye'),NOSE=by('nose');
  SOL.forEach(e=>e.setAttribute('pathLength','1'));
  FILL.forEach(e=>e.setAttribute('fill','url(#wsg)'));EYE.forEach(e=>e.setAttribute('fill','#fff'));NOSE[0].setAttribute('fill','#fff');NOSE[1].setAttribute('fill','url(#wsg)');
- LT.forEach(p=>{p.dataset.f=p.getAttribute('fill');p.setAttribute('stroke','#111');p.setAttribute('stroke-width','.3')});
+ LT.forEach(p=>{p.dataset.f=p.getAttribute('fill');p.setAttribute("stroke","#585858");p.setAttribute('stroke-width','.3')});
  const SHAPES=[...FILL,...EYE,...NOSE,...EH];
  const BWW=true; if(BWW)LT.forEach(p=>{p.removeAttribute('pathLength');p.setAttribute('stroke-width','1');p.setAttribute('vector-effect','non-scaling-stroke')});
  const BW=true; /* Lora 14.12: lines only, black and white, no colour fill (to inspect the drawing) */
