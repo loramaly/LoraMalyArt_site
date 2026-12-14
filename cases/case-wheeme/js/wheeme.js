@@ -68,8 +68,9 @@ addEventListener('DOMContentLoaded',()=>{
    `<circle class="l-face" cx="622.7" cy="542.8" r="50.5" ${LN} pathLength="1"/><circle class="l-face" cx="874.3" cy="542.8" r="50.5" ${LN} pathLength="1"/><circle class="l-face" cx="748.5" cy="691" r="82" ${LN} pathLength="1"/><circle class="l-face" cx="748.5" cy="691" r="41" ${LN} pathLength="1"/></g>`;
  svg.innerHTML=W.defs.replace('</defs>',defs+'</defs>')+grid+fills+lines+
   `<g class="wmg" transform="matrix(${K} 0 0 ${K} ${WX.toFixed(2)} ${WY})">${W.word.map(p=>'<g class="lt">'+p+'</g>').join('')}</g>`;
- {const wm=svg.querySelector('.wmg'),bb=wm.getBBox(),W7=7*M,K2=W7/bb.width,yb=Y0+3*M;
-  wm.setAttribute('transform',`matrix(${K2} 0 0 ${K2} ${(X0-K2*bb.x).toFixed(2)} ${(yb-K2*257.46).toFixed(2)})`)}
+ {/* Lora 14.12: the wordmark sits ON the grid: x-height = 8 cells (top of the w and baseline on thick lines), centred under the robot (ends land on cell lines) */
+  const wm=svg.querySelector('.wmg'),bb=wm.getBBox(),K2=8*C/48.84,yb=Y0+3*M,cx=X0+3.5*M;
+  wm.setAttribute('transform',`matrix(${K2} 0 0 ${K2} ${(cx-K2*(bb.x+bb.width/2)).toFixed(2)} ${(yb-K2*257.46).toFixed(2)})`)}
  const q=s=>svg.querySelector(s),qa=s=>[...svg.querySelectorAll(s)];
  const LT=qa('.lt path');LT.forEach(p=>{p.setAttribute('stroke','#808080');p.setAttribute('stroke-width','1');p.setAttribute('vector-effect','non-scaling-stroke')});
  const DRAW=qa('[pathLength]'),DASH=qa('.wln .d'),LEGS=qa('.leg'),EARG=qa('.earg'),MBW=qa('.mbw'),FRV=q('.frv'),WLN=q('.wln');
