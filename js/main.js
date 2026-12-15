@@ -2078,13 +2078,13 @@ const ready=()=>stage.classList.add('ready');setTimeout(ready,5200);addEventList
   if (sec && st && mq.matches) {
     const FILLS = [['#3a2a22', 'hex'], ['#9fdcd5', 'arch', true], ['#2b1f19', 'hexv'], ['#f3efe8', 'vnotch', true], ['#393635', 'archs']];
     const rail = document.createElement('div'); rail.className = 'sel-rail';
-    for (let i = 0; i < 6; i++) { const f = FILLS[i % 5], a = document.createElement('a');
+    for (let i = 0; i < 7; i++) { const f = FILLS[i % 5], a = document.createElement('a');
       a.className = 'sel-mc' + (f[2] ? ' dark' : ''); a.href = '#works'; a.style.background = f[0];
       a.innerHTML = shapeSvg(f[1]) + '<span class="mc-n">' + String(i + 1).padStart(2, '0') + ' · Category</span><div><p class="mc-t">Project title</p><span class="mc-go">View project <i>&rarr;</i></span></div>';
       const p = a.querySelector('svg path'); if (p) p.setAttribute('fill', f[2] ? '#3a2a22' : '#f3efe8');
       rail.appendChild(a); }
     const prog = document.createElement('div'); prog.className = 'sel-prog';
-    prog.innerHTML = '<span class="cnt">01 / 06</span><span class="bar"><i></i></span><span class="hint">scroll</span>';
+    prog.innerHTML = '<span class="cnt">01 / 07</span><span class="bar"><i></i></span><span class="hint">scroll</span>';
     st.appendChild(rail); st.appendChild(prog);
     const cnt = prog.querySelector('.cnt'); let travel = 0;
     let size = () => { travel = Math.max(0, rail.scrollWidth - innerWidth); sec.style.setProperty('--selH', (travel * 1.25 + innerHeight * 1.2) + 'px'); };
@@ -2096,7 +2096,7 @@ const ready=()=>stage.classList.add('ready');setTimeout(ready,5200);addEventList
     const cache = () => { const t = rail.style.transform; rail.style.transform = 'none'; const r0 = rail.getBoundingClientRect().left;
       mids = cards.map(c => c.offsetLeft + c.offsetWidth / 2); pad0 = r0; rail.style.transform = t; };
     const paint = () => { const x = -cur * travel; rail.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)'; prog.style.setProperty('--sp', cur.toFixed(3));
-      cnt.textContent = String(Math.min(6, 1 + Math.round(cur * 5))).padStart(2, '0') + ' / 06';
+      cnt.textContent = String(Math.min(7, 1 + Math.round(cur * 6))).padStart(2, '0') + ' / 07';
       if (!RM){ const W = innerWidth; cards.forEach((c, i) => { const d = Math.min(1, Math.abs(pad0 + mids[i] + x - W / 2) / W);
         c.style.transform = 'translateZ(0) scale(' + (1 - d * .1).toFixed(3) + ')'; c.style.opacity = (1 - d * .45).toFixed(3); }); } };
     const step = () => { cur += (goal - cur) * (RM ? 1 : .16); if (Math.abs(goal - cur) < .0004) cur = goal; paint();
@@ -2344,19 +2344,21 @@ document.querySelectorAll('.mx-img.hexm .t10-n').forEach(n => { const t = (n.fir
     cr: { img: 'assets/img/wk-critera-poster.webp', vid: 'assets/media/wk-critera.mp4', photo: 1, logo: '<span class="w-logo cr"><img src="assets/img/wk-logo-critera.svg" alt="Critera"></span>', cat: 'Brand · Web · Motion', ttl: 'Business lending<br>marketplace', n: '70%', bt: 'Less', bs: 'deal time' },
     sy: { img: 'assets/img/wk-syncops.webp', logo: '<span class="w-logo sy"><img src="assets/img/wk-logo-syncops.svg" alt="SyncOps"></span>', cat: 'Agentic AI · B2B UX', ttl: 'Agentic dispatch<br>for fiber networks', n: '50%', bt: 'Faster', bs: 'assignment' },
     lz: { img: 'assets/img/wk-loozy.webp', photo: 1, lzh: 1,   /* 12-07 17:39 Lora: the Loozy case hero itself (colour, phone, shadow, live mascot) */
-          logo: '<span class="w-logo lz"><img src="assets/img/wk-logo-loozy.svg" alt=""><em>Loozy</em></span>', cat: 'Branding · App · Marketing', ttl: 'The calorie app<br>you talk to', n: '' },   /* 12-07 Lora: no stat where there is no real insight */
+          logo: '<span class="w-logo lz"><img src="assets/img/wk-logo-loozyai.webp" alt="loozy.ai"></span>',   /* 12-14 Lora: the real loozy.ai lockup from the Loozy case (dark tile), not the word "Loozy" */ cat: 'Branding · App · Marketing', ttl: 'The calorie app<br>you talk to', n: '' },   /* 12-07 Lora: no stat where there is no real insight */
     /* 12-07 Lora: new case after Loozy (AI character). Placeholder until she sends the image, logo and title */
     /* 12-07 17:39 Lora: the AI character is Lavia Molt; image, words and wordmark from her case (designareaSite2027/case-lavia) */
     ai: { img: 'assets/img/wk-lavia-poster.webp', vid: 'assets/media/wk-lavia.mp4', photo: 1, logo: '<span class="w-logo lv"><img src="assets/img/wk-logo-lavia.svg" alt="Lavia Molt"></span>', cat: 'Original character · AI video', ttl: 'Rough day, Lavia?<br>Don&rsquo;t ask.', n: '' },
     co: { img: 'assets/img/wk-cocoon.webp', photo: 1, logo: '<span class="w-logo co"><img src="assets/img/wk-logo-cocoon.svg" alt="Cocoon Stock"></span>', cat: 'Brand identity · Vector assets', ttl: 'Something is about<br>to come alive', n: '' }   /* 12-08 Lora: no badge without a real achievement */,
     af: { img: 'assets/img/wk-aft.webp', logo: '<span class="w-logo af"><img src="assets/img/wk-logo-aft.svg" alt="AFT"></span>', cat: 'Agentic AI · Fintech UX', ttl: 'Decision timeline<br>for syndicated loans', n: '35%', bt: 'Less', bs: 'coordination' },
+    /* 12-14 Lora: Wheeme is the last card in Selected works (robot from the case hero, its own logo) */
+    wh: { img: 'cases/case-wheeme/media/card-turn.webp?v=1', photo: 1,   /* 12-14 21:57 Lora: the robot turns on its own inside the card (her 180-degree clip, looping) */ logo: '<span class="w-logo wh"><img src="cases/case-wheeme/media/wheme-card-ondark.svg?v=1" alt="Wheeme"></span>',   /* 12-14 21:49 Lora: the little bear on top, "Whee" in its colour, "me" white */ cat: 'Branding &amp; Visual Identity', ttl: 'Your back has<br>a new friend', n: '' },
     es: { img: 'assets/img/ach-es.webp', photo: 1, logo: '<span class="w-logo es"><img src="assets/img/wk-logo-es-white.svg" alt="ElephantStock"></span>', cat: 'Brand · E-commerce · 3D', ttl: 'Wall art<br>e-commerce<br>brand', n: '3×', bt: 'Revenue', bs: 'growth' },
     pe: { img: 'assets/img/ach-partner.webp', photo: 1, logo: '<span class="w-logo pt"><i style="-webkit-mask-image:url(assets/img/partner.webp);mask-image:url(assets/img/partner.webp)"></i><em>Electric</em></span>', cat: 'CRM · Launch', ttl: 'Electricity<br>service<br>launch', n: '2', bt: 'Months', bs: 'to go live' }
   };
   const LZM = "<defs><linearGradient id=\"lzring\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#b8acff\"/><stop offset=\".5\" stop-color=\"#8676f2\"/><stop offset=\"1\" stop-color=\"#5b49d6\"/></linearGradient></defs><circle cx=\"50\" cy=\"56\" r=\"21\" stroke=\"url(#lzring)\" stroke-width=\"15\"/><path d=\"M31.2 49.2a20 20 0 0 1 5.4-8.6\" stroke=\"#fff\" stroke-width=\"4.5\" opacity=\".6\"/><path d=\"M68 66a20 20 0 0 1-9 7\" stroke=\"#fff\" stroke-width=\"2.5\" opacity=\".35\"/><g id=\"lzeyes\"><circle cx=\"43.5\" cy=\"38\" r=\"4.2\" fill=\"#fff\" stroke=\"#3a2c9e\" stroke-width=\".7\"/><circle cx=\"56.5\" cy=\"38\" r=\"4.2\" fill=\"#fff\" stroke=\"#3a2c9e\" stroke-width=\".7\"/><g id=\"lzp\"><circle cx=\"44\" cy=\"38.6\" r=\"2.6\" fill=\"#1d1640\" stroke=\"none\"/><circle cx=\"57\" cy=\"38.6\" r=\"2.6\" fill=\"#1d1640\" stroke=\"none\"/><circle cx=\"44.9\" cy=\"37.6\" r=\".9\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"57.9\" cy=\"37.6\" r=\".9\" fill=\"#fff\" stroke=\"none\"/></g></g><g id=\"lzwk\" opacity=\"0\"><circle cx=\"43.5\" cy=\"38\" r=\"5\" fill=\"#a395fa\" stroke=\"none\"/><path d=\"M40 38.4q3.5 2.6 7 0\" stroke=\"#1d1640\" stroke-width=\"1.7\" fill=\"none\"/></g><path id=\"lzm\" d=\"M47 44q3 2.4 6 0\" stroke=\"#1d1640\" stroke-width=\"2\" fill=\"none\"/><ellipse cx=\"38\" cy=\"44\" rx=\"3\" ry=\"1.8\" fill=\"#ff9ec0\" stroke=\"none\" opacity=\".75\"/><ellipse cx=\"62\" cy=\"44\" rx=\"3\" ry=\"1.8\" fill=\"#ff9ec0\" stroke=\"none\" opacity=\".75\"/><g id=\"lzsp\"><path id=\"lzs1\" d=\"M78 22l1.4 3.6 3.6 1.4-3.6 1.4L78 32l-1.4-3.6L73 27l3.6-1.4z\" fill=\"#d9d1fc\" stroke=\"none\"/><path id=\"lzs2\" d=\"M22 72l1 2.4 2.4 1-2.4 1L22 79l-1-2.6-2.4-1 2.4-1z\" fill=\"#d9d1fc\" stroke=\"none\"/></g>";
   const RING = matchMedia('(min-width: 821px) and (pointer: fine)').matches;
   /* 12-07 launch: each card opens its case page (relative, same tab) */
-  const CASE_URL = { cr: 'case-critera', lz: 'case-loozy', co: 'case-cocoon', ai: 'case-lavia', af: 'case-aft', sy: 'case-syncops', es: 'case-elephantstock' };
+  const CASE_URL = { cr: 'case-critera', lz: 'case-loozy', co: 'case-cocoon', ai: 'case-lavia', af: 'case-aft', sy: 'case-syncops', wh: 'case-wheeme', es: 'case-elephantstock' };
   const caseUrl = k => CASE_URL[k] ? 'cases/' + CASE_URL[k] + '/' : '#works';
   const pic = p => p.lzh ? '<iframe class="w-lzh" src="assets/media/wk-lz-hero.html" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>' : p.vid ? '<video class="w-pic w-vid" src="' + p.vid + '" poster="' + p.img + '" muted loop playsinline preload="none"' + (RING ? '' : ' autoplay') + '></video>' : p.mascot ? '<div class="w-lzph" aria-hidden="true"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><div class="w-lzf"><img src="assets/img/wk-lz-screen.webp" alt="" draggable="false"></div></div><div class="w-lz" aria-hidden="true"><i class="w-lzs"></i><div class="w-lzj"><div class="w-lzb"><svg viewBox="19 22 64 68" fill="none" stroke-linecap="round" stroke-linejoin="round">' + LZM + '</svg></div></div></div>' : p.photo ? '<img class="w-pic" src="' + p.img + '" alt="" loading="lazy" decoding="async">' : '<img class="w-shot" src="' + p.img + '" alt="" loading="lazy" decoding="async">';
   const badge = p => !p.n ? '' : '<div class="w-badge"><div class="w-bi"><b>' + p.n + '</b><span>' + p.bt + '</span><small>' + p.bs + '</small></div><i></i></div>';
@@ -2392,7 +2394,7 @@ document.querySelectorAll('.mx-img.hexm .t10-n').forEach(n => { const t = (n.fir
     /* 12-05 20:15 Lora: a real orbit (dashed ellipse on a diagonal), bigger cards that grow on wide screens instead of drifting apart,
        title high up, cards come out of the banner hexagon as the section pins, "drag to turn" as quiet text only */
     const sticky = document.getElementById('selSticky'), head = document.getElementById('selHead'), sec = document.getElementById('works');
-    const ORDER = ['cr', 'lz', 'sy', 'af', 'ai', 'co']   /* 12-08 20:00 Lora: Critera in front, Loozy on the right, SyncOps where Lavia was, Cocoon where AFT was (on the left) */   /* 12-07 17:39 Lora: ElephantStock hidden until she has its case; put 'es' back after 'af' when she asks */, N = ORDER.length, step = Math.PI * 2 / N, CW = 297;   /* 21:51 Lora: cards 10% wider, the orbit stays the same size so the gaps shrink */
+    const ORDER = ['cr', 'lz', 'sy', 'af', 'wh', 'ai', 'co']   /* 12-14 Lora: Wheeme sits at the very back of the ring on open, behind Lavia */   /* 12-08 20:00 Lora: Critera in front, Loozy on the right, SyncOps where Lavia was, Cocoon where AFT was (on the left) */   /* 12-07 17:39 Lora: ElephantStock hidden until she has its case; put 'es' back after 'af' when she asks */, N = ORDER.length, step = Math.PI * 2 / N, CW = 297;   /* 21:51 Lora: cards 10% wider, the orbit stays the same size so the gaps shrink */
     const st = document.createElement('div'); st.className = 'sel-ring'; st.id = 'selRing'; sticky.appendChild(st);
     const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
     svg.setAttribute('class', 'sel-orbit'); svg.appendChild(path); st.appendChild(svg);
@@ -2480,7 +2482,7 @@ document.querySelectorAll('.mx-img.hexm .t10-n').forEach(n => { const t = (n.fir
   }
   /* phones / touch: the first three cards of the side rail */
   const rail = document.querySelectorAll('.sel-rail .sel-mc');
-  if (rail.length >= 6) [['cr', 'tall'], ['lz', 'tall'], ['ai', 'tall'], ['co', 'tall'], ['sy', 'tall'], ['af', 'tall']].forEach(([k, f], i) => { const el = rail[i];
+  if (rail.length >= 6) [['cr', 'tall'], ['lz', 'tall'], ['ai', 'tall'], ['co', 'tall'], ['sy', 'tall'], ['af', 'tall'], ['wh', 'tall']].forEach(([k, f], i) => { const el = rail[i];
     const m = mount(el, k, f, () => el.clientWidth || 300, () => el.clientHeight || 480); if (!m) return;
     const size = () => { const [w] = m.fit(); m.w.style.left = Math.max(0, ((el.clientWidth || w) - w) / 2) + 'px'; };
     size(); addEventListener('resize', () => requestAnimationFrame(size)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);

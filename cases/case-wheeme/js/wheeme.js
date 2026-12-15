@@ -3,7 +3,7 @@ addEventListener('DOMContentLoaded',()=>{
  const W=window.WH,g=window.gsap,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  /* ---- pattern: one full-width band on white ---- */
  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
- document.querySelectorAll('.ptn').forEach((s,k)=>{
+ document.querySelectorAll('.ptn:not([data-motion])').forEach((s,k)=>{
   const cell=100,cols=+s.dataset.c,rows=+s.dataset.r,id='pm'+k;
   s.setAttribute('viewBox',`0 0 ${cols*cell} ${rows*cell}`);s.setAttribute('preserveAspectRatio','xMidYMid slice');
   let h=W.defs.replace(/id="wl([mw])"/g,`id="wl$1${k}"`)+`<symbol id="${id}" viewBox="99 0 200 182">${W.mark.replace(/url\(#wlm\)/g,`url(#wlm${k})`)}</symbol>`;

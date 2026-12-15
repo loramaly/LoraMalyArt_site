@@ -2,44 +2,63 @@
    not the scaled live frame of the home page (that frame broke on touch screens). Desktop keeps the live frame. */
 (function () {
   var mq = matchMedia('(max-width: 1024px), (pointer: coarse)');
-  var LIVE = { cr: 1, lz: 1, ai: 1, co: 1, sy: 1, af: 1 };
-  var CASES = { cr: ['case-critera', 'Critera'], lz: ['case-loozy', 'Loozy'], ai: ['case-lavia', 'Lavia Molt'], co: ['case-cocoon', 'Cocoon'], sy: ['case-syncops', 'SyncOps'], af: ['case-aft', 'AFT'] };
+  var CASES = { cr: ['case-critera', 'Critera'], lz: ['case-loozy', 'Loozy'], ai: ['case-lavia', 'Lavia Molt'], co: ['case-cocoon', 'Cocoon'], sy: ['case-syncops', 'SyncOps'], af: ['case-aft', 'AFT'], wh: ['case-wheeme', 'Wheeme'] };
+  /* 12-13 evening Lora: the tiles are the real cards, drawn in code like on the home page (real logos in SVG, the real photos and videos,
+     the live Loozy), not pictures of them. cards-m.json holds each card as the home page draws it, Loozy with his real logo. */
   function build() {
     var sec = document.querySelector('.nx20'); if (!sec || sec.querySelector('.nxT')) return;
     var fr = sec.querySelector('.nxF'), ifr = fr && fr.querySelector('iframe'); if (!fr) return;
     var not = ((ifr && ifr.getAttribute('src') || '').match(/not=([a-z]+)/) || [])[1];
-    var g = document.createElement('div'); g.className = 'nxT';
-    Object.keys(CASES).filter(function (k) { return k !== not; }).forEach(function (k) {
-      var a = document.createElement('a'); a.href = '../' + CASES[k][0] + '/'; a.setAttribute('aria-label', CASES[k][1]);
-      /* 12-13 Lora: every card is alive, the card itself stays in place and only its picture moves (Critera, Loozy, Lavia as on desktop;
-         Cocoon's phone floats, SyncOps' screen breathes, AFT's screen drifts): a short light loop, played only while on screen */
-      a.innerHTML = LIVE[k] ? '<video muted loop playsinline preload="none" poster="../_next/cards/' + k + '.webp?v=2" width="297" height="466" aria-label="' + CASES[k][1] + '"><source src="../_next/cards/' + k + '.mp4?v=3" type="video/mp4"></video>'
-        : '<img src="../_next/cards/' + k + '.webp?v=2" alt="' + CASES[k][1] + '" loading="lazy" decoding="async" width="297" height="466">';
-      a.style.setProperty('--i', g.children.length % 3);
-      g.appendChild(a); });
     var st = document.createElement('style');
-    st.textContent = '.nx20 .nxT{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}' +
-      '@media (min-width:600px){.nx20 .nxT{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}' +
-      '.nx20 .nxT a{display:block;border-radius:5%/3.2%;overflow:hidden;box-shadow:0 10px 22px rgba(18,13,46,.16),0 2px 5px rgba(18,13,46,.10);transition:transform .3s cubic-bezier(.22,1,.36,1);-webkit-tap-highlight-color:transparent}' +
-      '.nx20 .nxT a:active{transform:scale(.97)}.nx20 .nxT img,.nx20 .nxT video{display:block;width:100%;height:auto;aspect-ratio:297/466;object-fit:cover;background:#3a3533}' +
-      /* the tiles fly up and grow into place as they come on screen, one after another, with a little bounce */
-      '.nx20 .nxT a.nq{opacity:0;transform:translateY(46px) scale(.86) rotate(var(--r,-2deg))}' +
-      '.nx20 .nxT a.nq.in{opacity:1;transform:none;transition:opacity .5s ease-out calc(var(--i) * 90ms),transform .8s cubic-bezier(.34,1.45,.64,1) calc(var(--i) * 90ms)}' +
-      '.nx20 .nxT a.nq:nth-child(even){--r:2deg}.nx20 .nxT .gx,.nx20 .nxT .gx.gw{filter:none!important;opacity:1!important;transform:none!important;transition:none!important}' +
-      '@media (prefers-reduced-motion:reduce){.nx20 .nxT a.nq{transform:none}.nx20 .nxT a.nq.in{transition:opacity .4s}}' +
+    st.textContent = '@font-face{font-family:"M PLUS U";font-weight:100 900;font-display:swap;src:url(/cases/case-loozy/fonts/m-plus-u-latin.woff2) format("woff2")}' +
+      '.nx20 .nxT{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 16px;padding-top:34px}' +
+      '@media (min-width:600px){.nx20 .nxT{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 20px}}' +
+      '.nx20 .nxT a.nxC{display:block;position:relative;aspect-ratio:297/466;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:scale .3s cubic-bezier(.22,1,.36,1)}' +
+      '.nx20 .nxT a.nxC:active{scale:.97}' +
+      '.nx20 .nxT .nxK{position:absolute;left:0;top:0;width:297px;height:466px;transform-origin:0 0;transform:scale(var(--s,.5))}' +
+      '.nx20 .nxT .nxK *{font-style:normal}' +
+      '.nx20 .nxT .nxK [data-c="w-badge"]{top:-62px!important}' +
+      '.nx20 .nxT .nxK>div{border-radius:22px;box-shadow:0 12px 26px rgba(18,13,46,.18),0 2px 6px rgba(18,13,46,.10)}' +
+      '.nx20 .nxT .lzwm{font:500 25px/1 "M PLUS U",sans-serif;letter-spacing:-.03em;color:#fff}.nx20 .nxT .lzwm b{font-weight:500;color:#b8acff}' +
+      /* the card itself stays where it is; it only arrives once, rising into place */
+      '.nx20 .nxT a.nq{opacity:0;translate:0 34px}' +
+      '.nx20 .nxT a.nq.in{opacity:1;translate:0 0;transition:opacity .5s ease-out calc(var(--i) * 90ms),translate .7s cubic-bezier(.22,1,.36,1) calc(var(--i) * 90ms)}' +
+      /* the aqua badge sits above the card and pops up out of it */
+      '.nx20 .nxT a.nq [data-c="w-badge"]{opacity:0;scale:.55;translate:0 18px;transform-origin:50% 100%}' +
+      '.nx20 .nxT a.nq.in [data-c="w-badge"]{opacity:1;scale:1;translate:0 -10px;transition:opacity .3s ease-out calc(var(--i) * 90ms + .45s),scale .7s cubic-bezier(.34,1.7,.64,1) calc(var(--i) * 90ms + .45s),translate .7s cubic-bezier(.34,1.7,.64,1) calc(var(--i) * 90ms + .45s)}' +
+      /* only the picture inside moves: Cocoon\'s phone floats, the SyncOps screen breathes, the AFT screen drifts */
+      '.nx20 .nxT a.in [data-c="w-card p-co"] [data-c="w-pic"]{animation:nxCo 6s ease-in-out infinite}' +
+      '.nx20 .nxT a.in [data-c="w-card p-sy"] [data-c="w-pop"]{animation:nxSy 5.5s ease-in-out infinite}' +
+      '.nx20 .nxT a.in [data-c="w-card p-af"] [data-c="w-pop"]{animation:nxAf 6.5s ease-in-out infinite}' +
+      '@keyframes nxCo{0%,100%{translate:0 0;scale:1.04}50%{translate:0 -9px;scale:1.08}}' +
+      '@keyframes nxSy{0%,100%{scale:1}50%{scale:1.1}}' +
+      '@keyframes nxAf{0%,100%{translate:0 0;scale:1}50%{translate:6px -8px;scale:1.07}}' +
+      '@media (prefers-reduced-motion:reduce){.nx20 .nxT a.nq,.nx20 .nxT a.nq [data-c="w-badge"]{translate:none;scale:none}.nx20 .nxT a.in [data-c^="w-card"] *{animation:none!important}}' +
+      '.nx20 .nxT .gx,.nx20 .nxT .gx.gw{filter:none!important;opacity:1!important;translate:none!important;scale:none!important;transition:none!important}' +
       '.nx20 .nxF{display:none!important}';
     document.head.appendChild(st);
+    if (!document.querySelector('link[href*="css/fonts.css"]')) { var fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = '/css/fonts.css?v=20261208h'; document.head.appendChild(fl); }
     if (ifr) ifr.remove();   /* the frame loads the whole home page; not needed here */
-    fr.parentNode.insertBefore(g, fr);
-    var as = [].slice.call(g.children), vs = [].slice.call(g.querySelectorAll('video'));
-    if (!('IntersectionObserver' in window)) { vs.forEach(function (v) { v.preload = 'auto'; v.play().catch(function () {}); }); return; }
-    as.forEach(function (a) { a.classList.add('nq'); });
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    as.forEach(function (a) { io.observe(a); });
-    /* a video loads and plays only while its tile is on screen, and stops when it leaves */
-    var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target;
-      if (e.isIntersecting) { if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); } var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }); }, { rootMargin: '120px 0px' });
-    vs.forEach(function (v) { vo.observe(v); });
+    var g = document.createElement('div'); g.className = 'nxT'; fr.parentNode.insertBefore(g, fr);
+    fetch('../_next/cards-m.json?v=3').then(function (r) { return r.json(); }).then(function (C) {
+      Object.keys(CASES).filter(function (k) { return k !== not && C[k]; }).forEach(function (k) {
+        var a = document.createElement('a'); a.className = 'nxC'; a.href = '../' + CASES[k][0] + '/'; a.setAttribute('aria-label', CASES[k][1]);
+        a.style.setProperty('--i', g.children.length % 3);
+        a.innerHTML = '<div class="nxK">' + C[k].replace(/^<a /, '<div ').replace(/<\/a>$/, '</div>') + '</div>';
+        g.appendChild(a); });
+      var as = [].slice.call(g.children), vs = [].slice.call(g.querySelectorAll('video'));
+      vs.forEach(function (v) { v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.removeAttribute('autoplay'); });
+      var fit = function () { as.forEach(function (a) { a.style.setProperty('--s', (a.clientWidth / 297).toFixed(4)); }); };
+      fit(); addEventListener('resize', fit);
+      if (!('IntersectionObserver' in window)) { as.forEach(function (a) { a.classList.add('in'); }); vs.forEach(function (v) { v.play().catch(function () {}); }); return; }
+      as.forEach(function (a) { a.classList.add('nq'); });
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+      as.forEach(function (a) { io.observe(a); });
+      /* a video loads and plays only while its card is on screen */
+      var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target;
+        if (e.isIntersecting) { if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); } var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }); }, { rootMargin: '120px 0px' });
+      vs.forEach(function (v) { vo.observe(v); });
+    });
   }
   /* 12-13 Lora: "back to loramaly.art" at the top stays on screen while scrolling, on every case and every screen */
   function stick() {

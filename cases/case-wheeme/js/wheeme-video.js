@@ -3,7 +3,7 @@
   var w=document.querySelector('.wvd'); if(!w) return; var v=w.querySelector('video'); if(!v) return;
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches, loaded=false, inView=false;
   v.muted=true; v.loop=true; v.playsInline=true;
-  function load(){ if(loaded) return; loaded=true; v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src}); v.load(); }
+  function load(){ if(loaded) return; loaded=true; v.preload='auto'; v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src}); v.load(); }
   function play(){ if(!RM && inView && v.paused) v.play().catch(function(){}); }
   /* when the data arrives, play if it is on screen (covers a refresh while already scrolled to the clip) */
   v.addEventListener('loadeddata',play); v.addEventListener('canplay',play);

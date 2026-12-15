@@ -2746,3 +2746,18 @@ html:not(.portrait) .hero .foot{padding-left:calc(120px + var(--ex,0px))!importa
   a:focus-visible,button:focus-visible{outline:2px solid var(--aqua);outline-offset:10px;border-radius:18px}
   .mmenu a:focus-visible{outline-offset:4px}
 }
+
+/* 12-14 Lora: Wheeme card, the robot on the plum of its case hero, the whole robot in view */
+.wk .p-wh .w-ph{background:radial-gradient(120% 95% at 55% 40%,#731a59 0%,#5e1549 55%,#4a1039 100%)!important}   /* 12-14 Lora: dark plum, no fuchsia */
+.wk .p-wh .w-ph img.w-pic{object-fit:contain;object-position:50% 46%;inset:8% 6% 14%;width:88%;height:78%}
+.wk .w-logo.wh{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:3px;height:auto}.wk .w-logo.wh img:first-child{height:26px}.wk .w-logo.wh img:last-child{height:13px;filter:brightness(0) invert(1)}   /* 12-14 Lora: like the Lavia card, the creature first and the white wordmark under it */
+
+/* 12-14 21:49 Lora: Wheeme card logo = the on-dark lockup (bear on top, Whee in colour, me white); Loozy card = the real loozy.ai lockup */
+.wk .w-logo.wh img:first-child{height:52px}.wk .w-logo.wh img:last-child{filter:none}
+.wk .w-logo.lz img{height:30px}
+/* 12-14 21:57 Lora: the Wheeme robot turns on its own inside the card (animated frames of her clip, on its own background colour) */
+.wk .p-wh .w-ph{background:#6C1B4E!important}
+.wk .p-wh .w-ph img.w-pic{inset:0 0 6%;width:100%;height:94%;object-fit:contain;object-position:50% 42%;-webkit-mask-image:radial-gradient(75% 70% at 50% 45%,#000 70%,transparent);mask-image:radial-gradient(75% 70% at 50% 45%,#000 70%,transparent)}
+
+/* 12-14 22:25 Lora: smaller bear, lockup optically centred (wheme-card-ondark.svg) */
+.wk .w-logo.wh img:first-child{height:45px}

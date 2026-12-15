@@ -1,9 +1,9 @@
 /* loramaly.art · "Next cases" frame: the home page, showing only the work cards, alive (hover as on the site).
    ?not=<key> leaves out the case you are on. A click opens the case in the whole window. (from the Critera case's cards-mode) */
 (function () {
-  var ALL = ['cr', 'lz', 'ai', 'co', 'sy', 'af'];
+  var ALL = ['cr', 'lz', 'ai', 'co', 'sy', 'af', 'wh'];   /* 12-14 Lora: Wheeme is in Next cases too */
   var not = (location.search.match(/not=([a-z]+)/) || [])[1];
-  var KEYS = ALL.filter(function (k) { return k !== not; }).slice(0, 5), W = 297, H = 466, GAP = 22, PX = 24, PT = 40, PB = 14;
+  var KEYS = ALL.filter(function (k) { return k !== not; }).slice(0, 6), W = 297, H = 466, GAP = 22, PX = 24, PT = 40, PB = 14;
   var n = 0;
   var css = document.createElement('style');
   css.textContent = 'html,body{background:#F6F5F8!important;overflow:hidden!important;cursor:auto!important}body>*:not(#cm){visibility:hidden!important;pointer-events:none!important}' +
