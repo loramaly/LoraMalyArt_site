@@ -5,7 +5,7 @@
   function ltr() { document.querySelectorAll('.nx20').forEach(function (s) { s.setAttribute('dir', 'ltr'); s.setAttribute('lang', 'en'); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ltr); else ltr();
   var mq = matchMedia('(max-width: 1024px), (pointer: coarse)');
-  var CASES = { cr: ['case-critera', 'Critera'], lz: ['case-loozy', 'Loozy'], ai: ['case-lavia', 'Lavia Molt'], co: ['case-cocoon', 'Cocoon'], sy: ['case-syncops', 'SyncOps'], af: ['case-aft', 'AFT'], wh: ['case-wheeme', 'Wheeme'] };
+  var CASES = { cr: ['case-critera', 'Critera'], wh: ['case-wheeme', 'Wheeme'], ai: ['case-lavia', 'Lavia Molt'], sy: ['case-syncops', 'SyncOps'], af: ['case-aft', 'AFT'], lz: ['case-loozy', 'Loozy'], co: ['case-cocoon', 'Cocoon'] };   /* 12-15 Lora: same order as the home carousel */
   /* 12-13 evening Lora: the tiles are the real cards, drawn in code like on the home page (real logos in SVG, the real photos and videos,
      the live Loozy), not pictures of them. cards-m.json holds each card as the home page draws it, Loozy with his real logo. */
   function build() {
