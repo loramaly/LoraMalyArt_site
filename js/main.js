@@ -2501,8 +2501,12 @@ document.querySelectorAll('.mx-img.hexm .t10-n').forEach(n => { const t = (n.fir
 (function(){
   try{ history.scrollRestoration = 'manual'; }catch(e){}
   const top = () => { if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0); };
-  if (/^#/.test(location.hash) && !/^#v\d/.test(location.hash)) { try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
-  top(); addEventListener('DOMContentLoaded', top); addEventListener('load', () => { top(); setTimeout(top, 60); });
+  /* 12-15 Lora: a direct link loramaly.art/#works opens right on Selected works (cards in frame); every other visit still starts at the top */
+  const works = location.hash === '#works';
+  if (/^#/.test(location.hash) && !/^#v\d/.test(location.hash) && !works) { try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
+  const land = () => { const el = document.getElementById('works'); if (!el) return top(); jumpTo(landY(el)); };
+  const go = works ? land : top;
+  go(); addEventListener('DOMContentLoaded', go); addEventListener('load', () => { go(); setTimeout(go, 60); setTimeout(go, 400); });
   /* coming back to a page the browser kept in memory (back button, reopened tab) reloads it, so the opening plays again */
   addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
   /* returning after a while away (another tab or app for 60s+) also starts over */
