@@ -45,3 +45,5 @@
 .lm-demo-hero .lm-demo:focus,.lm-demo-hero .lm-demo:focus-visible{outline:none}
 /* top line: the same white above and below it (Lora) */
 .lmB:not(.bt){margin-top:4px;margin-bottom:calc(6px - var(--lm-g))}  /* same as Critera: 4px above, 6px to the first panel */
+/* 12-15 Lora: on opening a case the top line sits tight above the first panel, in the middle of its white band (about 3px to the panel, like her screenshot) */
+html body a.lmB:not(.bt){margin-bottom:calc(3px - var(--lm-g,clamp(10px,1.4vw,20px)))!important}
