@@ -38,10 +38,12 @@
     gp=pos;
     tgt=null;
   }
+  /* 15.12 Lora: phones load a light copy of the same 111 frames (640x360, about a third of the weight) */
+  var DIR=matchMedia('(max-width: 820px)').matches?'turn180m':'turn180';
   for(var i=0;i<N;i++){
     var im=new Image(); im.decoding='async';
     im.onload=function(){ if(++loaded===N){ ready=true; size(); stg.classList.add('turn-on'); go(); } };
-    im.src='media/turn180/h'+('00'+i).slice(-3)+'.webp?v='+V; imgs.push(im);
+    im.src='media/'+DIR+'/h'+('00'+i).slice(-3)+'.webp?v='+V; imgs.push(im);
   }
   /* Lora 14.12: the robot (top nub to wheels, whiskers not counted) sits in the middle of the hero, equal space above and below.
      Her frames are used as they are (never stretched, 960x540). Where her clip cut the whisker at the bottom, it now ends at row 488 with a

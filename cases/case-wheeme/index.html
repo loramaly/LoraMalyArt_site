@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="css/site-bar.css?v=20261213a">
 <script src="js/core.js" defer></script>
 <title>Wheeme · Brand identity</title>
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="noindex,nofollow,noimageindex,noarchive">
 
 <link rel="stylesheet" href="../_shared/case-nav.css?v=20261215a"><style>:root{--lm-c:#8D278B}.h1-3>span{display:block;white-space:nowrap}/* 14.12 Lora: always exactly 3 lines */@media(min-width:721px){.wstg .wtt{transform:translate(-44%,calc(-50% + var(--wdy,0px)))}}/* 15.12 Lora: robot ~15% of its width to the right (6% of the turn canvas, ~67px at 1512), equal room left and right of the wheels. The old 80px rule below never applied: the later .wtt rule overrode it *//* 14.12 Lora: robot 80px to the right on desktop, balanced after the 3-line title */</style>
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -72,6 +72,7 @@ body>section.insp{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1f
 .logos.lg3{grid-template-columns:1fr 1fr}.logos.lg3>.lbig{grid-column:auto;grid-row:auto}
 
 .logos.lg3>div{min-height:clamp(300px,30vw,520px)}
+/* 15.12 Lora: on phones the colour logo cell shows the whole logo, centred (a 16:7 ratio with a 300px min height made it 686px wide) */@media(max-width:719px){.logos.lg3>div:not(.lbig){aspect-ratio:auto!important;min-width:0}}
 .logos.lg3 .lbig{background:linear-gradient(160deg,#F197BC 0%,#F5A488 55%,#FFE37E 100%)}
 .logos .lgf{width:min(62%,360px)}
 .logos .lgs{width:min(46%,230px)}
@@ -106,7 +107,7 @@ body>section.pat{background:#fff;border-radius:0;margin-inline:0}
 </header>
 
 <!-- 2026-12-14 Lora: her massage clip right under the hero (as video sketch 3), muted loop, no controls -->
-<section class="reelw"><div class="reel"><div class="wvd"><video muted loop playsinline preload="none" poster="media/video/wheeme-massage-first.jpg?v=3" aria-label="Wheeme massaging a shoulder"><source data-src="media/video/wheeme-massage-first.mp4?v=3" type="video/mp4"></video></div><div class="wtx"><h2>Hands-free massage</h2><p>Put it on your back and lie down. Wheeme rolls across the shoulders on its own.</p></div></div></section>
+<section class="reelw"><div class="reel"><div class="wvd"><video muted loop playsinline preload="none" poster="media/video/wheeme-massage-first.jpg?v=3" aria-label="Wheeme massaging a shoulder"><source data-src="media/video/wheeme-massage-first-m.mp4?v=1" type="video/mp4" media="(max-width: 820px)"><source data-src="media/video/wheeme-massage-first.mp4?v=3" type="video/mp4"></video></div><div class="wtx"><h2>Hands-free massage</h2><p>Put it on your back and lie down. Wheeme rolls across the shoulders on its own.</p></div></div></section>
 
 <!-- 2026-12-14 19:50 Lora: Brand identity on the left, the idea text on the right, side by side -->
 <section class="chap wid"><div class="wrap"><h2>Brand<br>identity</h2><div class="ovw"><h3>Idea</h3><p>Wheeme is a small robot that gives a real massage. It has enough weight to press gently into the muscles, and built-in sensors keep it on your back.</p><p style="margin-top:1em">My idea was to shape the logo as Wheeme itself, and turn a clever gadget into a character.</p></div></div></section>
@@ -154,8 +155,8 @@ body>section.pat{background:#fff;border-radius:0;margin-inline:0}
   <img class="mt" src="media/tshirt-wide.webp" alt="T-shirt with the Wheeme mark" loading="lazy">
 </section>
 
-<script src="js/gsap.min.js"></script><script src="js/wheeme-data.js?v=20261214d"></script><script src="js/wheeme.js?v=20261214e"></script><script src="js/wheeme-turn.js?v=8"></script><script src="js/wheeme-video.js?v=2"></script><script src="js/wheeme-pattern.js?v=2"></script>
-<section class="nx20" aria-label="Next cases"><h2>Next cases</h2><div class="nxF"><div class="nxS"><iframe src="../_next/index.html?not=wh" title="Next cases" scrolling="no" loading="lazy" tabindex="-1"></iframe></div></div></section><script src="../_shared/next-tiles.js?v=20261214b"></script>
+<script src="js/gsap.min.js"></script><script src="js/wheeme-data.js?v=20261214d"></script><script src="js/wheeme.js?v=20261214e"></script><script src="js/wheeme-turn.js?v=9"></script><script src="js/wheeme-video.js?v=2"></script><script src="js/wheeme-pattern.js?v=2"></script>
+<section class="nx20" aria-label="Next cases"><h2>Next cases</h2><div class="nxF"><div class="nxS"><iframe src="../_next/index.html?not=wh" title="Next cases" scrolling="no" loading="lazy" tabindex="-1"></iframe></div></div></section><script src="../_shared/next-tiles.js?v=20261215a"></script>
 <a class="lmB bt" href="../../" aria-label="Back to loramaly.art"><svg class="ar" viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H1.5M7 1.5 1.5 7 7 12.5"/></svg><span class="lmw"><svg class="lm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20.7846 65.3494" fill="none">
 <g>
 <path d="M8.21348 0.64549C9.53854 -0.215162 11.2461 -0.215162 12.5711 0.64549L18.9634 4.79741C20.0992 5.53515 20.7846 6.79754 20.7846 8.15192V16.3087C20.7846 17.6631 20.0992 18.9255 18.9634 19.6632L12.5711 23.8151C11.2461 24.6758 9.53854 24.6758 8.21348 23.8151L1.82118 19.6632C0.685358 18.9255 0 17.6631 0 16.3087V8.15192C0 6.79754 0.685358 5.53515 1.82118 4.79741L8.21348 0.64549Z"/>

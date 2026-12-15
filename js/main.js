@@ -1161,6 +1161,8 @@ ctOld: {
 
 /* 12-08 20:00 Lora: "Work" lands straight on Selected works with the cards in frame, not on the dark hexagon of its entrance.
    On desktop the section pins for its entrance; the finished view is at the end of that pin. Phones have no entrance, so the top is right. */
+/* 15.12 Lora: a menu word takes you straight to its section, no ride through the screens in between */
+function jumpTo(y){ if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: 'instant' }); }
 function landY(el){ const y = el.getBoundingClientRect().top + scrollY;
   if (el.id === 'works' && matchMedia('(min-width: 821px) and (pointer: fine)').matches) return y + Math.max(0, el.offsetHeight - innerHeight);
   /* 12-13 Lora (phones): Works grows out of the hexagon over the first part of the section; land where it has grown, Critera in frame */
@@ -1175,11 +1177,11 @@ function landY(el){ const y = el.getBoundingClientRect().top + scrollY;
     const t = a.textContent; a.textContent = '';
     [...t].forEach((ch, i) => { const s = document.createElement('span'); s.textContent = ch; s.style.transitionDelay = (i * 0.025) + 's'; a.appendChild(s); });
     a.addEventListener('click', e => { const el = document.getElementById(a.dataset.t); if (!el) return; e.preventDefault();
-      const y = landY(el); window.__lenis ? window.__lenis.scrollTo(y) : scrollTo({ top: y, behavior: 'smooth' }); });
+      const y = landY(el); jumpTo(y); });
   });
   /* the hero "works" tab lands the same way */
   document.querySelectorAll('a.tab[href="#works"], a.hwk').forEach(a => a.addEventListener('click', e => { const el = $('works'); if (!el) return; e.preventDefault();
-    const y = landY(el); window.__lenis ? window.__lenis.scrollTo(y) : scrollTo({ top: y, behavior: 'smooth' }); }));
+    const y = landY(el); jumpTo(y); }));
   let cur = -1, iy = 0, ih = 0, vy = 0, vh2 = 0, ty = 0, th = 0;
   const pick = () => { let k = -1; targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top < innerHeight * 0.5) k = i; });
     if (k !== cur){ cur = k; links.forEach((a, i) => a.classList.toggle('on', i === k));
@@ -1299,7 +1301,7 @@ function buildProcess4(){
   [...menu.querySelectorAll('a')].forEach((a, k) => {
     const t = a.textContent; a.textContent = '';
     [...t].forEach((ch, i) => { const s = document.createElement('span'); s.textContent = ch; s.style.transitionDelay = (0.18 + k * 0.05 + i * 0.022).toFixed(3) + 's'; a.appendChild(s); });
-    a.addEventListener('click', e => { e.preventDefault(); toggle(false); const el = document.getElementById(a.dataset.t); if (el) setTimeout(() => { const y = landY(el); window.__lenis ? window.__lenis.scrollTo(y) : scrollTo({ top: y, behavior: 'smooth' }); }, 350); });
+    a.addEventListener('click', e => { e.preventDefault(); toggle(false); const el = document.getElementById(a.dataset.t); if (el) setTimeout(() => { const y = landY(el); jumpTo(y); }, 350); });
   });
   const clips = () => { const b = btn.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2, big = Math.hypot(innerWidth, innerHeight) * 1.25;
     menu.style.setProperty('--mclip0', 'path("' + diaD(cx, cy, 0.5) + '")'); menu.style.setProperty('--mclip1', 'path("' + diaD(cx, cy, big) + '")'); };

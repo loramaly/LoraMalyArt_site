@@ -2761,3 +2761,13 @@ html:not(.portrait) .hero .foot{padding-left:calc(120px + var(--ex,0px))!importa
 
 /* 12-14 22:25 Lora: smaller bear, lockup optically centred (wheme-card-ondark.svg) */
 .wk .w-logo.wh img:first-child{height:45px}
+/* 15.12 Lora: desktop, no near-empty screen with only the hexagon between "Creativity with intent" and Selected works:
+   the same close, over a shorter scroll, so Works opens out of the hexagon right after the words have gone (as on phones) */
+@media (min-width:821px) and (pointer:fine){.bold-scroll{height:135vh!important}}
+/* 15.12 Lora: bigger tap areas for the small links, invisible, nothing moves */
+a.hwk,a.tm-src{position:relative}
+a.hwk::after{content:"";position:absolute;inset:-14px -10px}
+a.tm-src::after{content:"";position:absolute;inset:-14px -6px}
+.soc a{position:relative}.soc a::after{content:"";position:absolute;inset:-10px -6px}
+/* 15.12 Lora (phones): the floating buttons (ask, up arrow) sit in a right margin of their own, they no longer cover the end of the lines in My story / How I work / Working together */
+@media (max-width:820px){.bio .bio-text{padding-right:46px;box-sizing:border-box}}

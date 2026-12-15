@@ -94,7 +94,7 @@ addEventListener('DOMContentLoaded',()=>{
   g.set(LZG,{scale:1.55,y:34,svgOrigin:'100 44'});
   tl=g.timeline({defaults:{ease:'sine.inOut'}});
   const draw=(els,dur,t,lag=0)=>{els=[].concat(els);tl.set(els,{visibility:'visible'},t);
-    tl.to(els.filter(e=>e.tagName!=='circle'),{opacity:1,duration:.01},t);
+    {const nc=els.filter(e=>e.tagName!=='circle');if(nc.length)tl.to(nc,{opacity:1,duration:.01},t);}  /* 15.12: skip when every part is a circle (that empty call was the 'GSAP target not found' warning; nothing changes on screen) */
     tl.to(els,{attr:{'stroke-dashoffset':0},duration:dur,stagger:lag},t)};
   g.set(CS.filter(e=>!e.classList.contains('c1')),{visibility:'hidden'});
   draw(by('cx')[0],.5,.15);                // the middle line, right to left

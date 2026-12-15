@@ -1,6 +1,9 @@
 /* 12-13 Lora: on phones, tablets and narrow windows "Next cases" is a clean grid of tiles (2 across on a phone, 3 on a tablet),
    not the scaled live frame of the home page (that frame broke on touch screens). Desktop keeps the live frame. */
 (function () {
+  /* 12-15 Lora: Next cases is always in English, as everywhere, also on the Hebrew Critera page (left to right, so the words do not run backwards) */
+  function ltr() { document.querySelectorAll('.nx20').forEach(function (s) { s.setAttribute('dir', 'ltr'); s.setAttribute('lang', 'en'); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ltr); else ltr();
   var mq = matchMedia('(max-width: 1024px), (pointer: coarse)');
   var CASES = { cr: ['case-critera', 'Critera'], lz: ['case-loozy', 'Loozy'], ai: ['case-lavia', 'Lavia Molt'], co: ['case-cocoon', 'Cocoon'], sy: ['case-syncops', 'SyncOps'], af: ['case-aft', 'AFT'], wh: ['case-wheeme', 'Wheeme'] };
   /* 12-13 evening Lora: the tiles are the real cards, drawn in code like on the home page (real logos in SVG, the real photos and videos,
@@ -40,7 +43,7 @@
     if (!document.querySelector('link[href*="css/fonts.css"]')) { var fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = '/css/fonts.css?v=20261208h'; document.head.appendChild(fl); }
     if (ifr) ifr.remove();   /* the frame loads the whole home page; not needed here */
     var g = document.createElement('div'); g.className = 'nxT'; fr.parentNode.insertBefore(g, fr);
-    fetch('../_next/cards-m.json?v=3').then(function (r) { return r.json(); }).then(function (C) {
+    fetch('../_next/cards-m.json?v=4').then(function (r) { return r.json(); }).then(function (C) {
       Object.keys(CASES).filter(function (k) { return k !== not && C[k]; }).forEach(function (k) {
         var a = document.createElement('a'); a.className = 'nxC'; a.href = '../' + CASES[k][0] + '/'; a.setAttribute('aria-label', CASES[k][1]);
         a.style.setProperty('--i', g.children.length % 3);
