@@ -765,7 +765,7 @@ const SERVICES = [
   ['Art Direction', 'Creative Concepts · Visual Direction · Visual Storytelling', 'hex'],
   ['Branding & Identity', 'Brand Positioning · Visual Identity · Brand Guidelines', 'vnotch'],
   ['Visual Art & Design', 'Digital Art · AI Imagery · Digital Characters', 'arch'],
-  ['AI Film & Video', 'Commercials · Brand Films · Product Videos', 'hexv'],
+  ['AI Films & Video Ads', 'Commercials · Brand Films · Product Videos', 'hexv'],
   ['Advertising & E-commerce', 'Marketing Design · Campaign Creative · E-commerce Creative', 'archs'],
   ['Motion Design', 'Animation · Motion Graphics · Micro-interactions', 'chevs'],
   ['Digital Design', 'Web Design · Landing Pages · Interactive Experiences', 'chev'],
@@ -785,7 +785,7 @@ const svcIc = i => { if (SERVICES[i] && /^Advertising/.test(SERVICES[i][0])) ret
   const [v, t, d] = SVC_IC[i]; return '<svg viewBox="' + v + '" aria-hidden="true"><path' + (t ? ' transform="' + t + '"' : '') + ' d="' + d + '"/></svg>'; };
 $('svcGrid').innerHTML = SERVICES.map((s, i) => '<article class="svc-item fade" style="transition-delay:' + (i % 4 * 0.08) + 's">' + svcIc(i) + '<h3></h3><p></p></article>').join('');
 [...$('svcGrid').children].forEach((el, i) => { { // every title on two lines, so all the boxes line up
-    const BR = { 'Art Direction': ['Art', 'Direction'], 'AI Film & Video': ['AI Film', '& Video'], 'Visual Art & Design': ['Visual Art', '& Design'], 'Branding & Identity': ['Branding', '& Identity'],
+    const BR = { 'Art Direction': ['Art', 'Direction'], 'AI Films & Video Ads': ['AI Films', '& Video Ads'], 'Visual Art & Design': ['Visual Art', '& Design'], 'Branding & Identity': ['Branding', '& Identity'],
       'Creative Advertising': ['Creative', 'Advertising'], 'Motion Design': ['Motion', 'Design'], 'Advertising & E-commerce': ['Advertising', '& E-commerce'], 'Product Design UX/UI': ['Product Design', 'UX/UI'], 'Digital Design': ['Digital', 'Design'] };
     const h = el.querySelector('h3'), two = BR[SERVICES[i][0]] || [SERVICES[i][0], '\u00a0'];
     two.forEach(t => { const l = document.createElement('span'); l.className = 'svc-h'; l.textContent = t; h.appendChild(l); }); } const pp = el.querySelector('p'); SERVICES[i][1].split(' · ').forEach(t => { const l = document.createElement('span'); l.className = 'svc-l'; l.textContent = t; pp.appendChild(l); }); });
@@ -1450,8 +1450,8 @@ if (matchMedia('(max-width: 820px)').matches && !reduced){
         a.hEl.textContent = a.h; a.hEl.setAttribute('x', a.dir[0] * 28); a.hEl.setAttribute('y', a.dir[1] * 28 + 6); a.hEl.style.textAnchor = 'middle';
       } else {  // desktop: a left-aligned block sitting inside its shape, clear of the centre
         const two = a.h2 ? 14 : 0, bx = 0, by = a.dir[1] * 24 - 18 - two / 2;   // top block a little higher, bottom a little lower, clear of the centre's corners
-        if (a.h2){ a.hEl.textContent = ''; a.h2.forEach((w, j) => { const ts = mk('tspan', { x: bx, dy: j ? two : 0 }, a.hEl); ts.textContent = w; }); }
         a.hEl.setAttribute('x', bx); a.hEl.setAttribute('y', by); a.hEl.style.textAnchor = 'start';
+        if (a.h2){ a.hEl.textContent = ''; a.h2.forEach((w, j) => { const ts = mk('tspan', { x: bx, dy: j ? two : 0 }, a.hEl); ts.textContent = w; }); }
         a.items.forEach((t, j) => { t.setAttribute('x', bx); t.setAttribute('y', by + two + 17 + j * 13); t.style.textAnchor = 'start'; });
       }
       a.bb = null;
