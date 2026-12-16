@@ -1419,7 +1419,7 @@ if (matchMedia('(max-width: 820px)').matches && !reduced){
     { h: 'STRATEGY',   i: ['Market Research', 'Visual Research', 'Brand Positioning'],   dir: [0, -1] },
     { h: 'CONCEPT',    i: ['Original Ideas', 'Storytelling', 'Creative Solutions'], dir: [1, 0] },
     { h: 'CRAFT',      i: ['Art Direction', 'Visual Precision', 'Artistic Expression'],  dir: [0, 1] },
-    { h: 'OPTIMIZATION', i: ['Testing', 'Insights', 'Iteration'], dir: [-1, 0] }
+    { h: 'OPTIMIZATION', h2: ['OPTIMI-', 'ZATION'], i: ['Testing', 'Insights', 'Iteration'], dir: [-1, 0] }   // desktop: the long word in two lines so the block stays as narrow as the others
   ];
   const hexAt = r => 'scale(' + (r / HR).toFixed(4) + ') translate(' + (-HC[0]) + ',' + (-HC[1]) + ')';
   const defs = mk('defs', {}, svg);
@@ -1447,11 +1447,12 @@ if (matchMedia('(max-width: 820px)').matches && !reduced){
     A.forEach(a => {
       a.D = a.dir[0] ? G.dx : G.dy;
       if (m){   // phone: the name alone, centred, pushed to the outer side of its shape
-        a.hEl.setAttribute('x', a.dir[0] * 28); a.hEl.setAttribute('y', a.dir[1] * 28 + 6); a.hEl.style.textAnchor = 'middle';
+        a.hEl.textContent = a.h; a.hEl.setAttribute('x', a.dir[0] * 28); a.hEl.setAttribute('y', a.dir[1] * 28 + 6); a.hEl.style.textAnchor = 'middle';
       } else {  // desktop: a left-aligned block sitting inside its shape, clear of the centre
-        const bx = a.dir[0] < 0 ? -14 : 0, by = a.dir[1] * 24 - 18;   // 12-16: the left block steps out a little so the longer OPTIMIZATION clears the centre   // top block a little higher, bottom a little lower, clear of the centre's corners
+        const two = a.h2 ? 14 : 0, bx = 0, by = a.dir[1] * 24 - 18 - two / 2;   // top block a little higher, bottom a little lower, clear of the centre's corners
+        if (a.h2){ a.hEl.textContent = ''; a.h2.forEach((w, j) => { const ts = mk('tspan', { x: bx, dy: j ? two : 0 }, a.hEl); ts.textContent = w; }); }
         a.hEl.setAttribute('x', bx); a.hEl.setAttribute('y', by); a.hEl.style.textAnchor = 'start';
-        a.items.forEach((t, j) => { t.setAttribute('x', bx); t.setAttribute('y', by + 17 + j * 13); t.style.textAnchor = 'start'; });
+        a.items.forEach((t, j) => { t.setAttribute('x', bx); t.setAttribute('y', by + two + 17 + j * 13); t.style.textAnchor = 'start'; });
       }
       a.bb = null;
     });
