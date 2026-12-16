@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /tools/
+Disallow: /undefined/
+
+Sitemap: https://www.loramaly.art/sitemap.xml
