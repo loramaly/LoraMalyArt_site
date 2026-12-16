@@ -19,15 +19,15 @@
       '.nx20 .nxT a.nxC:active{scale:.97}' +
       '.nx20 .nxT .nxK{position:absolute;left:0;top:0;width:297px;height:466px;transform-origin:0 0;transform:scale(var(--s,.5))}' +
       '.nx20 .nxT .nxK *{font-style:normal}' +
-      '.nx20 .nxT .nxK [data-c="w-badge"]{top:-62px!important}' +
+      '.nx20 .nxT .nxK [data-c="w-badge"]{top:-40px!important}' +
       '.nx20 .nxT .nxK>div{border-radius:22px;box-shadow:0 12px 26px rgba(18,13,46,.18),0 2px 6px rgba(18,13,46,.10)}' +
       '.nx20 .nxT .lzwm{font:500 22.5px/1 "M PLUS U",sans-serif;letter-spacing:-.03em;color:#fff}.nx20 .nxT .lzwm b{font-weight:500;color:#b8acff}' +
       /* the card itself stays where it is; it only arrives once, rising into place */
       '.nx20 .nxT a.nq{opacity:0;translate:0 34px}' +
       '.nx20 .nxT a.nq.in{opacity:1;translate:0 0;transition:opacity .5s ease-out calc(var(--i) * 90ms),translate .7s cubic-bezier(.22,1,.36,1) calc(var(--i) * 90ms)}' +
-      /* the aqua badge sits above the card and pops up out of it */
-      '.nx20 .nxT a.nq [data-c="w-badge"]{opacity:0;scale:.55;translate:0 18px;transform-origin:50% 100%}' +
-      '.nx20 .nxT a.nq.in [data-c="w-badge"]{opacity:1;scale:1;translate:0 -10px;transition:opacity .3s ease-out calc(var(--i) * 90ms + .45s),scale .7s cubic-bezier(.34,1.7,.64,1) calc(var(--i) * 90ms + .45s),translate .7s cubic-bezier(.34,1.7,.64,1) calc(var(--i) * 90ms + .45s)}' +
+      /* the aqua badge sits above the card and pops up out of it; 12-16 Lora: 20% lower and 7% to the right (22px, 6px) */
+      '.nx20 .nxT a.nq [data-c="w-badge"]{opacity:0;scale:.55;translate:6px 18px;transform-origin:50% 100%}' +
+      '.nx20 .nxT a.nq.in [data-c="w-badge"]{opacity:1;scale:1;translate:6px -10px;transition:opacity .3s ease-out calc(var(--i) * 90ms + .45s),scale .7s cubic-bezier(.34,1.7,.64,1) calc(var(--i) * 90ms + .45s),translate .7s cubic-bezier(.34,1.7,.64,1) calc(var(--i) * 90ms + .45s)}' +
       /* only the picture inside moves: Cocoon\'s phone floats, the SyncOps screen breathes, the AFT screen drifts */
       '.nx20 .nxT a.in [data-c="w-card p-co"] [data-c="w-pic"]{animation:nxCo 6s ease-in-out infinite}' +
       '.nx20 .nxT a.in [data-c="w-card p-sy"] [data-c="w-pop"]{animation:nxSy 5.5s ease-in-out infinite}' +
@@ -35,7 +35,7 @@
       '@keyframes nxCo{0%,100%{translate:0 0;scale:1.04}50%{translate:0 -9px;scale:1.08}}' +
       '@keyframes nxSy{0%,100%{scale:1}50%{scale:1.1}}' +
       '@keyframes nxAf{0%,100%{translate:0 0;scale:1}50%{translate:6px -8px;scale:1.07}}' +
-      '@media (prefers-reduced-motion:reduce){.nx20 .nxT a.nq,.nx20 .nxT a.nq [data-c="w-badge"]{translate:none;scale:none}.nx20 .nxT a.in [data-c^="w-card"] *{animation:none!important}}' +
+      '@media (prefers-reduced-motion:reduce){.nx20 .nxT a.nq,.nx20 .nxT a.nq{translate:none}.nx20 .nxT a.nq [data-c="w-badge"]{translate:6px 0;scale:none}.nx20 .nxT a.in [data-c^="w-card"] *{animation:none!important}}' +
       '.nx20 .nxT .gx,.nx20 .nxT .gx.gw{filter:none!important;opacity:1!important;translate:none!important;scale:none!important;transition:none!important}' +
       /* 12-16 Lora: on a desktop too the tiles are the real cards in one row; the old live frame of the whole home page let its leftovers show through */
       '@media (min-width:1025px) and (pointer:fine){.nx20 .nxT{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;padding-top:40px}}' +
