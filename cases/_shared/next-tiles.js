@@ -42,6 +42,7 @@
       '.nx20 .nxT [data-c^="w-card"],.nx20 .nxT [data-c="w-pic"],.nx20 .nxT [data-c="w-pic w-vid"],.nx20 .nxT [data-c="w-pop"]{transition:background-color .35s ease,scale .6s cubic-bezier(.22,1,.36,1)}' +
       '@media (hover:hover) and (pointer:fine){.nx20 .nxT a.nxC:hover [data-c^="w-card"]{background-color:#413c3a!important}' +
       '.nx20 .nxT a.nxC:hover [data-c="w-pic"],.nx20 .nxT a.nxC:hover [data-c="w-pic w-vid"]{scale:1.08}.nx20 .nxT a.nxC:hover [data-c="w-pop"]{scale:1.1}}' +
+      'html[lang=he] .nx20 h2{font-family:"LM Syncopate",Syncopate,sans-serif!important;letter-spacing:.01em!important;text-transform:none!important}' +
       '.nx20 .nxF{display:none!important}';
     document.head.appendChild(st);
     if (!document.querySelector('link[href*="css/fonts.css"]')) { var fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = '/css/fonts.css?v=20261208h'; document.head.appendChild(fl); }
@@ -53,6 +54,8 @@
         a.style.setProperty('--i', g.children.length % 3);
         a.innerHTML = '<div class="nxK">' + C[k].replace(/^<a /, '<div ').replace(/<\/a>$/, '</div>') + '</div>';
         g.appendChild(a); });
+      /* 12-16: the Hebrew page sets its own font on every h2/h3 with !important; the cards keep the fonts they have on the home page */
+      g.querySelectorAll('[style]').forEach(function (el) { ['font-family', 'letter-spacing', 'text-transform'].forEach(function (p) { var v = el.style.getPropertyValue(p); if (v) el.style.setProperty(p, v, 'important'); }); });
       var as = [].slice.call(g.children), vs = [].slice.call(g.querySelectorAll('video'));
       vs.forEach(function (v) { v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.removeAttribute('autoplay'); });
       var fit = function () { as.forEach(function (a) { a.style.setProperty('--s', (a.clientWidth / 297).toFixed(4)); }); };
