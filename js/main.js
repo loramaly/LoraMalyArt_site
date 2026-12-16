@@ -2396,7 +2396,7 @@ document.querySelectorAll('.mx-img.hexm .t10-n').forEach(n => { const t = (n.fir
     /* 12-05 20:15 Lora: a real orbit (dashed ellipse on a diagonal), bigger cards that grow on wide screens instead of drifting apart,
        title high up, cards come out of the banner hexagon as the section pins, "drag to turn" as quiet text only */
     const sticky = document.getElementById('selSticky'), head = document.getElementById('selHead'), sec = document.getElementById('works');
-    const ORDER = ['cr', 'wh', 'ai', 'sy', 'af', 'lz', 'co']   /* 12-15 Lora: Wheeme, then Lavia, then SyncOps and the other product cases (AFT, Loozy); Cocoon stays on the left of Critera */   /* 12-14 Lora: Wheeme sits at the very back of the ring on open, behind Lavia */   /* 12-08 20:00 Lora: Critera in front, Loozy on the right, SyncOps where Lavia was, Cocoon where AFT was (on the left) */   /* 12-07 17:39 Lora: ElephantStock hidden until she has its case; put 'es' back after 'af' when she asks */, N = ORDER.length, step = Math.PI * 2 / N, CW = 297;   /* 21:51 Lora: cards 10% wider, the orbit stays the same size so the gaps shrink */
+    const ORDER = ['cr', 'lz', 'wh', 'ai', 'sy', 'af', 'co']   /* 12-16 Lora: on open Critera in the middle, Loozy right of it, Cocoon left of it */   /* 12-15 Lora: Wheeme, then Lavia, then SyncOps and the other product cases (AFT, Loozy); Cocoon stays on the left of Critera */   /* 12-14 Lora: Wheeme sits at the very back of the ring on open, behind Lavia */   /* 12-08 20:00 Lora: Critera in front, Loozy on the right, SyncOps where Lavia was, Cocoon where AFT was (on the left) */   /* 12-07 17:39 Lora: ElephantStock hidden until she has its case; put 'es' back after 'af' when she asks */, N = ORDER.length, step = Math.PI * 2 / N, CW = 297;   /* 21:51 Lora: cards 10% wider, the orbit stays the same size so the gaps shrink */
     const st = document.createElement('div'); st.className = 'sel-ring'; st.id = 'selRing'; sticky.appendChild(st);
     const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
     svg.setAttribute('class', 'sel-orbit'); svg.appendChild(path); st.appendChild(svg);
@@ -2484,7 +2484,7 @@ document.querySelectorAll('.mx-img.hexm .t10-n').forEach(n => { const t = (n.fir
   }
   /* phones / touch: the first three cards of the side rail */
   const rail = document.querySelectorAll('.sel-rail .sel-mc');
-  if (rail.length >= 6) [['cr', 'tall'], ['wh', 'tall'], ['ai', 'tall'], ['sy', 'tall'], ['af', 'tall'], ['lz', 'tall'], ['co', 'tall']].forEach(([k, f], i) => { const el = rail[i];
+  if (rail.length >= 6) [['cr', 'tall'], ['lz', 'tall'], ['wh', 'tall'], ['ai', 'tall'], ['sy', 'tall'], ['af', 'tall'], ['co', 'tall']].forEach(([k, f], i) => { const el = rail[i];
     const m = mount(el, k, f, () => el.clientWidth || 300, () => el.clientHeight || 480); if (!m) return;
     const size = () => { const [w] = m.fit(); m.w.style.left = Math.max(0, ((el.clientWidth || w) - w) / 2) + 'px'; };
     size(); addEventListener('resize', () => requestAnimationFrame(size)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
