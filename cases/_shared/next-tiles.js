@@ -1,11 +1,10 @@
 /* 12-13 Lora: on phones, tablets and narrow windows "Next cases" is a clean grid of tiles (2 across on a phone, 3 on a tablet),
-   not the scaled live frame of the home page (that frame broke on touch screens). Desktop keeps the live frame. */
+   not the scaled live frame of the home page (that frame broke on touch screens). 12-16: desktop too, one row of six. */
 (function () {
   /* 12-15 Lora: Next cases is always in English, as everywhere, also on the Hebrew Critera page (left to right, so the words do not run backwards) */
   function ltr() { document.querySelectorAll('.nx20').forEach(function (s) { s.setAttribute('dir', 'ltr'); s.setAttribute('lang', 'en'); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ltr); else ltr();
-  var mq = matchMedia('(max-width: 1024px), (pointer: coarse)');
-  var CASES = { cr: ['case-critera', 'Critera'], wh: ['case-wheeme', 'Wheeme'], ai: ['case-lavia', 'Lavia Molt'], sy: ['case-syncops', 'SyncOps'], af: ['case-aft', 'AFT'], lz: ['case-loozy', 'Loozy'], co: ['case-cocoon', 'Cocoon'] };   /* 12-15 Lora: same order as the home carousel */
+  var CASES = { lz: ['case-loozy', 'Loozy'], cr: ['case-critera', 'Critera'], wh: ['case-wheeme', 'Wheeme'], co: ['case-cocoon', 'Cocoon'], ai: ['case-lavia', 'Lavia Molt'], sy: ['case-syncops', 'SyncOps'], af: ['case-aft', 'AFT'] };   /* 12-16 Lora: Loozy far left, Lavia third from the right, SyncOps and AFT last */
   /* 12-13 evening Lora: the tiles are the real cards, drawn in code like on the home page (real logos in SVG, the real photos and videos,
      the live Loozy), not pictures of them. cards-m.json holds each card as the home page draws it, Loozy with his real logo. */
   function build() {
@@ -38,6 +37,11 @@
       '@keyframes nxAf{0%,100%{translate:0 0;scale:1}50%{translate:6px -8px;scale:1.07}}' +
       '@media (prefers-reduced-motion:reduce){.nx20 .nxT a.nq,.nx20 .nxT a.nq [data-c="w-badge"]{translate:none;scale:none}.nx20 .nxT a.in [data-c^="w-card"] *{animation:none!important}}' +
       '.nx20 .nxT .gx,.nx20 .nxT .gx.gw{filter:none!important;opacity:1!important;translate:none!important;scale:none!important;transition:none!important}' +
+      /* 12-16 Lora: on a desktop too the tiles are the real cards in one row; the old live frame of the whole home page let its leftovers show through */
+      '@media (min-width:1025px) and (pointer:fine){.nx20 .nxT{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;padding-top:40px}}' +
+      '.nx20 .nxT [data-c^="w-card"],.nx20 .nxT [data-c="w-pic"],.nx20 .nxT [data-c="w-pic w-vid"],.nx20 .nxT [data-c="w-pop"]{transition:background-color .35s ease,scale .6s cubic-bezier(.22,1,.36,1)}' +
+      '@media (hover:hover) and (pointer:fine){.nx20 .nxT a.nxC:hover [data-c^="w-card"]{background-color:#413c3a!important}' +
+      '.nx20 .nxT a.nxC:hover [data-c="w-pic"],.nx20 .nxT a.nxC:hover [data-c="w-pic w-vid"]{scale:1.08}.nx20 .nxT a.nxC:hover [data-c="w-pop"]{scale:1.1}}' +
       '.nx20 .nxF{display:none!important}';
     document.head.appendChild(st);
     if (!document.querySelector('link[href*="css/fonts.css"]')) { var fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = '/css/fonts.css?v=20261208h'; document.head.appendChild(fl); }
@@ -75,6 +79,5 @@
     document.head.appendChild(st);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', stick); else stick();
-  if (!mq.matches) return;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
