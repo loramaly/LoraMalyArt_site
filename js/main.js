@@ -1415,10 +1415,11 @@ if (matchMedia('(max-width: 820px)').matches && !reduced){
       d += (i ? 'L' : 'M') + f(a[0]) + ' ' + f(a[1]) + 'Q' + f(c[0]) + ' ' + f(c[1]) + ' ' + f(b[0]) + ' ' + f(b[1]); }); return d + 'Z'; })();
   const R = 100;
   const AREAS = [
-    { h: 'CREATIVITY', i: ['Original Ideas', 'Concept Development', 'Creative Solutions'], dir: [0, -1] },
-    { h: 'STRATEGY',   i: ['Market Research', 'Visual Research', 'Brand Positioning'],   dir: [-1, 0] },
-    { h: 'CRAFT',      i: ['Art Direction', 'Visual Precision', 'Artistic Expression'],  dir: [1, 0] },
-    { h: 'EXPERTISE',  i: ['Design & Technology', 'Creative Production', 'Professional Experience'], dir: [0, 1] }
+    // 12-16 Lora: Strategy on top, then clockwise Creativity, Craft, Expertise
+    { h: 'STRATEGY',   i: ['Market Research', 'Visual Research', 'Brand Positioning'],   dir: [0, -1] },
+    { h: 'CREATIVITY', i: ['Original Ideas', 'Concept Development', 'Creative Solutions'], dir: [1, 0] },
+    { h: 'CRAFT',      i: ['Art Direction', 'Visual Precision', 'Artistic Expression'],  dir: [0, 1] },
+    { h: 'EXPERTISE',  i: ['Design & Technology', 'Creative Production', 'Professional Experience'], dir: [-1, 0] }
   ];
   const hexAt = r => 'scale(' + (r / HR).toFixed(4) + ') translate(' + (-HC[0]) + ',' + (-HC[1]) + ')';
   const defs = mk('defs', {}, svg);
@@ -2125,7 +2126,7 @@ const ready=()=>stage.classList.add('ready');setTimeout(ready,5200);addEventList
 {
   const ci = document.getElementById('intel');
   if (ci && matchMedia('(max-width: 820px)').matches) {
-    const D = [['Creativity', 'Original Ideas · Concept Development · Creative Solutions', 'hex'], ['Strategy', 'Market Research · Visual Research · Brand Positioning', 'vnotch'],
+    const D = [['Strategy', 'Market Research · Visual Research · Brand Positioning', 'hex'], ['Creativity', 'Original Ideas · Concept Development · Creative Solutions', 'vnotch'],
       ['Craft', 'Art Direction · Visual Precision · Artistic Expression', 'arch'], ['Expertise', 'Design & Technology · Creative Production · Professional Experience', 'hexv']];
     const ul = document.createElement('ul'); ul.className = 'ci-rows';
     D.forEach((d, i) => { const li = document.createElement('li'); li.className = 'ci-row';
