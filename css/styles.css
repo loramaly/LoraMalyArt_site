@@ -2211,7 +2211,7 @@ html.bf-on [data-bf]:not(.bfp *){font-size-adjust:none}
 #works.wk-hov .sel-cap{opacity:0!important}
 /* 12-05 Works: Loozy + Cocoon Stock cards */
 .wk .w-logo.lz{gap:7px}.wk .w-logo.lz img{height:26px}.wk .w-logo.lz em{font:700 21px/1 Sora,sans-serif;font-style:normal;color:#b8acff;letter-spacing:-.01em}
-.wk .w-logo.co img{height:30px}
+.wk .w-logo.co img{height:33px}
 .wk .p-lz .w-pic{object-position:50% 40%}
 .wk .p-co .w-pic{object-position:50% 50%}
 /* 12-05 Lora: works cards are cut along the rhombus-point seam (clip-path set in site.js), not by a straight edge */

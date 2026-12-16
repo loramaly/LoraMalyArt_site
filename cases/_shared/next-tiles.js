@@ -4,7 +4,7 @@
   /* 12-15 Lora: Next cases is always in English, as everywhere, also on the Hebrew Critera page (left to right, so the words do not run backwards) */
   function ltr() { document.querySelectorAll('.nx20').forEach(function (s) { s.setAttribute('dir', 'ltr'); s.setAttribute('lang', 'en'); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ltr); else ltr();
-  var CASES = { lz: ['case-loozy', 'Loozy'], cr: ['case-critera', 'Critera'], wh: ['case-wheeme', 'Wheeme'], co: ['case-cocoon', 'Cocoon'], ai: ['case-lavia', 'Lavia Molt'], sy: ['case-syncops', 'SyncOps'], af: ['case-aft', 'AFT'] };   /* 12-16 Lora: Loozy far left, Lavia third from the right, SyncOps and AFT last */
+  var CASES = { lz: ['case-loozy', 'Loozy'], cr: ['case-critera', 'Critera'], co: ['case-cocoon', 'Cocoon'], wh: ['case-wheeme', 'Wheeme'], ai: ['case-lavia', 'Lavia Molt'], sy: ['case-syncops', 'SyncOps'], af: ['case-aft', 'AFT'] };   /* 12-16 Lora: Loozy, Critera, Cocoon, Wheeme, Lavia, SyncOps, AFT */
   /* 12-13 evening Lora: the tiles are the real cards, drawn in code like on the home page (real logos in SVG, the real photos and videos,
      the live Loozy), not pictures of them. cards-m.json holds each card as the home page draws it, Loozy with his real logo. */
   function build() {
@@ -21,7 +21,7 @@
       '.nx20 .nxT .nxK *{font-style:normal}' +
       '.nx20 .nxT .nxK [data-c="w-badge"]{top:-62px!important}' +
       '.nx20 .nxT .nxK>div{border-radius:22px;box-shadow:0 12px 26px rgba(18,13,46,.18),0 2px 6px rgba(18,13,46,.10)}' +
-      '.nx20 .nxT .lzwm{font:500 25px/1 "M PLUS U",sans-serif;letter-spacing:-.03em;color:#fff}.nx20 .nxT .lzwm b{font-weight:500;color:#b8acff}' +
+      '.nx20 .nxT .lzwm{font:500 22.5px/1 "M PLUS U",sans-serif;letter-spacing:-.03em;color:#fff}.nx20 .nxT .lzwm b{font-weight:500;color:#b8acff}' +
       /* the card itself stays where it is; it only arrives once, rising into place */
       '.nx20 .nxT a.nq{opacity:0;translate:0 34px}' +
       '.nx20 .nxT a.nq.in{opacity:1;translate:0 0;transition:opacity .5s ease-out calc(var(--i) * 90ms),translate .7s cubic-bezier(.22,1,.36,1) calc(var(--i) * 90ms)}' +
@@ -43,6 +43,8 @@
       '@media (hover:hover) and (pointer:fine){.nx20 .nxT a.nxC:hover [data-c^="w-card"]{background-color:#413c3a!important}' +
       '.nx20 .nxT a.nxC:hover [data-c="w-pic"],.nx20 .nxT a.nxC:hover [data-c="w-pic w-vid"]{scale:1.08}.nx20 .nxT a.nxC:hover [data-c="w-pop"]{scale:1.1}}' +
       'html[lang=he] .nx20 h2{font-family:"LM Syncopate",Syncopate,sans-serif!important;letter-spacing:.01em!important;text-transform:none!important}' +
+      '.nx20 .nxT [data-c="w-logo co"] img{scale:1.1;transform-origin:0 50%!important}' +   /* 12-16 Lora: Cocoon logo 10% bigger, loozy.ai text 10% smaller */
+      '.nx20 .nxT iframe,.nx20 .nxT img,.nx20 .nxT video{max-width:none!important;max-height:none!important}' +
       '.nx20 .nxF{display:none!important}';
     document.head.appendChild(st);
     if (!document.querySelector('link[href*="css/fonts.css"]')) { var fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = '/css/fonts.css?v=20261208h'; document.head.appendChild(fl); }
@@ -54,8 +56,8 @@
         a.style.setProperty('--i', g.children.length % 3);
         a.innerHTML = '<div class="nxK">' + C[k].replace(/^<a /, '<div ').replace(/<\/a>$/, '</div>') + '</div>';
         g.appendChild(a); });
-      /* 12-16: the Hebrew page sets its own font on every h2/h3 with !important; the cards keep the fonts they have on the home page */
-      g.querySelectorAll('[style]').forEach(function (el) { ['font-family', 'letter-spacing', 'text-transform'].forEach(function (p) { var v = el.style.getPropertyValue(p); if (v) el.style.setProperty(p, v, 'important'); }); });
+      /* 12-16: a case page's own CSS (the Hebrew page's fonts on h2/h3, Critera's iframe width that cut the live Loozy in half) must not reshape the cards: they keep the sizes and fonts they have on the home page */
+      g.querySelectorAll('[style]').forEach(function (el) { ['font-family', 'letter-spacing', 'text-transform', 'width', 'height'].forEach(function (p) { var v = el.style.getPropertyValue(p); if (v) el.style.setProperty(p, v, 'important'); }); });
       var as = [].slice.call(g.children), vs = [].slice.call(g.querySelectorAll('video'));
       vs.forEach(function (v) { v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.removeAttribute('autoplay'); });
       var fit = function () { as.forEach(function (a) { a.style.setProperty('--s', (a.clientWidth / 297).toFixed(4)); }); };
