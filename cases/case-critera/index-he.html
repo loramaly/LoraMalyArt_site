@@ -1109,6 +1109,10 @@ html body a.lmB:not(.bt){height:50px!important;padding-top:0!important;padding-b
 .dsys .dsF{margin:clamp(30px,calc(4*var(--vw,1vw)),60px) auto 0;width:80%;border-radius:var(--cr);overflow:hidden;background:#F3F1FB}
 .dsys .dsF img{display:block;width:100%;height:auto}
 @media (max-width:820px){.dsys .dsF{width:100%}}
+/* 12-16 Lora: the frame widens to the section edges like the engine frame; the picture stays the same size */
+.dsys .dsF{width:auto;margin-left:calc(-1*var(--gut));margin-right:calc(-1*var(--gut))}
+.dsys .dsF img{width:calc(80% - 1.6*var(--gut));margin:0 auto}
+@media (max-width:820px){.dsys .dsF{width:auto}.dsys .dsF img{width:calc(100% - 2*var(--gut))}}
 </style>
 <style id="lg1215h">/* 12-15 Lora: the Critera logo above the title instead of the written name */
 .hero .k.ck{line-height:0}.hero .k.ck img{display:block;height:39px;width:auto}
@@ -1298,10 +1302,6 @@ small{font-family:Rubik,'Noto Sans Hebrew',sans-serif!important;letter-spacing:0
 
 
 
-<!-- 04a · design system (12-15 Lora: from the designarea case; after the graphic-language animations, closing the branding) -->
-<section id="system" class="row20 r20w nt dsys" aria-label="Design system"><div class="lbl"><div><div class="k">מערכת העיצוב</div><h2 class="fx"><span style="white-space:nowrap">בסיס להמשך הדרך</span></h2></div><div><p>ריכזתי את הצבעים, הטיפוגרפיה והרכיבים במערכת עיצוב ב-Figma. המערכת מתעדת את השפה החזותית ומגדירה בסיס עקבי להמשך הפיתוח.</p></div></div>
-  <figure class="dsF"><img src="assets/images/book-2000.webp" srcset="assets/images/book-1000.webp 1000w, assets/images/book-2000.webp 2000w" sizes="(max-width: 820px) 100vw, 1120px" width="2000" height="1125" alt="Pages from the Critera design system in Figma: tokens, variables, colors, typography and components" loading="lazy" decoding="async"></figure>
-</section>
 
 <!-- 04 · digital communication (new text, 7.12.2026) -->
 <section class="row20 r20w nt"><div class="lbl"><div><div class="k">תקשורת דיגיטלית</div><h2><span style="white-space:nowrap">מרקטפלייס 1,</span><br><span style="white-space:nowrap">3 קהלים שונים</span></h2></div><div><p>עסקים צריכים מימון, גופי מימון ומשקיעים מחפשים הזדמנויות רלוונטיות, וברוקרים צריכים דרך יעילה לנהל את הלקוחות שלהם.</p><p>התקשורת הייתה צריכה לענות על הצרכים השונים האלה, ובו זמנית להבהיר את הערך של הפלטפורמה המשותפת.</p><h3 class="sub20">אסטרטגיית תוכן</h3><p>דף הבית נותן לכל קהל מקום לפי התפקיד שלו בעסקה.<br>חברות ויזמים מקבלים 60%: הם מעלים את העסקה, ובלעדיה שום דבר לא קורה.<br>גופי מימון ומשקיעים מקבלים 25%: הם אלה שמגיבים לעסקאות.<br>לברוקרים נשארים 15%: אליהם אנחנו פונים בנפרד, ולכן כאן הם צריכים פחות מקום.</p></div></div></section>
@@ -1318,6 +1318,10 @@ small{font-family:Rubik,'Noto Sans Hebrew',sans-serif!important;letter-spacing:0
 <section class="an3" aria-label="AI engine">
   <div class="lbl an3h nt"><div><div class="k">טכנולוגיית AI</div><h2 class="fx">נותנים במה<br>למנוע ה&#8209;AI</h2></div><div><p>בלב קרייטרה פועל מנוע AI שאוסף ומאמת נתונים, מעריך סיכונים, מריץ סימולציות פיננסיות, מכין תיקי אשראי או מצגות למשקיעים, ומתאים עסקאות לגופי המימון הרלוונטיים.</p><p>האתגר שלי היה להסביר טכנולוגיה מורכבת בפשטות. בעזרת דאטה ויזואליזציה ואנימציה הראיתי איך המנוע מעבד מידע, ואיך הוא מחבר בין הזדמנויות מימון למשתתפים המתאימים.</p></div></div>
   <figure class="eng"><div class="engW"><iframe class="engD" src="critera-demo-en/engine/critera-engine-section.html" title="How Critera's AI engine works" loading="lazy" scrolling="no" tabindex="-1"></iframe></div><iframe class="engM" src="critera-demo-en/engine/critera-engine-section-mobile.html" title="How Critera's AI engine works" loading="lazy" scrolling="no" tabindex="-1"></iframe></figure>
+</section>
+<!-- 04a · design system (12-16 Lora: right under Making AI visible; the lilac frame as wide as the engine frame, the picture keeps its size) -->
+<section id="system" class="row20 r20w nt dsys" aria-label="Design system"><div class="lbl"><div><div class="k">מערכת העיצוב</div><h2 class="fx"><span style="white-space:nowrap">בסיס להמשך הדרך</span></h2></div><div><p>ריכזתי את הצבעים, הטיפוגרפיה והרכיבים במערכת עיצוב ב-Figma. המערכת מתעדת את השפה החזותית ומגדירה בסיס עקבי להמשך הפיתוח.</p></div></div>
+  <figure class="dsF"><img src="assets/images/book-2000.webp" srcset="assets/images/book-1000.webp 1000w, assets/images/book-2000.webp 2000w" sizes="(max-width: 820px) 100vw, 1120px" width="2000" height="1125" alt="Pages from the Critera design system in Figma: tokens, variables, colors, typography and components" loading="lazy" decoding="async"></figure>
 </section>
 
 

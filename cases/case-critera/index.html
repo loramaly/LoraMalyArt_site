@@ -1109,6 +1109,10 @@ html body a.lmB:not(.bt){height:50px!important;padding-top:0!important;padding-b
 .dsys .dsF{margin:clamp(30px,calc(4*var(--vw,1vw)),60px) auto 0;width:80%;border-radius:var(--cr);overflow:hidden;background:#F3F1FB}
 .dsys .dsF img{display:block;width:100%;height:auto}
 @media (max-width:820px){.dsys .dsF{width:100%}}
+/* 12-16 Lora: the frame widens to the section edges like the engine frame; the picture stays the same size */
+.dsys .dsF{width:auto;margin-left:calc(-1*var(--gut));margin-right:calc(-1*var(--gut))}
+.dsys .dsF img{width:calc(80% - 1.6*var(--gut));margin:0 auto}
+@media (max-width:820px){.dsys .dsF{width:auto}.dsys .dsF img{width:calc(100% - 2*var(--gut))}}
 </style>
 <style id="lg1215h">/* 12-15 Lora: the Critera logo above the title instead of the written name */
 .hero .k.ck{line-height:0}.hero .k.ck img{display:block;height:39px;width:auto}
@@ -1237,10 +1241,6 @@ html body a.lmB:not(.bt){height:50px!important;padding-top:0!important;padding-b
 
 
 
-<!-- 04a · design system (12-15 Lora: from the designarea case; after the graphic-language animations, closing the branding) -->
-<section id="system" class="row20 r20w nt dsys" aria-label="Design system"><div class="lbl"><div><div class="k">Design System</div><h2 class="fx">A foundation<br>for what<br>comes next</h2></div><div><p>I organized the colors, typography, and components into a Figma design system. It documents the visual language and provides a consistent foundation for future development.</p></div></div>
-  <figure class="dsF"><img src="assets/images/book-2000.webp" srcset="assets/images/book-1000.webp 1000w, assets/images/book-2000.webp 2000w" sizes="(max-width: 820px) 100vw, 1120px" width="2000" height="1125" alt="Pages from the Critera design system in Figma: tokens, variables, colors, typography and components" loading="lazy" decoding="async"></figure>
-</section>
 
 <!-- 04 · digital communication (new text, 7.12.2026) -->
 <section class="row20 r20w nt"><div class="lbl"><div><div class="k">Digital Communication</div><h2><span style="white-space:nowrap">1 marketplace,</span><br>3 distinct<br>audiences</h2></div><div><p>Businesses need funding, lenders and investors need relevant opportunities, and brokers need an efficient way to manage their clients.</p><p>The communication had to address these different needs while making the value of the shared platform clear.</p><h3 class="sub20">Content Strategy</h3><p>The homepage gives each audience space according to its role in the deal.<br>Businesses and developers get 60%: they post the deal, and without it nothing happens.<br>Lenders and investors get 25%: they respond to the deals.<br>Brokers get 15%: we reach them separately, so here they need less.</p></div></div></section>
@@ -1257,6 +1257,10 @@ html body a.lmB:not(.bt){height:50px!important;padding-top:0!important;padding-b
 <section class="an3" aria-label="AI engine">
   <div class="lbl an3h nt"><div><div class="k">AI Technology</div><h2 class="fx">Making AI<br>visible</h2></div><div><p>At the heart of Critera is an AI engine that collects and verifies data, assesses risk, runs financial simulations, prepares credit packages or investor presentations, and matches deals with relevant funding providers.</p><p>My challenge was to explain a complex technology simply. I used information design and animation to reveal how the engine processes information and connects financing opportunities with the right participants.</p></div></div>
   <figure class="eng"><div class="engW"><iframe class="engD" src="critera-demo-en/engine/critera-engine-section.html" title="How Critera's AI engine works" loading="lazy" scrolling="no" tabindex="-1"></iframe></div><iframe class="engM" src="critera-demo-en/engine/critera-engine-section-mobile.html" title="How Critera's AI engine works" loading="lazy" scrolling="no" tabindex="-1"></iframe></figure>
+</section>
+<!-- 04a · design system (12-16 Lora: right under Making AI visible; the lilac frame as wide as the engine frame, the picture keeps its size) -->
+<section id="system" class="row20 r20w nt dsys" aria-label="Design system"><div class="lbl"><div><div class="k">Design System</div><h2 class="fx">A foundation<br>for what<br>comes next</h2></div><div><p>I organized the colors, typography, and components into a Figma design system. It documents the visual language and provides a consistent foundation for future development.</p></div></div>
+  <figure class="dsF"><img src="assets/images/book-2000.webp" srcset="assets/images/book-1000.webp 1000w, assets/images/book-2000.webp 2000w" sizes="(max-width: 820px) 100vw, 1120px" width="2000" height="1125" alt="Pages from the Critera design system in Figma: tokens, variables, colors, typography and components" loading="lazy" decoding="async"></figure>
 </section>
 
 
