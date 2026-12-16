@@ -1415,11 +1415,11 @@ if (matchMedia('(max-width: 820px)').matches && !reduced){
       d += (i ? 'L' : 'M') + f(a[0]) + ' ' + f(a[1]) + 'Q' + f(c[0]) + ' ' + f(c[1]) + ' ' + f(b[0]) + ' ' + f(b[1]); }); return d + 'Z'; })();
   const R = 100;
   const AREAS = [
-    // 12-16 Lora: Strategy on top, then clockwise Creativity, Craft, Expertise
+    // 12-16 Lora: a working cycle. Strategy on top, then clockwise Creativity, Craft, Optimization (replaced Expertise), and round again
     { h: 'STRATEGY',   i: ['Market Research', 'Visual Research', 'Brand Positioning'],   dir: [0, -1] },
     { h: 'CREATIVITY', i: ['Original Ideas', 'Concept Development', 'Creative Solutions'], dir: [1, 0] },
     { h: 'CRAFT',      i: ['Art Direction', 'Visual Precision', 'Artistic Expression'],  dir: [0, 1] },
-    { h: 'EXPERTISE',  i: ['Design & Technology', 'Creative Production', 'Professional Experience'], dir: [-1, 0] }
+    { h: 'OPTIMIZATION', i: ['Testing', 'Insights', 'Iteration'], dir: [-1, 0] }
   ];
   const hexAt = r => 'scale(' + (r / HR).toFixed(4) + ') translate(' + (-HC[0]) + ',' + (-HC[1]) + ')';
   const defs = mk('defs', {}, svg);
@@ -1449,7 +1449,7 @@ if (matchMedia('(max-width: 820px)').matches && !reduced){
       if (m){   // phone: the name alone, centred, pushed to the outer side of its shape
         a.hEl.setAttribute('x', a.dir[0] * 28); a.hEl.setAttribute('y', a.dir[1] * 28 + 6); a.hEl.style.textAnchor = 'middle';
       } else {  // desktop: a left-aligned block sitting inside its shape, clear of the centre
-        const bx = 0, by = a.dir[1] * 24 - 18;   // top block a little higher, bottom a little lower, clear of the centre's corners
+        const bx = a.dir[0] < 0 ? -14 : 0, by = a.dir[1] * 24 - 18;   // 12-16: the left block steps out a little so the longer OPTIMIZATION clears the centre   // top block a little higher, bottom a little lower, clear of the centre's corners
         a.hEl.setAttribute('x', bx); a.hEl.setAttribute('y', by); a.hEl.style.textAnchor = 'start';
         a.items.forEach((t, j) => { t.setAttribute('x', bx); t.setAttribute('y', by + 17 + j * 13); t.style.textAnchor = 'start'; });
       }
@@ -2127,7 +2127,7 @@ const ready=()=>stage.classList.add('ready');setTimeout(ready,5200);addEventList
   const ci = document.getElementById('intel');
   if (ci && matchMedia('(max-width: 820px)').matches) {
     const D = [['Strategy', 'Market Research · Visual Research · Brand Positioning', 'hex'], ['Creativity', 'Original Ideas · Concept Development · Creative Solutions', 'vnotch'],
-      ['Craft', 'Art Direction · Visual Precision · Artistic Expression', 'arch'], ['Expertise', 'Design & Technology · Creative Production · Professional Experience', 'hexv']];
+      ['Craft', 'Art Direction · Visual Precision · Artistic Expression', 'arch'], ['Optimization', 'Testing · Insights · Iteration', 'hexv']];
     const ul = document.createElement('ul'); ul.className = 'ci-rows';
     D.forEach((d, i) => { const li = document.createElement('li'); li.className = 'ci-row';
       li.innerHTML = shapeSvg(d[2]) + '<span class="n">0' + (i + 1) + '</span><b>' + d[0] + '</b><span>' + d[1] + '</span>'; ul.appendChild(li); });
